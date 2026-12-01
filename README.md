@@ -8,7 +8,9 @@
 ![NativeWind](https://img.shields.io/badge/styling-NativeWind-38BDF8)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-A React Native app built with [Expo](https://expo.dev/), using [Expo Router](https://docs.expo.dev/router/introduction/) for file-based navigation and [NativeWind](https://www.nativewind.dev/) (Tailwind CSS) for styling. It is the capstone project for Meta's React Native course, a front-end demo with no backend: the account lives only on the device through [AsyncStorage](https://react-native-async-storage.github.io/async-storage/), and the password is never stored, so sign-in checks the typed email against the local account rather than a real credential.
+The capstone project for Meta's React Native course: a restaurant app built with [Expo](https://expo.dev/), [Expo Router](https://docs.expo.dev/router/introduction/) and [NativeWind](https://www.nativewind.dev/).
+
+> **Note:** this is a front-end demo with no server. The account stays on the device and the password is never stored, so sign-in only checks the email.
 
 <p align="center">
   <a href="docs/screenshots/onboarding.png"><img src="docs/screenshots/onboarding.png" width="190" alt="Onboarding screen: a welcome illustration with “Welcome to Little Lemon! Fresh & Delicious”, a Continue with Email button and a guest Continue link"></a>
@@ -30,7 +32,7 @@ A React Native app built with [Expo](https://expo.dev/), using [Expo Router](htt
 
 ## Architecture
 
-Little Lemon is a front-end app with no server, no global state library and no custom native code. The diagram shows how it is built: one block per layer, and an arrow from each part to the parts it uses, in the colour of that part's card.
+The app has no global state library and no custom native code. The diagram shows how it is built: one block per layer, and an arrow from each part to the parts it uses, in the colour of that part's card.
 
 <p align="center">
   <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, the sign-up validation and bundled assets. There is no networking."></a>
@@ -46,6 +48,16 @@ What the diagram leaves out:
 - **Content:** the menu, opening hours and contact details are written in the screens. `constants/` names each image in `assets/`.
 
 The diagram is generated: after changing the app, edit the parts in [`docs/generate_architecture.py`](docs/generate_architecture.py) and run `python3 docs/generate_architecture.py`.
+
+## Tech stack
+
+| Area | Technology | Version |
+| --- | --- | --- |
+| Framework | Expo SDK, React Native, React | 52, 0.76, 18.3 |
+| Navigation | Expo Router | 4.0 |
+| Styling | NativeWind, Tailwind CSS | 2.0, 3.3 |
+| Local storage | AsyncStorage | 1.23 |
+| Testing | Jest, React Native Testing Library | 29.7, 12.9 |
 
 ## Build & run
 
@@ -63,7 +75,7 @@ Then press `i` for the iOS simulator or `a` for an Android emulator, or scan the
 ## Tests
 
 - **Jest + React Native Testing Library.** Run them from the `little-lemon-react-native-app/` directory with `npm test`.
-- **Coverage:** `FormField` (label, inline error, change handler, and the password mask/reveal toggle), `CustomButton`, the sign-up validation rules, and the AsyncStorage helpers, none of which need a device or network.
+- **Coverage:** the sign-up, sign-in and logout flows, `FormField`, `CustomButton`, the validation rules and the storage helpers, none of which need a device or network.
 - **Continuous integration:** GitHub Actions runs `npm ci && npm test` on every push and pull request, and the CI badge at the top shows the latest result.
 
 ## Author
