@@ -20,6 +20,11 @@ describe('storage', () => {
     expect(await getUser()).toEqual(user);
   });
 
+  it('passes storage errors to the caller', async () => {
+    AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
+    await expect(saveUser({ username: 'jane' })).rejects.toThrow('disk full');
+  });
+
   it('removes a stored user', async () => {
     await saveUser({ username: 'jane' });
     await removeUser();

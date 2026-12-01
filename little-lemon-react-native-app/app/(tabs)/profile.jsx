@@ -55,7 +55,7 @@ const Profile = () => {
     if (userInfo) {
       confirmLogout();
     } else {
-      handleLogoutConfirmed();
+      router.push('/sign-up');
     }
   };
 

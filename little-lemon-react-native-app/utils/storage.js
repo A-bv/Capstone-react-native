@@ -1,27 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+// Errors are not caught here, so each screen can tell the user what failed.
 export const saveUser = async (user) => {
-  try {
-    await AsyncStorage.setItem('user', JSON.stringify(user));
-  } catch (error) {
-    console.error('Failed to save data to AsyncStorage:', error);
-  }
+  await AsyncStorage.setItem('user', JSON.stringify(user));
 };
 
 export const getUser = async () => {
-  try {
-    const user = await AsyncStorage.getItem('user');
-    return user ? JSON.parse(user) : null;
-  } catch (error) {
-    console.error('Failed to retrieve data from AsyncStorage:', error);
-    return null;
-  }
+  const user = await AsyncStorage.getItem('user');
+  return user ? JSON.parse(user) : null;
 };
 
 export const removeUser = async () => {
-  try {
-    await AsyncStorage.removeItem('user');
-  } catch (error) {
-    console.error('Failed to remove data from AsyncStorage:', error);
-  }
+  await AsyncStorage.removeItem('user');
 };
