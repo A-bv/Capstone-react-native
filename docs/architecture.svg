@@ -26,12 +26,16 @@
     .lg { font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
     .link { stroke: #59636e; stroke-width: 1.7; fill: none; stroke-linecap: round; }
     .start { stroke: #ffffff; stroke-width: 1.4; }
+    .go { fill: #1f2328; }
+    .go-t { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; letter-spacing: 0.06em; }
     .pill { fill-opacity: 0.11; }
     .p-kb { fill: #0969da; } .p-kp { fill: #8250df; } .p-kg { fill: #1a7f37; } .p-ko { fill: #bc4c00; } .p-kn { fill: #8c959f; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #0d1117; }
       .band { fill: #151b23; }
       .start { stroke: #0d1117; }
+      .go { fill: #f0f6fc; }
+      .go-t { fill: #0d1117; }
       .pill { fill-opacity: 0.2; }
       .p-kb { fill: #4493f8; } .p-kp { fill: #a371f7; } .p-kg { fill: #3fb950; } .p-ko { fill: #f0883e; } .p-kn { fill: #8c959f; }
       .band-dash { fill: #151b23; stroke: #6e7781; }
@@ -75,10 +79,11 @@
   <text class="sub" x="712" y="914.0">talking to a server</text>
   <rect class="card" data-id="gate" x="116" y="126.0" width="300" height="88" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="148.0">Startup gate</text>
-  <text class="ds" x="132" y="168">The entry file: picks the first screen.</text>
+  <text class="ds" x="132" y="168">Picks the first screen at launch.</text>
   <rect class="pill p-kb" x="132" y="177.5" width="42.4" height="16" rx="8"/><text class="k kb" x="139" y="189" textLength="28.4">FILE</text><text class="tn" x="182.4" y="189">app/index.jsx</text>
   <rect class="card" data-id="router" x="116" y="248.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="270.0">Router</text>
+  <rect class="go" x="352" y="256" width="54" height="18" rx="9"/><text class="go-t" x="379" y="268.8" text-anchor="middle" textLength="36">START</text>
   <text class="ds" x="132" y="290">Moves between screens: one per file in app/.</text>
   <rect class="pill p-kp" x="132" y="299.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="311" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="311">Expo Router</text>
   <rect class="card" data-id="layouts" x="116" y="358.0" width="300" height="76" rx="10" filter="url(#sh)"/>
