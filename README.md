@@ -44,8 +44,6 @@ Press `i` for the iOS simulator, `a` for an Android emulator, or scan the QR cod
   <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, the sign-up validation and bundled assets. There is no networking."></a>
 </p>
 
-[ARCHITECTURE.md](ARCHITECTURE.md) maps every part to its file. The diagram is drawn by [`docs/generate_architecture.py`](docs/generate_architecture.py).
-
 ## Tests
 
 Run `npm test` in `little-lemon-react-native-app/`. The 27 tests cover the account screens, the components, the form rules and the storage code. GitHub Actions runs them on every push.
