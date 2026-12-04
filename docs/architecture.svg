@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 1188" width="914" height="1188" role="img" aria-labelledby="title desc">
   <title id="title">Little Lemon architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. Startup gate uses Router, and the reverse. Startup gate uses Screens. Startup gate uses Local state. Startup gate uses Storage service. Layouts uses Router, and the reverse. Layouts uses Assets. Screens uses Router, and the reverse. Screens uses Components. Screens uses Local state. Screens uses Styling. Screens uses Validation. Screens uses Storage service. Screens uses Assets. Components uses Assets. Components uses Styling. Components uses Local state. Storage service uses Device store.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. Startup gate uses Router, and the reverse. Startup gate uses Screens. Startup gate uses Local state. Startup gate uses Storage service. Layouts uses Router, and the reverse. Layouts uses Assets. Screens uses Router, and the reverse. Screens uses Components. Screens uses Local state. Screens uses Styling. Screens uses Validation. Screens uses Storage service. Screens uses Assets. Components uses Assets. Components uses Styling. Storage service uses Device store.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -113,7 +113,7 @@
   <rect class="pill p-kb" x="610" y="177.5" width="42.4" height="16" rx="8"/><text class="k kb" x="617" y="189" textLength="28.4">FILE</text><text class="tn" x="660.4" y="189">utils/storage.js</text>
   <rect class="card" data-id="device" x="594" y="236.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="258.0">Device store</text>
-  <text class="ds" x="610" y="278">Name and email, never the password.</text>
+  <text class="ds" x="610" y="278">Keeps the name and email on the phone.</text>
   <rect class="pill p-kp" x="610" y="287.5" width="63.7" height="16" rx="8"/><text class="k kp" x="617" y="299" textLength="49.7">LIBRARY</text><text class="tn" x="681.7" y="299">AsyncStorage</text>
   <rect class="card" data-id="valid" x="594" y="480.4" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="502.4">Validation</text>
@@ -149,7 +149,6 @@
   <path class="link c3" data-a="screens" data-b="assets" data-m="0" d="M416.0,616.0 C505.0,616.0 505.0,678.0 594.0,678.0" marker-end="url(#a-c3)"/>
   <path class="link c4" data-a="comps" data-b="assets" data-m="0" d="M416.0,850.0 C505.0,850.0 505.0,703.3 594.0,703.3" marker-end="url(#a-c4)"/>
   <path class="link c4" data-a="comps" data-b="style" data-m="0" d="M266.0,808.0 C266.0,796.7 266.0,785.3 266.0,774.0" marker-end="url(#a-c4)"/>
-  <path class="link c4" data-a="comps" data-b="state" data-m="0" d="M266.0,892.0 C266.0,903.3 266.0,914.7 266.0,926.0" marker-end="url(#a-c4)"/>
   <path class="link c5" data-a="store" data-b="device" data-m="0" d="M744.0,202.0 C744.0,213.3 744.0,224.7 744.0,236.0" marker-end="url(#a-c5)"/>
   <circle class="start h-c0" cx="116.0" cy="187.0" r="3.2"/>
   <circle class="start h-c0" cx="116.0" cy="153.0" r="3.2"/>
@@ -163,7 +162,6 @@
   <circle class="start h-c3" cx="416.0" cy="616.0" r="3.2"/>
   <circle class="start h-c4" cx="416.0" cy="850.0" r="3.2"/>
   <circle class="start h-c4" cx="266.0" cy="808.0" r="3.2"/>
-  <circle class="start h-c4" cx="266.0" cy="892.0" r="3.2"/>
   <circle class="start h-c5" cx="744.0" cy="202.0" r="3.2"/>
   <path class="link c3" d="M16,30 H54" marker-end="url(#a-c3)"/>
   <text class="lg" x="64" y="34">A uses B, in the colour of A's card</text>

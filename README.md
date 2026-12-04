@@ -20,10 +20,11 @@ A phone app for a fictional restaurant, built as the final project of Meta's Rea
 
 ## What you can do
 
-- Create an account, sign in, or just look around as a guest.
-- Browse the menu, with photos, descriptions and prices.
+- Create an account and sign in with your email, or just look around as a guest.
+- Browse the menu, and filter it by category.
 - Read the restaurant's story, opening hours and contact details.
 - See your profile, and log out to erase it from the phone.
+- Keep your data private: the account stays on your phone, and nothing is sent online.
 
 ## How it's built
 
@@ -33,50 +34,39 @@ Each part of the app does one thing, and that pays off when something breaks or 
   <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, the sign-up validation and bundled assets. There is no networking."></a>
 </p>
 
-**Where it starts:** at the *Router*, marked START. From there you can follow everything the app does: the router loads the layouts, runs the startup gate, and the gate picks the first screen.
+**Where it starts:** at the *Router*, marked START. It runs the *Startup gate* once, at launch, to choose the first screen. After that your taps choose: every button, link and tab asks the router for the next screen.
 
 **How to read the arrows:** an arrow goes from a part to a part it needs, in the colour of the card it starts from. An arrow with two heads means both parts need each other.
 
 <details>
-<summary><b>What each arrow means, from the starting point</b></summary>
+<summary><b>What each arrow is for</b></summary>
 
-| Arrow | What it means |
+| Arrow | Why |
 | --- | --- |
-| **1. At launch** | |
-| Router ↔ Layouts | The router loads the layouts first. They group the screens into sign-in pages and tabs. |
-| Layouts → Assets | The main layout loads the two fonts before anything is shown, and the tab bar takes its three icons. |
-| Router ↔ Startup gate | The router then runs the gate, which sends the user to the menu or to the welcome screen. |
-| Startup gate → Storage service | Asks for the saved account: found means a returning user, missing means a new one. |
-| Startup gate → Local state | Shows nothing until the answer arrives, so the wrong screen never flashes. |
-| Startup gate → Screens | Displays the welcome screen itself when there is no account. |
-| **2. Showing a screen** | |
-| Router ↔ Screens | The router displays the screen that was asked for. Buttons and links on a screen ask it for another. |
-| Screens → Components | Pages are assembled from the shared button, form field, header and photo row. |
-| Screens → Styling | The colours, fonts and spacing of each element come from short style codes. |
-| Screens → Assets | Show the dish photos, the logo and the icons. |
-| Components → Styling | Use the same style codes as the screens, so everything looks consistent. |
-| Components → Assets | The form field shows the eye icon, and the photo row shows the team photos. |
-| **3. Handling what you type** | |
-| Screens → Local state | Hold what is typed in a form, the error to show, and whether something is loading. |
-| Components → Local state | The form field remembers whether the password is shown or hidden. |
-| Screens → Validation | Sign-up sends its form to be checked and shows the errors it gets back. |
-| **4. Saving the account** | |
-| Screens → Storage service | Sign-up saves the account, sign-in and profile read it, and logout deletes it. |
-| Storage service → Device store | Stores the account as text on the phone and reads it back. |
+| **At launch** | |
+| Router ↔ Layouts | Group the screens into pages and tabs |
+| Layouts → Assets | Fonts and tab icons |
+| Router ↔ Startup gate | Choose the first screen |
+| Startup gate → Storage service | Is an account saved? |
+| Startup gate → Local state | Wait for the answer |
+| Startup gate → Screens | Show the welcome screen |
+| **Showing a screen** | |
+| Router ↔ Screens | Display a screen, move to another |
+| Screens → Components | Shared button, field, header, photos |
+| Screens, Components → Styling | Colours, fonts, spacing |
+| Screens, Components → Assets | Photos and icons |
+| **Reacting to you** | |
+| Screens → Local state | What you type or select |
+| Screens → Validation | Check the sign-up form |
+| **Saving** | |
+| Screens → Storage service | Save, read, delete the account |
+| Storage service → Device store | Write it on the phone |
 
 </details>
 
 ## How it's checked
 
-The app comes with 27 automated tests: small programs that use it like a person would (signing up, signing in, logging out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
-
-## What it doesn't do
-
-This is a learning project, not a real product:
-
-- Your account stays on your phone. There is no online service behind the app.
-- Signing in doesn't check your password, because the app never stores one.
-- The menu is fixed, and its category buttons don't filter anything.
+The app comes with 27 automated tests: small programs that use it like a person would (signing up, signing in, filtering the menu, logging out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
 
 ## Run it yourself
 
