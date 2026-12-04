@@ -66,7 +66,7 @@ Each part of the app does one thing, and that pays off when something breaks or 
 
 ## How it's checked
 
-The app comes with 27 automated tests: small programs that use it like a person would (signing up, signing in, filtering the menu, logging out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
+The app comes with 28 automated tests: small programs that use it like a person would (signing up, signing in, filtering the menu, logging out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
 
 ## Run it yourself
 
