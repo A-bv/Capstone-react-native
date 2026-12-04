@@ -4,7 +4,6 @@ describe('validateForm', () => {
   const validForm = {
     username: 'jane',
     email: 'jane@example.com',
-    password: 'secret123',
   };
 
   it('returns no errors for a valid form', () => {
@@ -34,15 +33,5 @@ describe('validateForm', () => {
   it('rejects an invalid email', () => {
     const errors = validateForm({ ...validForm, email: 'not-an-email' });
     expect(errors.email).toBe('Email address is invalid');
-  });
-
-  it('requires a password', () => {
-    const errors = validateForm({ ...validForm, password: '' });
-    expect(errors.password).toBe('Password is required');
-  });
-
-  it('rejects a password shorter than 6 characters', () => {
-    const errors = validateForm({ ...validForm, password: '123' });
-    expect(errors.password).toBe('Password must be at least 6 characters');
   });
 });

@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, Image } from "react-native";
-import { icons } from "../constants";
+import { View, Text, TextInput } from "react-native";
 
 const FormField = ({
   title,
@@ -9,11 +7,8 @@ const FormField = ({
   handleChangeText,
   otherStyles,
   error,
-  isPassword = false,
   ...props
 }) => {
-  const [showPassword, setShowPassword] = useState(false);
-
   return (
     <View className={`space-y-2 ${otherStyles}`}>
       <Text className="text-base text-gray-100 font-karla-regular">{title}</Text>
@@ -25,19 +20,8 @@ const FormField = ({
           placeholder={placeholder}
           placeholderTextColor="#7B7B8B"
           onChangeText={handleChangeText}
-          secureTextEntry={isPassword && !showPassword}
           {...props}
         />
-
-        {isPassword && (
-          <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-            <Image
-              source={!showPassword ? icons.eye : icons.eyeHide}
-              className="w-6 h-6"
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
-        )}
       </View>
 
       {error && <Text className="text-red-500 text-sm">{error}</Text>}

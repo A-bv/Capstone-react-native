@@ -10,10 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { getUser } from '../../utils/storage';
 
 const SignIn = () => {
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-  });
+  const [form, setForm] = useState({ email: "" });
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -22,16 +19,15 @@ const SignIn = () => {
   const submit = async () => {
     setErrorMessage("");
 
-    if (!form.email || !form.password) {
-      setErrorMessage("Please enter your email and password.");
+    if (!form.email) {
+      setErrorMessage("Please enter your email.");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      // This demo app has no backend, so the only credential we can
-      // verify is the email against the account saved on this device.
-      // Passwords are never stored, so they cannot be checked here.
+      // There is no server, so signing in means matching the email of
+      // the account saved on this device.
       const user = await getUser();
       if (!user) {
         setErrorMessage("No account found on this device. Please sign up first.");
@@ -73,14 +69,6 @@ const SignIn = () => {
             handleChangeText={(e) => setForm({ ...form, email: e })}
             otherStyles="mt-7"
             keyboardType="email-address"
-          />
-
-          <FormField
-            title="Password"
-            value={form.password}
-            handleChangeText={(e) => setForm({ ...form, password: e })}
-            otherStyles="mt-7"
-            isPassword
           />
 
           {errorMessage ? (

@@ -33,6 +33,9 @@ jest.mock('expo-router', () => ({
 
 // Keeps button press animations from running after a test ends.
 jest.useFakeTimers();
+afterEach(() => {
+  jest.runOnlyPendingTimers();
+});
 
 const jane = { username: 'jane', email: 'jane@example.com' };
 
@@ -55,9 +58,9 @@ describe('sign up', () => {
     expect(await getUser()).toBeNull();
   });
 
-  it('saves the account without the password, then opens Home', async () => {
+  it('saves the account, then opens Home', async () => {
     const screen = render(<SignUp />);
-    fill(screen, jane.username, jane.email, 'secret1');
+    fill(screen, jane.username, jane.email);
     fireEvent.press(screen.getByText('Create account'));
 
     await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/home'));
@@ -68,7 +71,7 @@ describe('sign up', () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
     const screen = render(<SignUp />);
-    fill(screen, jane.username, jane.email, 'secret1');
+    fill(screen, jane.username, jane.email);
     fireEvent.press(screen.getByText('Create account'));
 
     expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
@@ -79,7 +82,7 @@ describe('sign up', () => {
 describe('sign in', () => {
   const signIn = (email) => {
     const screen = render(<SignIn />);
-    fill(screen, email, 'secret1');
+    fill(screen, email);
     fireEvent.press(screen.getByText('Sign In'));
     return screen;
   };

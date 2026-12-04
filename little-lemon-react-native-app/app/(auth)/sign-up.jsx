@@ -13,7 +13,6 @@ const SignUp = () => {
   const [form, setForm] = useState({
     username: "",
     email: "",
-    password: "",
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,9 +28,7 @@ const SignUp = () => {
 
     setIsSubmitting(true);
     try {
-      // Never persist the password. Only keep non-sensitive profile fields.
-      const { password, ...safeUser } = form;
-      await saveUser(safeUser);
+      await saveUser(form);
       router.push('/home');
     } catch (error) {
       console.error('Failed to save data:', error);
@@ -71,15 +68,6 @@ const SignUp = () => {
             otherStyles="mt-7"
             keyboardType="email-address"
             error={errors.email}
-          />
-
-          <FormField
-            title="Password"
-            value={form.password}
-            handleChangeText={(e) => setForm({ ...form, password: e })}
-            otherStyles="mt-7"
-            error={errors.password}
-            isPassword
           />
 
           {errorMessage ? (
