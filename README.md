@@ -31,11 +31,11 @@ The app is split into parts that each do one thing: one moves between screens, o
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
-    <img src="docs/architecture-light.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, the sign-up validation and bundled assets. There is no networking.">
+    <img src="docs/architecture-light.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, input validation and bundled assets. There is no networking.">
   </picture>
 </p>
 
-**How screens change:** every file in the `app/` folder is a screen, and its file name is its address: `sign-up.jsx` is `/sign-up`. At launch the *Router* opens `/`, which is the *Startup gate*. The gate sends you to `/home` if an account is saved and shows the welcome screen if not. After that, a screen changes only when a button, link or tab gives the router an address.
+**How screens change:** every file in the `app/` folder is a screen, and its file name is its address: `sign-up.jsx` is `/sign-up`. At launch the *Router* opens `/`, which is the *Startup gate*. The gate sends you to the menu if an account is saved and shows the welcome screen if not. After that, a screen changes only when a button, link or tab gives the router an address.
 
 <details>
 <summary><b>What each arrow is for</b></summary>
