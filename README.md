@@ -9,11 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 <p align="center">
-  <img src="video/demo.gif" width="165" alt="Short recording of the app: onboarding, signing up, browsing the menu, and viewing the About Us and Profile screens">
-  <a href="docs/screenshots/onboarding.png"><img src="docs/screenshots/onboarding.png" width="165" alt="Onboarding screen: a welcome illustration with “Welcome to Little Lemon! Fresh & Delicious”, a Continue with Email button and a guest Continue link"></a>
-  <a href="docs/screenshots/menu.png"><img src="docs/screenshots/menu.png" width="165" alt="Home menu: the Little Lemon Chicago header with a food photo, delivery category chips, and dishes such as Greek Salad and Skewers with prices"></a>
-  <a href="docs/screenshots/about.png"><img src="docs/screenshots/about.png" width="165" alt="About Us screen: opening hours, the restaurant description, contact details, and two team photos"></a>
-  <a href="docs/screenshots/profile.png"><img src="docs/screenshots/profile.png" width="165" alt="Profile screen: a user avatar, name and email, an About Me section, and a logout action"></a>
+  <img src="video/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign in, sign up, the menu, filtering by category, About Us, the profile and guest mode">
 </p>
 
 A phone app for a fictional restaurant, built as the final project of Meta's React Native course. React Native is a way to build one app that runs on both iPhone and Android.
