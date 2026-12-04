@@ -9,22 +9,20 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 <p align="center">
-  <img src="video/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign in, sign up, the menu, filtering by category, About Us, the profile and guest mode">
+  <img src="video/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
 </p>
 
 A phone app for a fictional restaurant, built as the final project of Meta's React Native course. React Native is a way to build one app that runs on both iPhone and Android.
 
 ## What you can do
 
-- Create an account and sign in with your email, or just look around as a guest.
-- Browse the menu, and filter it by category.
-- Read the restaurant's story, opening hours and contact details.
-- See your profile, and log out to erase it from the phone.
-- Keep your data private: the account stays on your phone, and nothing is sent online.
+- Create an account with your email, or look around as a guest.
+- Browse the menu by category, and read the restaurant's story, opening hours and contact details.
+- Keep your data private: the account stays on your phone, nothing is sent online, and logging out erases it.
 
 ## How it's built
 
-Each part of the app does one thing, and that pays off when something breaks or needs to change. If accounts stop saving, the problem can only be in the one file that saves them, not somewhere across the screens. And a part that works on its own can be tested on its own, without launching the whole app.
+Each part of the app has one job, so a problem is easy to find and a change is easy to make. If accounts stop saving, the problem can only be in the one file that saves them, not somewhere across the screens. And a part that works on its own can be tested on its own, without launching the whole app.
 
 <p align="center">
   <picture>
