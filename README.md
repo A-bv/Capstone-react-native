@@ -80,6 +80,14 @@ npx expo start -c
 
 Press `i` for the iOS simulator, `a` for an Android emulator, or scan the QR code with [Expo Go](https://expo.dev/go). Run the tests with `npm test`.
 
+## Key things to remember
+
+When changing the app:
+
+- **A new screen** is a new file in `app/`.
+- **Anything saved** goes through `utils/storage.js`, never straight from a screen.
+- **A rule behind a screen** goes in its own file in `utils/`, not in the screen, e.g. input checks in `utils/validation.js`.
+
 ## Author
 
 [A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4) · [MIT license](LICENSE)
