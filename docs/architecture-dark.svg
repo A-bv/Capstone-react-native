@@ -83,15 +83,15 @@
   <rect class="card" data-id="router" x="116" y="248.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="270.0">Router</text>
   <rect class="go" x="352" y="256" width="54" height="18" rx="9"/><text class="go-t" x="379" y="268.8" text-anchor="middle" textLength="36">START</text>
-  <text class="ds" x="132" y="290">Moves between screens: one per file in app/.</text>
+  <text class="ds" x="132" y="290">Opens a screen when given its address.</text>
   <rect class="pill p-kp" x="132" y="299.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="311" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="311">Expo Router</text>
   <rect class="card" data-id="layouts" x="116" y="358.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="380.0">Layouts</text>
-  <text class="ds" x="132" y="400">Group the screens and load the fonts.</text>
+  <text class="ds" x="132" y="400">Show a group of screens as pages or as tabs.</text>
   <rect class="pill p-kb" x="132" y="409.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="421" textLength="35.5">FILES</text><text class="tn" x="189.5" y="421">_layout.jsx (one per group)</text>
   <rect class="card" data-id="screens" x="116" y="516.0" width="300" height="128" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="538.0">Screens</text>
-  <text class="ds" x="132" y="558">Each page: its layout, texts and tap actions.</text>
+  <text class="ds" x="132" y="558">Each page: what it shows and what taps do.</text>
   <rect class="pill p-kb" x="132" y="567.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="579" textLength="35.5">FILES</text><text class="tn" x="189.5" y="579">app/ (one file per screen)</text>
   <rect class="card" data-id="style" x="116" y="678.0" width="300" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="700.0">Styling</text>
