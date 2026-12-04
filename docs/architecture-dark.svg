@@ -87,7 +87,7 @@
   <rect class="pill p-kp" x="132" y="299.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="311" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="311">Expo Router</text>
   <rect class="card" data-id="layouts" x="116" y="358.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="380.0">Layouts</text>
-  <text class="ds" x="132" y="400">Show a group of screens as pages or as tabs.</text>
+  <text class="ds" x="132" y="400">Define how each group of screens is shown.</text>
   <rect class="pill p-kb" x="132" y="409.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="421" textLength="35.5">FILES</text><text class="tn" x="189.5" y="421">_layout.jsx (one per group)</text>
   <rect class="card" data-id="screens" x="116" y="516.0" width="300" height="128" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="538.0">Screens</text>
@@ -100,11 +100,11 @@
   <rect class="pill p-kg" x="132" y="749.5" width="56.6" height="16" rx="8"/><text class="k kg" x="139" y="761" textLength="42.6">CONFIG</text><text class="tn" x="196.6" y="761">tailwind.config.js</text>
   <rect class="card" data-id="comps" x="116" y="808.0" width="300" height="84" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="830.0">Components</text>
-  <text class="ds" x="132" y="850">Reusable button, field, header and photos.</text>
+  <text class="ds" x="132" y="850">Reusable pieces shared by the screens.</text>
   <rect class="pill p-kb" x="132" y="859.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="871" textLength="35.5">FILES</text><text class="tn" x="189.5" y="871">components/</text>
   <rect class="card" data-id="state" x="116" y="926.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="132" y="948.0">Local state</text>
-  <text class="ds" x="132" y="968">Temporary values, like text being typed.</text>
+  <text class="ds" x="132" y="968">Temporary values, lost when the app closes.</text>
   <rect class="pill p-kp" x="132" y="977.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="989" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="989">React (useState)</text>
   <rect class="card" data-id="store" x="594" y="126.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="148.0">Storage service</text>
@@ -112,11 +112,11 @@
   <rect class="pill p-kb" x="610" y="177.5" width="42.4" height="16" rx="8"/><text class="k kb" x="617" y="189" textLength="28.4">FILE</text><text class="tn" x="660.4" y="189">utils/storage.js</text>
   <rect class="card" data-id="device" x="594" y="236.0" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="258.0">Device store</text>
-  <text class="ds" x="610" y="278">Keeps the name and email on the phone.</text>
+  <text class="ds" x="610" y="278">Keeps saved data on the phone.</text>
   <rect class="pill p-kp" x="610" y="287.5" width="63.7" height="16" rx="8"/><text class="k kp" x="617" y="299" textLength="49.7">LIBRARY</text><text class="tn" x="681.7" y="299">AsyncStorage</text>
   <rect class="card" data-id="valid" x="594" y="480.4" width="300" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="502.4">Validation</text>
-  <text class="ds" x="610" y="522.4">Checks the sign-up form, returns errors.</text>
+  <text class="ds" x="610" y="522.4">Checks what the user typed, returns errors.</text>
   <rect class="pill p-kb" x="610" y="531.9" width="42.4" height="16" rx="8"/><text class="k kb" x="617" y="543.4" textLength="28.4">FILE</text><text class="tn" x="660.4" y="543.4">utils/validation.js</text>
   <rect class="card" data-id="assets" x="594" y="630.0" width="300" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="652.0">Assets</text>

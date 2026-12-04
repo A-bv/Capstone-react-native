@@ -26,7 +26,7 @@ A phone app for a fictional restaurant, built as the final project of Meta's Rea
 
 ## How it's built
 
-The app is modular: each job has its own file or folder. If accounts stop saving, the fault can only be in the one file that saves them, and that file can be tested alone, without launching the app.
+The app is split into parts that each do one thing: one moves between screens, one saves the account, one checks the sign-up form. So when something breaks, there is one place to look: if saving fails, the fault is in the *Storage service*. And each part can be tested alone, without launching the app.
 
 <p align="center">
   <picture>
@@ -43,23 +43,23 @@ The app is modular: each job has its own file or folder. If accounts stop saving
 | Arrow | Why |
 | --- | --- |
 | **At launch** | |
-| Router ↔ Layouts | A layout tells the router how to show its group of screens: as pages (sign-in, sign-up) or as tabs (menu, About Us, Profile). |
-| Layouts → Assets | Load the two fonts and the tab icons. |
-| Router ↔ Startup gate | The router opens the gate first. If an account is saved, the gate asks the router to open the menu screen instead. |
-| Startup gate → Storage service | Ask whether an account is saved. |
-| Startup gate → Local state | Remember whether the answer has arrived, and show nothing until it has. |
-| Startup gate → Screens | Show the welcome screen when no account is saved. |
+| Router ↔ Layouts | • **The router** reads in each layout how its group of screens should be shown, and shows them that way.<br>• **Each layout** picks that way from the router's options, e.g. pages or tabs. |
+| Layouts → Assets | • **The layouts** load what all screens share, e.g. fonts and tab bar icons. |
+| Router ↔ Startup gate | • **The router** opens the gate before any screen.<br>• **The gate** can ask the router to open another screen instead, e.g. the menu. |
+| Startup gate → Storage service | • **The gate** asks what is saved, to decide where the app starts, e.g. whether an account exists. |
+| Startup gate → Local state | • **The gate** keeps the answer there, and shows nothing while waiting. |
+| Startup gate → Screens | • **The gate** can also show the first screen itself, e.g. a welcome screen. |
 | **Showing a screen** | |
-| Router ↔ Screens | The router shows the screen at the address it is given. A tap on a screen gives the router the next address. |
-| Screens → Components | Reuse the same button, form field, header and photo row. |
-| Screens, Components → Styling | Set colours, fonts and spacing with short style codes. |
-| Screens, Components → Assets | Display the photos, the logo and the icons. |
+| Router ↔ Screens | • **The router** shows the screen whose address it receives.<br>• **A screen** gives the router the address of the next screen when you tap a button or link. |
+| Screens → Components | • **Screens** are built from shared pieces, e.g. a button or a form field. |
+| Screens, Components → Styling | • **Both** set their colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
+| Screens, Components → Assets | • **Both** show the pictures and icons stored there. |
 | **Reacting to you** | |
-| Screens → Local state | Remember what you type and the category you picked, while the screen is open. |
-| Screens → Validation | Check the name and email before creating the account. |
+| Screens → Local state | • **Screens** keep temporary values there, e.g. what you are typing. |
+| Screens → Validation | • **A screen** asks whether what you typed is valid before using it, e.g. an email address. |
 | **Saving** | |
-| Screens → Storage service | Save the account at sign-up, read it at sign-in and on the profile, delete it at logout. |
-| Storage service → Device store | Write the name and email on the phone, so they are still there after the app closes. |
+| Screens → Storage service | • **Screens** ask for data to be saved, read or deleted, e.g. an account. No screen touches saved data itself. |
+| Storage service → Device store | • **The storage service** writes the data on the phone, so it is still there after the app closes. |
 
 </details>
 
