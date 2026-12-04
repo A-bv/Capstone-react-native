@@ -31,7 +31,10 @@ A phone app for a fictional restaurant, built as the final project of Meta's Rea
 Each part of the app does one thing, and that pays off when something breaks or needs to change. If accounts stop saving, the problem can only be in the one file that saves them, not somewhere across the screens. And a part that works on its own can be tested on its own, without launching the whole app.
 
 <p align="center">
-  <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, the sign-up validation and bundled assets. There is no networking."></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+    <img src="docs/architecture-light.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, the sign-up validation and bundled assets. There is no networking.">
+  </picture>
 </p>
 
 **Where it starts:** at the *Router*, marked START. It runs the *Startup gate* once, at launch, to choose the first screen. After that your taps choose: every button, link and tab asks the router for the next screen.
