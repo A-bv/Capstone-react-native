@@ -58,6 +58,16 @@ describe('sign up', () => {
     expect(await getUser()).toBeNull();
   });
 
+  it('clears a field error once the user types in it', async () => {
+    const screen = render(<SignUp />);
+    fireEvent.press(screen.getByText('Create account'));
+    await screen.findByText('Username is required');
+    fill(screen, jane.username);
+
+    expect(screen.queryByText('Username is required')).toBeNull();
+    expect(screen.getByText('Email is required')).toBeTruthy();
+  });
+
   it('saves the account, then opens Home', async () => {
     const screen = render(<SignUp />);
     fill(screen, jane.username, jane.email);

@@ -18,6 +18,12 @@ const SignUp = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
+  // Typing in a field also clears that field's error.
+  const update = (field, value) => {
+    setForm({ ...form, [field]: value });
+    setErrors({ ...errors, [field]: undefined });
+  };
+
   const submit = async () => {
     setErrorMessage("");
     const validationErrors = validateForm(form);
@@ -56,7 +62,7 @@ const SignUp = () => {
           <FormField
             title="Username"
             value={form.username}
-            handleChangeText={(e) => setForm({ ...form, username: e })}
+            handleChangeText={(value) => update('username', value)}
             otherStyles="mt-10"
             error={errors.username}
           />
@@ -64,7 +70,7 @@ const SignUp = () => {
           <FormField
             title="Email"
             value={form.email}
-            handleChangeText={(e) => setForm({ ...form, email: e })}
+            handleChangeText={(value) => update('email', value)}
             otherStyles="mt-7"
             keyboardType="email-address"
             error={errors.email}
