@@ -12,7 +12,11 @@
   <img src="video/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
 </p>
 
-A phone app for a fictional restaurant, built as the final project of Meta's React Native course. React Native is a way to build one app that runs on both iPhone and Android. The [design mockup](docs/design-mockup.pdf) shows every screen, with the colours, fonts and components they share.
+<p align="center">
+  <a href="docs/design-mockup.pdf">Design mockup</a>: every screen, with the colours, fonts and components they share.
+</p>
+
+A phone app for a fictional restaurant, built as the final project of Meta's React Native course. React Native is a way to build one app that runs on both iPhone and Android.
 
 ## What you can do
 
