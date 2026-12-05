@@ -22,20 +22,29 @@ A phone app for a fictional restaurant, built as the final project of Meta's Rea
 
 ## How it's built
 
-The app is split into responsibilities, and each one can be tested alone.
+The app follows a layered architecture: it is split into responsibilities, and each one can be tested alone.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
-    <img src="docs/architecture-light.svg" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, input validation and bundled assets. There is no networking.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+    <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, rules and bundled assets. There is no networking.">
   </picture>
 </p>
 
-**How screens change**
+**What the tags mean**
 
-- **A screen is a `.jsx` file** in `app/`, and the file name is its address, e.g. `sign-up.jsx` is `/sign-up`.
-- **At launch**, the *Router* opens the *Startup gate*, and the gate picks the first screen, e.g. `home.jsx` if an account is saved.
-- **After launch**, the router opens a screen each time it is given an address, e.g. by a link, a tab or a button.
+- `FILE`: code written for this app.
+- `LIBRARY`: code made by others, which the app calls when it needs it.
+- `FRAMEWORK`: code made by others, which runs the app and calls the app's code.
+- `CONFIG`: a settings file.
+
+**How the parts work together**
+
+- **At launch**, the *Router* reads the *Layouts* to know how screens are displayed, then opens the first screen.
+- **To display itself**, a screen uses *Components*, *Styling* and *Assets*.
+- **To remember a value**, a screen uses *Local state* for a moment, or asks the *Storage service* to save it in the *Device store*.
+- **To check or decide something**, a screen asks a *Rule*.
+- **To change screen**, a screen gives the *Router* an address, and the router opens the screen at that address.
 
 <details>
 <summary><b>What each arrow is for</b></summary>
@@ -43,23 +52,19 @@ The app is split into responsibilities, and each one can be tested alone.
 | Arrow | Why |
 | --- | --- |
 | **At launch** | |
-| Router ↔ Layouts | • **The router** shows each group of screens the way its layout says.<br>• **Each layout** picks that way from the router's options, e.g. pages or tabs. |
+| Router ↔ Layouts | • **The router** reads each layout to know how to display the screens of that folder.<br>• **Each layout** answers with one of the router's ways to display screens, e.g. as stacked pages or as tabs. |
 | Layouts → Assets | • **The layouts** load what all screens share, e.g. fonts and tab bar icons. |
-| Router ↔ Startup gate | • **The router** opens the gate first.<br>• **The gate** can ask the router for another screen, e.g. `home.jsx`. |
-| Startup gate → Storage service | • **The gate** asks what is saved, to decide where the app starts, e.g. whether an account exists. |
-| Startup gate → Local state | • **The gate** keeps the answer there, and shows nothing while waiting. |
-| Startup gate → Screens | • **The gate** can also show the first screen itself, e.g. `welcome.jsx`. |
 | **Showing a screen** | |
-| Router ↔ Screens | • **The router** shows the screen at the address it is given.<br>• **A screen** gives the router the next address, e.g. when you tap a link. |
+| Router ↔ Screens | • **The router** opens the screen whose file matches the address, e.g. `app/sign-up.jsx` for `/sign-up`.<br>• **A screen** gives the router the next address, e.g. when you tap a link. |
 | Screens → Components | • **Screens** are built from shared pieces, e.g. a button or a form field. |
 | Screens, Components → Styling | • **Both** set colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
-| Styling → Assets | • **The styling** takes its colours from there, so each colour is defined once. |
-| Screens, Components → Assets | • **Both** show the pictures, icons and data stored there, e.g. the dishes of a menu. |
+| Styling → Assets | • **The styling** reads the colours kept in the assets, so each colour is defined once. |
+| Screens, Components → Assets | • **Both** show the pictures, icons and data kept in the assets, e.g. the dishes of a menu. |
 | **Reacting to you** | |
-| Screens → Local state | • **Screens** keep temporary values there, e.g. what you are typing. |
-| Screens → Validation | • **A screen** asks if what you typed is valid before using it, e.g. an email. |
+| Screens → Local state | • **Screens** keep temporary values in local state, e.g. what you are typing. |
+| Screens → Rules | • **A screen** asks a rule to check or decide something before acting, e.g. `utils/validation.js` checks an email. |
 | **Saving** | |
-| Screens → Storage service | • **Screens** ask for data to be saved, read or deleted, e.g. an account. No screen touches saved data itself. |
+| Screens → Storage service | • **Screens** ask for data to be saved, read or deleted, e.g. the first screen asks if an account is saved. No screen touches saved data itself. |
 | Storage service → Device store | • **The storage service** writes the data on the phone, so it is still there after the app closes. |
 
 </details>
