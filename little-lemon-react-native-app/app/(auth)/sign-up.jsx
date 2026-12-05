@@ -6,7 +6,7 @@ import { images } from '../../constants';
 import FormField from '../../components/FormField';
 import CustomButton from '../../components/CustomButton';
 import { validateSignUp } from '../../utils/validation';
-import { saveUser } from '../../utils/storage';
+import { saveUser, signIn } from '../../utils/storage';
 
 const SignUp = () => {
   const [form, setForm] = useState({
@@ -35,6 +35,7 @@ const SignUp = () => {
     setIsSubmitting(true);
     try {
       await saveUser({ username: form.username.trim(), email: form.email.trim() });
+      await signIn();
       router.replace('/home');
     } catch (error) {
       console.error('Failed to save data:', error);

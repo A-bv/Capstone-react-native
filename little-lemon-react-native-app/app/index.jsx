@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
 import Welcome from './welcome';
-import { getUser } from '../utils/storage';
+import { getSignedInUser } from '../utils/storage';
 
-// The startup gate: opens the menu when an account is saved on this device,
-// and the welcome screen when there is none.
+// The startup gate: opens the menu when a user is signed in on this device,
+// and the welcome screen when nobody is.
 export default function StartupGate() {
   const [isUserLoaded, setIsUserLoaded] = useState(false);
   const [userExists, setUserExists] = useState(false);
@@ -12,7 +12,7 @@ export default function StartupGate() {
   useEffect(() => {
     const checkUser = async () => {
       try {
-        const user = await getUser();
+        const user = await getSignedInUser();
         setUserExists(!!user);
       } catch (error) {
         console.error('Failed to check user:', error);

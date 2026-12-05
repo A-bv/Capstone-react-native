@@ -2,7 +2,7 @@
 import { render } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import StartupGate from '../app/index';
-import { saveUser } from '../utils/storage';
+import { saveUser, signIn } from '../utils/storage';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -28,11 +28,20 @@ beforeEach(async () => {
 });
 
 describe('startup gate', () => {
-  it('opens the menu when an account is saved', async () => {
+  it('opens the menu when a user is signed in', async () => {
     await saveUser({ username: 'jane', email: 'jane@example.com' });
+    await signIn();
     const screen = render(<StartupGate />);
 
     expect(await screen.findByText('redirect to /home')).toBeTruthy();
+  });
+
+  it('shows the welcome screen when the account is signed out', async () => {
+    await saveUser({ username: 'jane', email: 'jane@example.com' });
+    const screen = render(<StartupGate />);
+
+    expect(await screen.findByText('Continue with Email')).toBeTruthy();
+    expect(screen.queryByText('redirect to /home')).toBeNull();
   });
 
   it('shows the welcome screen when no account is saved', async () => {

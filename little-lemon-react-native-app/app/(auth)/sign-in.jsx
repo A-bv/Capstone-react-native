@@ -6,7 +6,7 @@ import { images } from '../../constants';
 import FormField from '../../components/FormField';
 import CustomButton from '../../components/CustomButton';
 import { Ionicons } from '@expo/vector-icons';
-import { getUser } from '../../utils/storage';
+import { getUser, signIn } from '../../utils/storage';
 import { validateSignIn } from '../../utils/validation';
 
 const SignIn = () => {
@@ -24,6 +24,7 @@ const SignIn = () => {
       if (error) {
         setErrorMessage(error);
       } else {
+        await signIn();
         router.replace('/home');
       }
     } catch (error) {

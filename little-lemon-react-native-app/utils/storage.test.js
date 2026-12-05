@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { saveUser, getUser, removeUser } from './storage';
+import { saveUser, getUser, removeUser, signIn, signOut, getSignedInUser } from './storage';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -25,9 +25,31 @@ describe('storage', () => {
     await expect(saveUser({ username: 'jane' })).rejects.toThrow('disk full');
   });
 
-  it('removes a stored user', async () => {
+  it('gives the account only while its owner is signed in', async () => {
+    const user = { username: 'jane', email: 'jane@example.com' };
+    await saveUser(user);
+    expect(await getSignedInUser()).toBeNull();
+
+    await signIn();
+    expect(await getSignedInUser()).toEqual(user);
+  });
+
+  it('keeps the account when its owner signs out', async () => {
+    const user = { username: 'jane', email: 'jane@example.com' };
+    await saveUser(user);
+    await signIn();
+    await signOut();
+
+    expect(await getSignedInUser()).toBeNull();
+    expect(await getUser()).toEqual(user);
+  });
+
+  it('removes a stored user and the signed-in mark', async () => {
     await saveUser({ username: 'jane' });
+    await signIn();
     await removeUser();
+
     expect(await getUser()).toBeNull();
+    expect(await getSignedInUser()).toBeNull();
   });
 });

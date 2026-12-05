@@ -1,17 +1,9 @@
 import { useCallback, useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Image,
-  ActivityIndicator,
-  TouchableOpacity,
-  Alert,
-} from 'react-native';
+import { View, Text, ScrollView, Image, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { colors, icons, images } from '../../constants';
-import { getUser, removeUser } from '../../utils/storage';
+import { getSignedInUser, signOut } from '../../utils/storage';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -25,32 +17,27 @@ const Profile = () => {
   // so that it is never out of date after a sign-up or a logout.
   useFocusEffect(
     useCallback(() => {
-      getUser()
+      getSignedInUser()
         .then(setUserInfo)
         .catch(() => setError('Failed to load user data'))
         .finally(() => setLoading(false));
     }, []),
   );
 
-  const confirmLogout = () => {
-    Alert.alert(
-      'Log out',
-      'Are you sure you want to log out? Your account data on this device will be removed.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Log out', style: 'destructive', onPress: logout },
-      ],
-    );
+  // Back to the first screen, which shows the welcome screen when nobody is signed in.
+  const leave = () => {
+    if (router.canDismiss()) {
+      router.dismissAll();
+    } else {
+      router.replace('/');
+    }
   };
 
+  // Logging out keeps the account on the phone, so the same email can sign in again.
   const logout = async () => {
     try {
-      await removeUser();
-      if (router.canDismiss()) {
-        router.dismissAll();
-      } else {
-        router.replace('/');
-      }
+      await signOut();
+      leave();
     } catch {
       setError('Failed to logout');
     }
@@ -59,7 +46,7 @@ const Profile = () => {
   // The same button logs a member out and invites a guest to sign up.
   const handleAccountPress = () => {
     if (userInfo) {
-      confirmLogout();
+      logout();
     } else {
       router.push('/sign-up');
     }
@@ -84,7 +71,7 @@ const Profile = () => {
   const username = userInfo?.username || 'Guest User';
   const email = userInfo?.email || '';
   const accountText = userInfo
-    ? 'Your name and email are saved on this phone only. Logging out erases them.'
+    ? 'Your name and email are saved on this phone only. Log out and your email signs you in again.'
     : 'You are browsing as a guest. Create an account to see your name and email here.';
   const accountActionText = userInfo ? 'Logout' : 'Create account';
 
