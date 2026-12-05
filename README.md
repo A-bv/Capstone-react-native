@@ -66,7 +66,7 @@ The app is split into responsibilities, and each one can be tested alone.
 
 ## How it's checked
 
-33 automated tests use the app like a person would (sign up, sign in, filter the menu, log out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
+30+ automated tests use the app like a person would (sign up, sign in, filter the menu, log out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
 
 ## Run it yourself
 
