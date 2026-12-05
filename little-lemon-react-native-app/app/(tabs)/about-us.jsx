@@ -22,13 +22,13 @@ const AboutUs = () => {
       />
       <ScrollView className="bg-highlight-lightGray flex-1 p-4" contentContainerStyle={{ paddingBottom: 48 }}>
         <View>
-          <Text className="text-card-title font-bold text-highlight-darkGray text-lg mb-4">ABOUT US</Text>
+          <Text className="font-bold text-highlight-darkGray text-lg mb-4">ABOUT US</Text>
           <Text className="text-base text-highlight-darkGray font-karla-regular mb-4">
             We are a family-owned Mediterranean restaurant, focused on traditional recipes served with a modern twist. Our mission is to provide an unforgettable dining experience by combining delicious food, excellent service, and a warm, welcoming atmosphere.
           </Text>
         </View>
         <View>
-          <Text className="text-card-title font-bold text-highlight-darkGray text-lg mb-4">CONTACT</Text>
+          <Text className="font-bold text-highlight-darkGray text-lg mb-4">CONTACT</Text>
           <Text className="text-base text-highlight-darkGray font-karla-regular mb-2">
             Address: 123 Main Street, Chicago, IL 60601
           </Text>

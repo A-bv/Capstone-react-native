@@ -20,7 +20,7 @@ const Home = () => {
 
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="bg-highlight-lightGray flex-1">
         <View className="p-4 flex-1">
-          <Text className="text-card-title font-bold text-highlight-darkGray text-lg">ORDER FOR DELIVERY!</Text>
+          <Text className="font-bold text-highlight-darkGray text-lg">ORDER FOR DELIVERY!</Text>
           <View className="flex-row flex-wrap gap-2 mb-6 mt-2">
             {categories.map((category) => {
               const isSelected = category === selected;
@@ -41,8 +41,8 @@ const Home = () => {
           {shownMeals.map((meal) => (
             <View key={meal.name} className="flex-row justify-between items-center mb-4">
               <View className="flex-1 pr-4">
-                <Text className="text-card-title font-bold text-highlight-darkGray text-lg">{meal.name}</Text>
-                <Text className="text-paragraph text-highlight-darkGray text-lg font-karla-regular">{meal.description}</Text>
+                <Text className="font-bold text-highlight-darkGray text-lg">{meal.name}</Text>
+                <Text className="text-highlight-darkGray text-lg font-karla-regular">{meal.description}</Text>
                 <Text className="text-primary-green font-bold mt-1 text-lg">{meal.price}</Text>
               </View>
               <Image source={meal.image} className="w-20 h-20 rounded-xl" />
