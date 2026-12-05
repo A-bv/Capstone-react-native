@@ -25,8 +25,14 @@ The app follows a layered architecture: it is split into responsibilities, and e
 <p align="center">
   <a href="docs/architecture-light.png">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/blank.png">
       <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, rules and bundled assets. There is no networking.">
+    </picture>
+  </a>
+  <a href="docs/architecture-dark.png">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="docs/blank.png">
+      <img src="docs/architecture-dark.png" width="100%" alt="">
     </picture>
   </a>
 </p>
