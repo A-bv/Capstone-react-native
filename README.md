@@ -53,7 +53,8 @@ The app is split into parts that each do one thing: one moves between screens, o
 | Router ↔ Screens | • **The router** shows the screen whose address it receives.<br>• **A screen** gives the router the address of the next screen when you tap a button or link. |
 | Screens → Components | • **Screens** are built from shared pieces, e.g. a button or a form field. |
 | Screens, Components → Styling | • **Both** set their colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
-| Screens, Components → Assets | • **Both** show the pictures and icons stored there. |
+| Styling → Assets | • **The styling** takes its list of colours from there, so each colour is defined once. |
+| Screens, Components → Assets | • **Both** show the pictures, icons and data stored there, e.g. the dishes of a menu. |
 | **Reacting to you** | |
 | Screens → Local state | • **Screens** keep temporary values there, e.g. what you are typing. |
 | Screens → Validation | • **A screen** asks whether what you typed is valid before using it, e.g. an email address. |
@@ -65,7 +66,7 @@ The app is split into parts that each do one thing: one moves between screens, o
 
 ## How it's checked
 
-The app comes with 28 automated tests: small programs that use it like a person would (signing up, signing in, filtering the menu, logging out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
+The app comes with 33 automated tests: small programs that use it like a person would (signing up, signing in, filtering the menu, logging out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
 
 ## Run it yourself
 

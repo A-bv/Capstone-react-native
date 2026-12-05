@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 1188" width="914" height="1188" role="img" aria-labelledby="title desc">
   <title id="title">Little Lemon architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. Startup gate uses Router, and the reverse. Startup gate uses Screens. Startup gate uses Local state. Startup gate uses Storage service. Layouts uses Router, and the reverse. Layouts uses Assets. Screens uses Router, and the reverse. Screens uses Components. Screens uses Local state. Screens uses Styling. Screens uses Validation. Screens uses Storage service. Screens uses Assets. Components uses Assets. Components uses Styling. Storage service uses Device store.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. Startup gate uses Router, and the reverse. Startup gate uses Screens. Startup gate uses Local state. Startup gate uses Storage service. Layouts uses Router, and the reverse. Layouts uses Assets. Screens uses Router, and the reverse. Screens uses Components. Screens uses Local state. Screens uses Styling. Screens uses Validation. Screens uses Storage service. Screens uses Assets. Components uses Assets. Components uses Styling. Styling uses Assets. Storage service uses Device store.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -55,8 +55,9 @@
     .link { stroke: #9198a1; }
     .link.c0 { stroke: #0b7f86; } .h-c0 { fill: #0b7f86; } .edge-c0 { fill: #0b7f86; } .link.c1 { stroke: #b3243b; } .h-c1 { fill: #b3243b; } .edge-c1 { fill: #b3243b; } .link.c2 { stroke: #6b7a0f; } .h-c2 { fill: #6b7a0f; } .edge-c2 { fill: #6b7a0f; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .edge-c3 { fill: #c2359b; } .link.c4 { stroke: #8a5a2b; } .h-c4 { fill: #8a5a2b; } .edge-c4 { fill: #8a5a2b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .edge-c5 { fill: #4a5568; }
     .link.c0 { stroke: #39c5cf; } .h-c0 { fill: #39c5cf; } .edge-c0 { fill: #39c5cf; } .link.c1 { stroke: #ff7b72; } .h-c1 { fill: #ff7b72; } .edge-c1 { fill: #ff7b72; } .link.c2 { stroke: #b8c34a; } .h-c2 { fill: #b8c34a; } .edge-c2 { fill: #b8c34a; } .link.c3 { stroke: #f778ba; } .h-c3 { fill: #f778ba; } .edge-c3 { fill: #f778ba; } .link.c4 { stroke: #d29a6a; } .h-c4 { fill: #d29a6a; } .edge-c4 { fill: #d29a6a; } .link.c5 { stroke: #a3b1c6; } .h-c5 { fill: #a3b1c6; } .edge-c5 { fill: #a3b1c6; }
+    .link.c6 { stroke: #b1a9ff; } .h-c6 { fill: #b1a9ff; } .edge-c6 { fill: #b1a9ff; }
   </style>
-  <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
+  <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
   <rect class="bg" x="0" y="0" width="914" height="1188" rx="14"/>
   <rect class="band" data-block="nav" x="108" y="92.0" width="316" height="350" rx="14"/>
   <text class="layer" x="124" y="114">NAVIGATION</text>
@@ -120,7 +121,7 @@
   <rect class="pill p-kb" x="610" y="531.9" width="42.4" height="16" rx="8"/><text class="k kb" x="617" y="543.4" textLength="28.4">FILE</text><text class="tn" x="660.4" y="543.4">utils/validation.js</text>
   <rect class="card" data-id="assets" x="594" y="630.0" width="300" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="610" y="652.0">Assets</text>
-  <text class="ds" x="610" y="672.0">Photos, icons and fonts packed in the app.</text>
+  <text class="ds" x="610" y="672.0">Pictures, fonts and data packed in the app.</text>
   <rect class="pill p-kb" x="610" y="681.5" width="56.6" height="16" rx="8"/><text class="k kb" x="617" y="693.0" textLength="42.6">FOLDER</text><text class="tn" x="674.6" y="693.0">assets/</text>
   <rect class="pill p-kb" x="610" y="701.5" width="49.5" height="16" rx="8"/><text class="k kb" x="617" y="713.0" textLength="35.5">FILES</text><text class="tn" x="667.5" y="713.0">constants/</text>
   <rect class="card-dash" data-id="net" x="594" y="926.0" width="300" height="76" rx="10" filter="url(#sh)"/>
@@ -132,22 +133,24 @@
   <path class="edge-c2" data-edge="layouts" d="M121,358.6 V433.4 Q116.6,433.4 116.6,424.0 V368.0 Q116.6,358.6 121,358.6 Z"/>
   <path class="edge-c3" data-edge="screens" d="M121,516.6 V643.4 Q116.6,643.4 116.6,634.0 V526.0 Q116.6,516.6 121,516.6 Z"/>
   <path class="edge-c4" data-edge="comps" d="M121,808.6 V891.4 Q116.6,891.4 116.6,882.0 V818.0 Q116.6,808.6 121,808.6 Z"/>
+  <path class="edge-c6" data-edge="style" d="M121,678.6 V773.4 Q116.6,773.4 116.6,764.0 V688.0 Q116.6,678.6 121,678.6 Z"/>
   <path class="edge-c5" data-edge="store" d="M599,126.6 V201.4 Q594.6,201.4 594.6,192.0 V136.0 Q594.6,126.6 599,126.6 Z"/>
   <path class="link c1" data-a="gate" data-b="router" data-m="1" d="M266.0,214.0 C266.0,225.3 266.0,236.7 266.0,248.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
   <path class="link c0" data-a="gate" data-b="screens" data-m="0" d="M116.0,187.0 C22.0,187.0 22.0,566.5 116.0,566.5" marker-end="url(#a-c0)"/>
   <path class="link c0" data-a="gate" data-b="state" data-m="0" d="M116.0,153.0 C-8.0,153.0 -8.0,978.0 116.0,978.0" marker-end="url(#a-c0)"/>
   <path class="link c0" data-a="gate" data-b="store" data-m="0" d="M416.0,170.0 C505.0,170.0 505.0,150.0 594.0,150.0" marker-end="url(#a-c0)"/>
   <path class="link c1" data-a="layouts" data-b="router" data-m="1" d="M266.0,358.0 C266.0,346.7 266.0,335.3 266.0,324.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
-  <path class="link c2" data-a="layouts" data-b="assets" data-m="0" d="M416.0,396.0 C505.0,396.0 505.0,652.7 594.0,652.7" marker-end="url(#a-c2)"/>
+  <path class="link c2" data-a="layouts" data-b="assets" data-m="0" d="M416.0,396.0 C505.0,396.0 505.0,649.2 594.0,649.2" marker-end="url(#a-c2)"/>
   <path class="link c1" data-a="screens" data-b="router" data-m="1" d="M116.0,539.5 C46.6,539.5 46.6,286.0 116.0,286.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
   <path class="link c3" data-a="screens" data-b="comps" data-m="0" d="M116.0,620.5 C51.2,620.5 51.2,850.0 116.0,850.0" marker-end="url(#a-c3)"/>
   <path class="link c3" data-a="screens" data-b="state" data-m="0" d="M116.0,593.5 C26.5,593.5 26.5,950.0 116.0,950.0" marker-end="url(#a-c3)"/>
   <path class="link c3" data-a="screens" data-b="style" data-m="0" d="M266.0,644.0 C266.0,655.3 266.0,666.7 266.0,678.0" marker-end="url(#a-c3)"/>
   <path class="link c3" data-a="screens" data-b="valid" data-m="0" d="M416.0,580.0 C505.0,580.0 505.0,518.4 594.0,518.4" marker-end="url(#a-c3)"/>
   <path class="link c3" data-a="screens" data-b="store" data-m="0" d="M416.0,544.0 C505.0,544.0 505.0,178.0 594.0,178.0" marker-end="url(#a-c3)"/>
-  <path class="link c3" data-a="screens" data-b="assets" data-m="0" d="M416.0,616.0 C505.0,616.0 505.0,678.0 594.0,678.0" marker-end="url(#a-c3)"/>
-  <path class="link c4" data-a="comps" data-b="assets" data-m="0" d="M416.0,850.0 C505.0,850.0 505.0,703.3 594.0,703.3" marker-end="url(#a-c4)"/>
+  <path class="link c3" data-a="screens" data-b="assets" data-m="0" d="M416.0,616.0 C505.0,616.0 505.0,668.4 594.0,668.4" marker-end="url(#a-c3)"/>
+  <path class="link c4" data-a="comps" data-b="assets" data-m="0" d="M416.0,850.0 C505.0,850.0 505.0,706.8 594.0,706.8" marker-end="url(#a-c4)"/>
   <path class="link c4" data-a="comps" data-b="style" data-m="0" d="M266.0,808.0 C266.0,796.7 266.0,785.3 266.0,774.0" marker-end="url(#a-c4)"/>
+  <path class="link c6" data-a="style" data-b="assets" data-m="0" d="M416.0,726.0 C505.0,726.0 505.0,687.6 594.0,687.6" marker-end="url(#a-c6)"/>
   <path class="link c5" data-a="store" data-b="device" data-m="0" d="M744.0,202.0 C744.0,213.3 744.0,224.7 744.0,236.0" marker-end="url(#a-c5)"/>
   <circle class="start h-c0" cx="116.0" cy="187.0" r="3.2"/>
   <circle class="start h-c0" cx="116.0" cy="153.0" r="3.2"/>
@@ -161,6 +164,7 @@
   <circle class="start h-c3" cx="416.0" cy="616.0" r="3.2"/>
   <circle class="start h-c4" cx="416.0" cy="850.0" r="3.2"/>
   <circle class="start h-c4" cx="266.0" cy="808.0" r="3.2"/>
+  <circle class="start h-c6" cx="416.0" cy="726.0" r="3.2"/>
   <circle class="start h-c5" cx="744.0" cy="202.0" r="3.2"/>
   <path class="link c3" d="M16,30 H54" marker-end="url(#a-c3)"/>
   <text class="lg" x="64" y="34">A uses B, in the colour of A's card</text>
