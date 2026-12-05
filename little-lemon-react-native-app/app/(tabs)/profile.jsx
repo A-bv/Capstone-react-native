@@ -10,9 +10,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
-import { icons, images } from '../../constants';
+import { colors, icons, images } from '../../constants';
 import { getUser, removeUser } from '../../utils/storage';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 const Profile = () => {
   const [userInfo, setUserInfo] = useState(null);
@@ -102,7 +103,13 @@ const Profile = () => {
         </View>
         <View className="items-center mt-6">
           <TouchableOpacity onPress={handleAccountPress} className="flex-row items-center">
-            <Image source={icons.logout} className="w-8 h-8 mr-2" />
+            {userInfo ? (
+              <Image source={icons.logout} className="w-8 h-8 mr-2" />
+            ) : (
+              <View className="mr-2">
+                <Ionicons name="person-add-outline" size={28} color={colors.secondary.pink} />
+              </View>
+            )}
             <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
           </TouchableOpacity>
         </View>
