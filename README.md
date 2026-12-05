@@ -23,18 +23,14 @@ Sign in or browse dishes as a guest · Filter the menu by category · Read the r
 The app follows a layered architecture: it is split into responsibilities, and each one can be tested alone.
 
 <p align="center">
-  <a href="docs/architecture-light.png">
+  <a href="docs/architecture-dark.png">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/blank.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
       <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, rules and bundled assets. There is no networking.">
     </picture>
   </a>
-  <a href="docs/architecture-dark.png">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="docs/blank.png">
-      <img src="docs/architecture-dark.png" width="100%" alt="">
-    </picture>
-  </a>
+  <br>
+  <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
 <details>
