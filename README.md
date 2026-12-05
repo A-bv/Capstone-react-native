@@ -35,7 +35,11 @@ The app is split into responsibilities, and each one can be tested alone.
   </picture>
 </p>
 
-**How screens change:** each file in `app/` is a screen, and the file name is its address, e.g. `sign-up.jsx` is `/sign-up`. At launch the *Router* opens `/`, which is the *Startup gate*. The gate decides where the app starts, e.g. on the menu if an account is saved. After that, the screen changes only when a button, link or tab gives the router an address.
+**How screens change**
+
+- **A screen is a `.jsx` file** in `app/`, and the file name is its address, e.g. `sign-up.jsx` is `/sign-up`.
+- **At launch**, the *Router* opens the *Startup gate*, and the gate picks the first screen, e.g. `home.jsx` if an account is saved.
+- **After launch**, the router opens a screen each time it is given an address, e.g. by a link, a tab or a button.
 
 <details>
 <summary><b>What each arrow is for</b></summary>
@@ -45,12 +49,12 @@ The app is split into responsibilities, and each one can be tested alone.
 | **At launch** | |
 | Router ↔ Layouts | • **The router** shows each group of screens the way its layout says.<br>• **Each layout** picks that way from the router's options, e.g. pages or tabs. |
 | Layouts → Assets | • **The layouts** load what all screens share, e.g. fonts and tab bar icons. |
-| Router ↔ Startup gate | • **The router** opens the gate first.<br>• **The gate** can ask the router for another screen, e.g. the menu. |
+| Router ↔ Startup gate | • **The router** opens the gate first.<br>• **The gate** can ask the router for another screen, e.g. `home.jsx`. |
 | Startup gate → Storage service | • **The gate** asks what is saved, to decide where the app starts, e.g. whether an account exists. |
 | Startup gate → Local state | • **The gate** keeps the answer there, and shows nothing while waiting. |
-| Startup gate → Screens | • **The gate** can also show the first screen itself, e.g. a welcome screen. |
+| Startup gate → Screens | • **The gate** can also show the first screen itself, e.g. `welcome.jsx`. |
 | **Showing a screen** | |
-| Router ↔ Screens | • **The router** shows the screen at the address it is given.<br>• **A screen** gives the router the next address when you tap a button or link. |
+| Router ↔ Screens | • **The router** shows the screen at the address it is given.<br>• **A screen** gives the router the next address, e.g. when you tap a link. |
 | Screens → Components | • **Screens** are built from shared pieces, e.g. a button or a form field. |
 | Screens, Components → Styling | • **Both** set colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
 | Styling → Assets | • **The styling** takes its colours from there, so each colour is defined once. |
