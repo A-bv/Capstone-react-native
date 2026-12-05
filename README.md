@@ -67,7 +67,12 @@ The app follows a layered architecture: it is split into responsibilities, and e
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-The common alternatives in React Native each solve a problem this app does not have: Redux shares state between many screens, MVVM moves heavy screen logic into view models, Clean Architecture separates several data sources, and feature folders organise many features.
+Each common alternative in React Native solves a problem this app does not have:
+
+- **Redux** shares state between many screens. Here no screen shares live state with another.
+- **MVVM** moves heavy screen logic into view models. Here the screens hold little logic, and the rules already have their own files.
+- **Clean Architecture** adds stricter layers between screens and data. Here there is one data source, so the extra layers would stay empty.
+- **Feature folders** group the code by feature. Here there are three features, so grouping by kind of file is easier to follow.
 
 </details>
 
