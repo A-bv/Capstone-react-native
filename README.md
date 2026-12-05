@@ -14,14 +14,14 @@
 
 Little Lemon is the mobile app of a fictional restaurant. It is written cross-platform with React Native to run on both iPhone and Android. It was first built as the final project of Meta's React Native course.
 
-## What you can do
+## Features
 
 - Sign up or sign in with just your email, or browse as a guest.
 - Filter the menu by category.
 - Read the restaurant's story and information.
 - Your account stays on your phone. Logging out erases it.
 
-## How it's built
+## Architecture
 
 The app follows a layered architecture: it is split into responsibilities, and each one can be tested alone.
 
@@ -32,43 +32,58 @@ The app follows a layered architecture: it is split into responsibilities, and e
   </picture>
 </p>
 
-**What the tags mean**
+<details>
+<summary><b>Vocabulary</b></summary>
 
-- `FILE`: code written for this app.
-- `LIBRARY`: code made by others, which the app calls when it needs it.
-- `FRAMEWORK`: code made by others, which runs the app and calls the app's code.
-- `CONFIG`: a settings file.
+- `FILE`: the app's own code.
+- `LIBRARY`: a tool written by others that the app uses for one job. The app calls it.
+- `FRAMEWORK`: what the app is built on, written by others. It sets how the app is written, and it calls the app's code.
+- `CONFIG`: a file of settings. A tool reads it to know how to work.
 
-**How the parts work together**
+</details>
 
-- **At launch**, the *Router* reads the *Layouts* to know how screens are displayed, then opens the first screen.
-- **To display itself**, a screen uses *Components*, *Styling* and *Assets*.
-- **To remember a value**, a screen uses *Local state* for a moment, or asks the *Storage service* to save it in the *Device store*.
-- **To check or decide something**, a screen asks a *Rule*.
-- **To change screen**, a screen gives the *Router* an address, and the router opens the screen at that address.
+### Workflow
+
+1. **Launch.** The app starts at the *Router*, whose job is to open screens.
+2. **Presentation.** Before opening a screen, the router reads the *Layout* of the folder that screen is in. A layout says how the screens of its folder are presented, e.g. as tabs.
+3. **Display.** The router opens the first *Screen*. The screen builds what you see from *Components*, e.g. a button, *Styling*, e.g. a colour, and *Assets*, e.g. a picture.
+4. **Interaction.** While you use the screen, it keeps temporary values in *Local state*, e.g. the text being typed. Before acting on them, the screen asks a *Rule*, e.g. whether an email is valid.
+5. **Saving.** To keep data, the screen asks the *Storage service*, which writes it in the *Device store*, e.g. an account.
+6. **Next screen.** To move on, the screen gives the router an address, e.g. `/home`, and the story continues at step 2.
 
 <details>
-<summary><b>What each arrow is for</b></summary>
+<summary><b>Arrows</b></summary>
 
 | Arrow | Why |
 | --- | --- |
-| **At launch** | |
-| Router ↔ Layouts | • **The router** reads each layout to know how to display the screens of that folder.<br>• **Each layout** answers with one of the router's ways to display screens, e.g. as stacked pages or as tabs. |
-| Layouts → Assets | • **The layouts** load what all screens share, e.g. fonts and tab bar icons. |
-| **Showing a screen** | |
-| Router ↔ Screens | • **The router** opens the screen whose file matches the address, e.g. `app/sign-up.jsx` for `/sign-up`.<br>• **A screen** gives the router the next address, e.g. when you tap a link. |
-| Screens → Components | • **Screens** are built from shared pieces, e.g. a button or a form field. |
+| **Launch and presentation** | |
+| Router ↔ Layouts | • **The router** reads each layout to know how to present the screens of that folder.<br>• **Each layout** answers with one of the router's ways to present screens. |
+| Layouts → Assets | • **The layouts** load what all screens share, e.g. fonts. |
+| Router ↔ Screens | • **The router** opens the screen whose file matches the address, e.g. `app/sign-up.jsx` for `/sign-up`.<br>• **A screen** gives the router the next address. |
+| **Display** | |
+| Screens → Components | • **Screens** are built from shared pieces. |
 | Screens, Components → Styling | • **Both** set colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
 | Styling → Assets | • **The styling** reads the colours kept in the assets, so each colour is defined once. |
-| Screens, Components → Assets | • **Both** show the pictures, icons and data kept in the assets, e.g. the dishes of a menu. |
-| **Reacting to you** | |
-| Screens → Local state | • **Screens** keep temporary values in local state, e.g. what you are typing. |
-| Screens → Rules | • **A screen** asks a rule to check or decide something before acting, e.g. `utils/validation.js` checks an email. |
+| Screens, Components → Assets | • **Both** show the pictures, icons and data kept in the assets. |
+| **Interaction** | |
+| Screens → Local state | • **Screens** keep temporary values in local state. |
+| Screens → Rules | • **A screen** asks a rule to check or decide something before acting. |
 | **Saving** | |
-| Screens → Storage service | • **Screens** ask for data to be saved, read or deleted, e.g. the first screen asks if an account is saved. No screen touches saved data itself. |
+| Screens → Storage service | • **Screens** ask for data to be saved, read or deleted. No screen touches saved data itself. |
 | Storage service → Device store | • **The storage service** writes the data on the phone, so it is still there after the app closes. |
 
 </details>
+
+### Why layered
+
+It is the simplest architecture that still lets each responsibility be tested alone. The others add something this app does not need:
+
+| Alternative | Why not here |
+| --- | --- |
+| Flux / Redux: one store for the state of the whole app | No screen shares live state with another. |
+| MVVM: a view model per screen | The screens hold little logic, and the rules already have their own files. |
+| Clean architecture: stricter layers | With one data source and one developer, the extra layers would stay empty. |
+| Feature folders: code grouped by feature | The app has three features. |
 
 ## Testing
 
@@ -78,7 +93,7 @@ The app follows a layered architecture: it is split into responsibilities, and e
 - The CI badge at the top shows whether they pass.
 - Run them with `npm test`.
 
-## Run it yourself
+## Getting started
 
 For developers. Requires [Node.js](https://nodejs.org/) 18 or later.
 
