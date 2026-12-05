@@ -34,7 +34,7 @@ afterEach(() => {
   jest.runOnlyPendingTimers();
 });
 
-const jane = { username: 'jane', email: 'jane@example.com' };
+const jane = { email: 'jane@example.com' };
 
 const fill = (screen, ...values) => {
   const inputs = screen.UNSAFE_getAllByType(TextInput);
@@ -47,36 +47,44 @@ beforeEach(async () => {
 });
 
 describe('sign up', () => {
-  it('shows the validation errors and saves nothing', async () => {
+  it('shows the validation error and saves nothing', async () => {
     const screen = render(<SignUp />);
     fireEvent.press(screen.getByText('Create account'));
 
-    expect(await screen.findByText('Username is required')).toBeTruthy();
+    expect(await screen.findByText('Email is required')).toBeTruthy();
     expect(await getUser()).toBeNull();
   });
 
-  it('clears a field error once the user types in it', async () => {
+  it('clears the error once the user types', async () => {
     const screen = render(<SignUp />);
     fireEvent.press(screen.getByText('Create account'));
-    await screen.findByText('Username is required');
-    fill(screen, jane.username);
+    await screen.findByText('Email is required');
+    fill(screen, 'j');
 
-    expect(screen.queryByText('Username is required')).toBeNull();
-    expect(screen.getByText('Email is required')).toBeTruthy();
+    expect(screen.queryByText('Email is required')).toBeNull();
+  });
+
+  it('rejects an invalid email and saves nothing', async () => {
+    const screen = render(<SignUp />);
+    fill(screen, 'not-an-email');
+    fireEvent.press(screen.getByText('Create account'));
+
+    expect(await screen.findByText('Email address is invalid')).toBeTruthy();
+    expect(await getUser()).toBeNull();
   });
 
   it('saves the account, signs the user in, then opens Home', async () => {
     const screen = render(<SignUp />);
-    fill(screen, jane.username, jane.email);
+    fill(screen, jane.email);
     fireEvent.press(screen.getByText('Create account'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     expect(await getSignedInUser()).toEqual(jane);
   });
 
-  it('saves the name and email without the spaces around them', async () => {
+  it('saves the email without the spaces around it', async () => {
     const screen = render(<SignUp />);
-    fill(screen, ` ${jane.username} `, ` ${jane.email} `);
+    fill(screen, ` ${jane.email} `);
     fireEvent.press(screen.getByText('Create account'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
@@ -87,7 +95,7 @@ describe('sign up', () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
     const screen = render(<SignUp />);
-    fill(screen, jane.username, jane.email);
+    fill(screen, jane.email);
     fireEvent.press(screen.getByText('Create account'));
 
     expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
@@ -189,7 +197,7 @@ describe('profile', () => {
 describe('the whole path', () => {
   it('lets a user sign in again after logging out', async () => {
     const signUp = render(<SignUp />);
-    fill(signUp, jane.username, jane.email);
+    fill(signUp, jane.email);
     fireEvent.press(signUp.getByText('Create account'));
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     signUp.unmount();

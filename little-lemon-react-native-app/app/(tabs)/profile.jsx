@@ -62,7 +62,7 @@ const Profile = () => {
 
   // Deleting cannot be undone, so it asks first.
   const confirmDelete = () => {
-    Alert.alert('Delete account', 'Your name and email will be erased from this phone.', [
+    Alert.alert('Delete account', 'Your email will be erased from this phone.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Delete', style: 'destructive', onPress: deleteAccount },
     ]);
@@ -93,11 +93,10 @@ const Profile = () => {
     );
   }
 
-  const username = userInfo?.username || 'Guest User';
-  const email = userInfo?.email || '';
+  const title = userInfo?.email || 'Guest User';
   const accountText = userInfo
-    ? 'Your name and email are saved on this phone only. Log out and your email signs you in again, or delete the account to erase them.'
-    : 'You are browsing as a guest. Create an account to see your name and email here.';
+    ? 'Your email is saved on this phone only. Log out to come back later, or delete the account.'
+    : 'You are browsing as a guest. Create an account to see your email here.';
   const accountActionText = userInfo ? 'Logout' : 'Create account';
 
   return (
@@ -106,8 +105,7 @@ const Profile = () => {
       <ScrollView className="bg-highlight-lightGray p-4">
         <View className="items-center mb-6">
           <Image source={images.profile} className="w-32 h-32 rounded-full mb-4 bg-gray-300" />
-          <Text className="text-2xl font-bold text-highlight-darkGray">{username}</Text>
-          <Text className="text-base text-highlight-darkGray">{email}</Text>
+          <Text className="text-2xl font-bold text-highlight-darkGray text-center">{title}</Text>
         </View>
         <View className="mt-6">
           <Text className="text-lg font-bold text-highlight-darkGray mb-2">ACCOUNT</Text>

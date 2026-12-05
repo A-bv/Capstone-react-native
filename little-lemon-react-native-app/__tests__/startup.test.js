@@ -29,7 +29,7 @@ beforeEach(async () => {
 
 describe('startup gate', () => {
   it('opens the menu when a user is signed in', async () => {
-    await saveUser({ username: 'jane', email: 'jane@example.com' });
+    await saveUser({ email: 'jane@example.com' });
     await signIn();
     const screen = render(<StartupGate />);
 
@@ -37,7 +37,7 @@ describe('startup gate', () => {
   });
 
   it('shows the welcome screen when the account is signed out', async () => {
-    await saveUser({ username: 'jane', email: 'jane@example.com' });
+    await saveUser({ email: 'jane@example.com' });
     const screen = render(<StartupGate />);
 
     expect(await screen.findByText('Continue with Email')).toBeTruthy();

@@ -1,21 +1,15 @@
-// Returns one error message per invalid field, or an empty object.
-export const validateSignUp = (form) => {
-  const errors = {};
+// Returns an error message, or null when the email can be used for a new account.
+export const validateSignUp = (email) => {
   // Trimmed, so that spaces alone count as empty.
-  const username = form.username?.trim();
-  const email = form.email?.trim();
+  const typed = email?.trim();
 
-  if (!username) {
-    errors.username = 'Username is required';
+  if (!typed) {
+    return 'Email is required';
   }
-
-  if (!email) {
-    errors.email = 'Email is required';
-  } else if (!/\S+@\S+\.\S+/.test(email)) {
-    errors.email = 'Email address is invalid';
+  if (!/\S+@\S+\.\S+/.test(typed)) {
+    return 'Email address is invalid';
   }
-
-  return errors;
+  return null;
 };
 
 // There is no server, so signing in means typing the email of the account

@@ -9,32 +9,29 @@ import { validateSignUp } from '../../utils/validation';
 import { saveUser, signIn } from '../../utils/storage';
 
 const SignUp = () => {
-  const [form, setForm] = useState({
-    username: '',
-    email: '',
-  });
-  const [errors, setErrors] = useState({});
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
 
-  // Typing in a field also clears that field's error.
-  const update = (field, value) => {
-    setForm({ ...form, [field]: value });
-    setErrors({ ...errors, [field]: undefined });
+  // Typing also clears the error.
+  const update = (value) => {
+    setEmail(value);
+    setError(null);
   };
 
   const submit = async () => {
     setErrorMessage('');
-    const validationErrors = validateSignUp(form);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    const validationError = validateSignUp(email);
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await saveUser({ username: form.username.trim(), email: form.email.trim() });
+      await saveUser({ email: email.trim() });
       await signIn();
       router.replace('/home');
     } catch (error) {
@@ -55,20 +52,12 @@ const SignUp = () => {
           </Text>
 
           <FormField
-            title="Username"
-            value={form.username}
-            handleChangeText={(value) => update('username', value)}
-            otherStyles="mt-10"
-            error={errors.username}
-          />
-
-          <FormField
             title="Email"
-            value={form.email}
-            handleChangeText={(value) => update('email', value)}
-            otherStyles="mt-7"
+            value={email}
+            handleChangeText={update}
+            otherStyles="mt-10"
             keyboardType="email-address"
-            error={errors.email}
+            error={error}
           />
 
           {errorMessage ? (

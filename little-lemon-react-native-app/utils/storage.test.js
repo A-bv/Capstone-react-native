@@ -15,18 +15,18 @@ describe('storage', () => {
   });
 
   it('saves and retrieves a user', async () => {
-    const user = { username: 'jane', email: 'jane@example.com' };
+    const user = { email: 'jane@example.com' };
     await saveUser(user);
     expect(await getUser()).toEqual(user);
   });
 
   it('passes storage errors to the caller', async () => {
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
-    await expect(saveUser({ username: 'jane' })).rejects.toThrow('disk full');
+    await expect(saveUser({ email: 'jane@example.com' })).rejects.toThrow('disk full');
   });
 
   it('gives the account only while its owner is signed in', async () => {
-    const user = { username: 'jane', email: 'jane@example.com' };
+    const user = { email: 'jane@example.com' };
     await saveUser(user);
     expect(await getSignedInUser()).toBeNull();
 
@@ -35,7 +35,7 @@ describe('storage', () => {
   });
 
   it('keeps the account when its owner signs out', async () => {
-    const user = { username: 'jane', email: 'jane@example.com' };
+    const user = { email: 'jane@example.com' };
     await saveUser(user);
     await signIn();
     await signOut();
@@ -45,7 +45,7 @@ describe('storage', () => {
   });
 
   it('removes a stored user and the signed-in mark', async () => {
-    await saveUser({ username: 'jane' });
+    await saveUser({ email: 'jane@example.com' });
     await signIn();
     await removeUser();
 
