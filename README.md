@@ -71,6 +71,13 @@ The app follows a layered architecture: it is split into responsibilities, and e
 
 </details>
 
+<details>
+<summary><b>Why layered</b></summary>
+
+A layered architecture is the simplest one that keeps each responsibility separate and testable alone. The common alternatives in React Native each solve a problem this app does not have: Redux shares state between many screens, MVVM moves heavy screen logic into view models, Clean Architecture separates several data sources, and feature folders organise many features.
+
+</details>
+
 ### Workflow
 
 1. **Launch.** The app starts at the *Router*, whose job is to open screens.
@@ -79,17 +86,6 @@ The app follows a layered architecture: it is split into responsibilities, and e
 4. **Interaction.** While you use the screen, it keeps temporary values in *Local state*, e.g. the text being typed. Before acting on them, the screen asks a *Rule*, e.g. whether an email is valid.
 5. **Saving.** To keep data, the screen asks the *Storage service*, which writes it in the *Device store*, e.g. an account.
 6. **Next screen.** To move on, the screen gives the router an address, e.g. `/home`, and the story continues at step 2.
-
-### Why layered
-
-It is the simplest architecture that still lets each responsibility be tested alone. The others add something this app does not need:
-
-| Alternative | Why not here |
-| --- | --- |
-| Flux / Redux: one store for the state of the whole app | No screen shares live state with another. |
-| MVVM: a view model per screen | The screens hold little logic, and the rules already have their own files. |
-| Clean architecture: stricter layers | With one data source and one developer, the extra layers would stay empty. |
-| Feature folders: code grouped by feature | The app has three features. |
 
 ## Testing
 
