@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../../constants';
-import FormField from '../../components/FormField.jsx';
-import CustomButton from '../../components/CustomButton.jsx';
+import FormField from '../../components/FormField';
+import CustomButton from '../../components/CustomButton';
 import { Ionicons } from '@expo/vector-icons';
 import { getUser } from '../../utils/storage';
 import { validateSignIn } from '../../utils/validation';

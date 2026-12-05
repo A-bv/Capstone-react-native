@@ -1,5 +1,4 @@
 import { Image, View } from 'react-native';
-import React from 'react';
 import { Tabs } from 'expo-router';
 import { colors, icons } from '../../constants';
 

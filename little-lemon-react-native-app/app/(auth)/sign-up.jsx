@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, Text, ScrollView, Image } from 'react-native';
-import { Link, router } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../../constants';
-import FormField from '../../components/FormField.jsx';
-import CustomButton from '../../components/CustomButton.jsx';
+import FormField from '../../components/FormField';
+import CustomButton from '../../components/CustomButton';
 import { validateSignUp } from '../../utils/validation';
 import { saveUser } from '../../utils/storage';
 
@@ -16,6 +16,7 @@ const SignUp = () => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const router = useRouter();
 
   // Typing in a field also clears that field's error.
   const update = (field, value) => {

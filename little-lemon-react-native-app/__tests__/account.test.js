@@ -1,6 +1,5 @@
 // Screen tests for the account flows. They live outside app/ so that
 // Expo Router does not treat them as screens.
-import React from 'react';
 import { Alert, TextInput } from 'react-native';
 import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,10 +22,6 @@ const mockRouter = {
   canDismiss: jest.fn(() => false),
 };
 jest.mock('expo-router', () => ({
-  // A getter, because this runs before mockRouter is assigned.
-  get router() {
-    return mockRouter;
-  },
   useRouter: () => mockRouter,
   // In tests a screen is shown once, so focus means mount.
   useFocusEffect: (effect) => require('react').useEffect(effect, [effect]),

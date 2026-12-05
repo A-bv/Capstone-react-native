@@ -1,12 +1,13 @@
-import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, Text, Image, View } from 'react-native';
-import { router, Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, images } from '../constants';
 import CustomButton from '../components/CustomButton';
 
 const Welcome = () => {
+  const router = useRouter();
+
   return (
     <SafeAreaView className="bg-primary-green h-full">
       <ScrollView

@@ -1,5 +1,4 @@
 // Screen test for the menu's category filter.
-import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
 import Home from '../app/(tabs)/home';
 
