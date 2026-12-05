@@ -16,7 +16,7 @@ A phone app for a fictional restaurant, built as the final project of Meta's Rea
 
 ## What you can do
 
-- Sign up with your email, or look around as a guest.
+- Sign up with your email, or look around as a guest. There is no password: to sign in, type the email saved on this phone.
 - Browse the menu by category, and read the restaurant's story, hours and contact details.
 - Keep your data private: the account stays on your phone, and logging out erases it.
 
