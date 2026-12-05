@@ -1,6 +1,6 @@
 // Screen tests for the account flows. They live outside app/ so that
 // Expo Router does not treat them as screens.
-import { TextInput } from 'react-native';
+import { Alert, TextInput } from 'react-native';
 import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SignUp from '../app/(auth)/sign-up';
@@ -137,6 +137,37 @@ describe('profile', () => {
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
     expect(await getSignedInUser()).toBeNull();
     expect(await getUser()).toEqual(jane);
+  });
+
+  it('deletes the account after the user confirms', async () => {
+    // Press the confirm button of the alert.
+    jest
+      .spyOn(Alert, 'alert')
+      .mockImplementation((title, message, buttons) =>
+        buttons.find((button) => button.text === 'Delete').onPress(),
+      );
+    await saveUser(jane);
+    await signIn();
+    const screen = render(<Profile />);
+    fireEvent.press(await screen.findByText('Delete account'));
+
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
+    expect(await getUser()).toBeNull();
+  });
+
+  it('keeps the account when the user cancels the deletion', async () => {
+    jest
+      .spyOn(Alert, 'alert')
+      .mockImplementation((title, message, buttons) =>
+        buttons.find((button) => button.text === 'Cancel').onPress?.(),
+      );
+    await saveUser(jane);
+    await signIn();
+    const screen = render(<Profile />);
+    fireEvent.press(await screen.findByText('Delete account'));
+
+    expect(await getSignedInUser()).toEqual(jane);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 
   it('shows a signed-out user as a guest', async () => {
