@@ -1,160 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 1066" width="914" height="1066" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1064" width="920" height="1064" role="img" aria-labelledby="title desc">
   <title id="title">Little Lemon architecture</title>
   <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. Layouts uses Router, and the reverse. Layouts uses Assets. Screens uses Router, and the reverse. Screens uses Components. Screens uses Local state. Screens uses Styling. Screens uses Rules. Screens uses Storage service. Screens uses Assets. Components uses Assets. Components uses Styling. Styling uses Assets. Storage service uses Device store.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
-    .band-dash { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.4; stroke-dasharray: 6 5; }
     .card { fill: #ffffff; stroke: #dfe3e8; stroke-width: 1; }
-    .card-dash { fill: #ffffff; stroke: #afb8c1; stroke-width: 1.2; stroke-dasharray: 5 4; }
-    .key { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
     .layer { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0969da; letter-spacing: 0.1em; }
-    .layer-off { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8c959f; letter-spacing: 0.1em; }
     .sub { font: italic 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7781; }
     .nm { font: 600 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .nm-off { font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7781; }
-    .cl { font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8c959f; }
     .ds { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #424a53; }
     .k { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.06em; }
-    .kb { fill: #0969da; }
-    .kp { fill: #8250df; }
-    .kg { fill: #1a7f37; }
-    .ko { fill: #bc4c00; }
-    .kn { fill: #8c959f; }
-    .sep { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #afb8c1; }
+    .kb { fill: #0969da; } .kp { fill: #8250df; } .kg { fill: #1a7f37; } .ko { fill: #bc4c00; } .kn { fill: #6e7781; }
     .tn { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #59636e; }
     .lg { font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
-    .link { stroke: #59636e; stroke-width: 1.7; fill: none; stroke-linecap: round; }
+    .link { stroke-width: 1.7; fill: none; stroke-linecap: round; }
     .start { stroke: #ffffff; stroke-width: 1.4; }
     .go { fill: #1f2328; }
     .go-t { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; letter-spacing: 0.06em; }
     .pill { fill-opacity: 0.11; }
     .p-kb { fill: #0969da; } .p-kp { fill: #8250df; } .p-kg { fill: #1a7f37; } .p-ko { fill: #bc4c00; } .p-kn { fill: #8c959f; }
-    .link.c0 { stroke: #0b7f86; } .h-c0 { fill: #0b7f86; } .edge-c0 { fill: #0b7f86; } .link.c1 { stroke: #b3243b; } .h-c1 { fill: #b3243b; } .edge-c1 { fill: #b3243b; } .link.c2 { stroke: #6b7a0f; } .h-c2 { fill: #6b7a0f; } .edge-c2 { fill: #6b7a0f; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .edge-c3 { fill: #c2359b; } .link.c4 { stroke: #8a5a2b; } .h-c4 { fill: #8a5a2b; } .edge-c4 { fill: #8a5a2b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .edge-c5 { fill: #4a5568; }
-    .link.c6 { stroke: #5746af; } .h-c6 { fill: #5746af; } .edge-c6 { fill: #5746af; }
+
+    .band-dash { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.4; stroke-dasharray: 6 5; }
+    .card-dash { fill: #ffffff; stroke: #afb8c1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .layer-off { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8c959f; letter-spacing: 0.1em; }
+    .nm-off { font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7781; }
+    .link.c1 { stroke: #b3243b; } .h-c1 { fill: #b3243b; } .link.c2 { stroke: #6b7a0f; } .h-c2 { fill: #6b7a0f; } .link.c3 { stroke: #c2359b; } .h-c3 { fill: #c2359b; } .link.c4 { stroke: #8a5a2b; } .h-c4 { fill: #8a5a2b; } .link.c5 { stroke: #4a5568; } .h-c5 { fill: #4a5568; } .link.c6 { stroke: #5746af; } .h-c6 { fill: #5746af; }
   </style>
-  <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
-  <rect class="bg" x="0" y="0" width="914" height="1066" rx="14"/>
-  <rect class="band" data-block="nav" x="108" y="92.0" width="316" height="228" rx="14"/>
-  <text class="layer" x="124" y="114">NAVIGATION</text>
-  <text class="sub" x="236" y="114">picks which screen is shown</text>
-  <rect class="band" data-block="pres" x="108" y="360.0" width="316" height="528" rx="14"/>
-  <text class="layer" x="124" y="382">PRESENTATION</text>
-  <text class="sub" x="254" y="382">what the user sees</text>
-  <rect class="band" data-block="pers" x="586" y="92.0" width="316" height="228" rx="14"/>
-  <text class="layer" x="602" y="114">PERSISTENCE</text>
-  <text class="sub" x="714" y="114">saved on the phone</text>
-  <rect class="band" data-block="logic" x="586" y="360.0" width="316" height="118" rx="14"/>
-  <text class="layer" x="602" y="382.0">LOGIC</text>
-  <text class="sub" x="658" y="382.0">rules behind the screens</text>
-  <rect class="band" data-block="built" x="586" y="509.6" width="316" height="138" rx="14"/>
-  <text class="layer" x="602" y="531.6">BUILT-IN CONTENT</text>
-  <text class="sub" x="758" y="531.6">shipped in the app</text>
-  <rect class="band-dash" data-block="net" x="586" y="770.0" width="316" height="118" rx="14"/>
-  <text class="layer-off" x="602" y="792.0">NETWORKING</text>
-  <text class="sub" x="712" y="792.0">talking to a server</text>
-  <rect class="card" data-id="router" x="116" y="126.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="132" y="148.0">Router</text>
-  <rect class="go" x="352" y="134" width="54" height="18" rx="9"/><text class="go-t" x="379" y="146.8" text-anchor="middle" textLength="36">START</text>
-  <text class="ds" x="132" y="168">Opens a screen when given its address.</text>
-  <rect class="pill p-kp" x="132" y="177.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="189" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="189">Expo Router</text>
-  <rect class="card" data-id="layouts" x="116" y="236.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="132" y="258.0">Layouts</text>
-  <text class="ds" x="132" y="278">Define how each group of screens is shown.</text>
-  <rect class="pill p-kb" x="132" y="287.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="299" textLength="35.5">FILES</text><text class="tn" x="189.5" y="299">_layout.jsx (one per folder)</text>
-  <rect class="card" data-id="screens" x="116" y="394.0" width="300" height="128" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="132" y="416.0">Screens</text>
-  <text class="ds" x="132" y="436">Show content and interact with the user.</text>
-  <rect class="pill p-kb" x="132" y="445.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="457" textLength="35.5">FILES</text><text class="tn" x="189.5" y="457">app/name.jsx</text>
-  <rect class="card" data-id="style" x="116" y="556.0" width="300" height="96" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="132" y="578.0">Styling</text>
-  <text class="ds" x="132" y="598">Turns short codes into colours and fonts.</text>
-  <rect class="pill p-kp" x="132" y="607.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="619" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="619">NativeWind</text>
-  <rect class="pill p-kg" x="132" y="627.5" width="56.6" height="16" rx="8"/><text class="k kg" x="139" y="639" textLength="42.6">CONFIG</text><text class="tn" x="196.6" y="639">tailwind.config.js</text>
-  <rect class="card" data-id="comps" x="116" y="686.0" width="300" height="84" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="132" y="708.0">Components</text>
-  <text class="ds" x="132" y="728">Display pieces that several screens reuse.</text>
-  <rect class="pill p-kb" x="132" y="737.5" width="49.5" height="16" rx="8"/><text class="k kb" x="139" y="749" textLength="35.5">FILES</text><text class="tn" x="189.5" y="749">components/Name.jsx</text>
-  <rect class="card" data-id="state" x="116" y="804.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="132" y="826.0">Local state</text>
-  <text class="ds" x="132" y="846">Holds values until the app closes.</text>
-  <rect class="pill p-kp" x="132" y="855.5" width="63.7" height="16" rx="8"/><text class="k kp" x="139" y="867" textLength="49.7">LIBRARY</text><text class="tn" x="203.7" y="867">React (useState)</text>
-  <rect class="card" data-id="store" x="594" y="126.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="610" y="148.0">Storage service</text>
-  <text class="ds" x="610" y="168">Saves, reads and deletes the app's data.</text>
-  <rect class="pill p-kb" x="610" y="177.5" width="42.4" height="16" rx="8"/><text class="k kb" x="617" y="189" textLength="28.4">FILE</text><text class="tn" x="660.4" y="189">utils/storage.js</text>
-  <rect class="card" data-id="device" x="594" y="236.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="610" y="258.0">Device store</text>
-  <text class="ds" x="610" y="278">Keeps saved data on the phone.</text>
-  <rect class="pill p-kp" x="610" y="287.5" width="63.7" height="16" rx="8"/><text class="k kp" x="617" y="299" textLength="49.7">LIBRARY</text><text class="tn" x="681.7" y="299">AsyncStorage</text>
-  <rect class="card" data-id="valid" x="594" y="394.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="610" y="416.0">Rules</text>
-  <text class="ds" x="610" y="436.0">Check or decide one thing for a screen.</text>
-  <rect class="pill p-kb" x="610" y="445.5" width="49.5" height="16" rx="8"/><text class="k kb" x="617" y="457.0" textLength="35.5">FILES</text><text class="tn" x="667.5" y="457.0">utils/name.js</text>
-  <rect class="card" data-id="assets" x="594" y="543.6" width="300" height="96" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="610" y="565.6">Assets</text>
-  <text class="ds" x="610" y="585.6">Hold pictures, fonts and data for the app.</text>
-  <rect class="pill p-kb" x="610" y="595.1" width="56.6" height="16" rx="8"/><text class="k kb" x="617" y="606.6" textLength="42.6">FOLDER</text><text class="tn" x="674.6" y="606.6">assets/</text>
-  <rect class="pill p-kb" x="610" y="615.1" width="49.5" height="16" rx="8"/><text class="k kb" x="617" y="626.6" textLength="35.5">FILES</text><text class="tn" x="667.5" y="626.6">constants/name.js</text>
-  <rect class="card-dash" data-id="net" x="594" y="804.0" width="300" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm-off" x="610" y="826.0">None</text>
-  <text class="ds" x="610" y="846.0">No server: data stays on the phone.</text>
-  <rect class="pill p-kn" x="610" y="855.5" width="42.4" height="16" rx="8"/><text class="k kn" x="617" y="867.0" textLength="28.4">NONE</text><text class="tn" x="660.4" y="867.0">nothing to build</text>
-  <path class="edge-c1" data-edge="router" d="M121,126.6 V201.4 Q116.6,201.4 116.6,192.0 V136.0 Q116.6,126.6 121,126.6 Z"/>
-  <path class="edge-c2" data-edge="layouts" d="M121,236.6 V311.4 Q116.6,311.4 116.6,302.0 V246.0 Q116.6,236.6 121,236.6 Z"/>
-  <path class="edge-c3" data-edge="screens" d="M121,394.6 V521.4 Q116.6,521.4 116.6,512.0 V404.0 Q116.6,394.6 121,394.6 Z"/>
-  <path class="edge-c4" data-edge="comps" d="M121,686.6 V769.4 Q116.6,769.4 116.6,760.0 V696.0 Q116.6,686.6 121,686.6 Z"/>
-  <path class="edge-c6" data-edge="style" d="M121,556.6 V651.4 Q116.6,651.4 116.6,642.0 V566.0 Q116.6,556.6 121,556.6 Z"/>
-  <path class="edge-c5" data-edge="store" d="M599,126.6 V201.4 Q594.6,201.4 594.6,192.0 V136.0 Q594.6,126.6 599,126.6 Z"/>
-  <path class="link c1" data-a="layouts" data-b="router" data-m="1" d="M266.0,236.0 C266.0,224.7 266.0,213.3 266.0,202.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
-  <path class="link c2" data-a="layouts" data-b="assets" data-m="0" d="M416.0,274.0 C505.0,274.0 505.0,562.8 594.0,562.8" marker-end="url(#a-c2)"/>
-  <path class="link c1" data-a="screens" data-b="router" data-m="1" d="M116.0,417.5 C46.6,417.5 46.6,164.0 116.0,164.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
-  <path class="link c3" data-a="screens" data-b="comps" data-m="0" d="M116.0,498.5 C51.2,498.5 51.2,728.0 116.0,728.0" marker-end="url(#a-c3)"/>
-  <path class="link c3" data-a="screens" data-b="state" data-m="0" d="M116.0,471.5 C26.5,471.5 26.5,828.0 116.0,828.0" marker-end="url(#a-c3)"/>
-  <path class="link c3" data-a="screens" data-b="style" data-m="0" d="M266.0,522.0 C266.0,533.3 266.0,544.7 266.0,556.0" marker-end="url(#a-c3)"/>
-  <path class="link c3" data-a="screens" data-b="valid" data-m="0" d="M416.0,458.0 C505.0,458.0 505.0,432.0 594.0,432.0" marker-end="url(#a-c3)"/>
-  <path class="link c3" data-a="screens" data-b="store" data-m="0" d="M416.0,422.0 C505.0,422.0 505.0,178.0 594.0,178.0" marker-end="url(#a-c3)"/>
-  <path class="link c3" data-a="screens" data-b="assets" data-m="0" d="M416.0,494.0 C505.0,494.0 505.0,582.0 594.0,582.0" marker-end="url(#a-c3)"/>
-  <path class="link c4" data-a="comps" data-b="assets" data-m="0" d="M416.0,728.0 C505.0,728.0 505.0,620.4 594.0,620.4" marker-end="url(#a-c4)"/>
-  <path class="link c4" data-a="comps" data-b="style" data-m="0" d="M266.0,686.0 C266.0,674.7 266.0,663.3 266.0,652.0" marker-end="url(#a-c4)"/>
-  <path class="link c6" data-a="style" data-b="assets" data-m="0" d="M416.0,604.0 C505.0,604.0 505.0,601.2 594.0,601.2" marker-end="url(#a-c6)"/>
-  <path class="link c5" data-a="store" data-b="device" data-m="0" d="M744.0,202.0 C744.0,213.3 744.0,224.7 744.0,236.0" marker-end="url(#a-c5)"/>
-  <circle class="start h-c2" cx="416.0" cy="274.0" r="3.2"/>
-  <circle class="start h-c3" cx="116.0" cy="498.5" r="3.2"/>
-  <circle class="start h-c3" cx="116.0" cy="471.5" r="3.2"/>
-  <circle class="start h-c3" cx="266.0" cy="522.0" r="3.2"/>
-  <circle class="start h-c3" cx="416.0" cy="458.0" r="3.2"/>
-  <circle class="start h-c3" cx="416.0" cy="422.0" r="3.2"/>
-  <circle class="start h-c3" cx="416.0" cy="494.0" r="3.2"/>
-  <circle class="start h-c4" cx="416.0" cy="728.0" r="3.2"/>
-  <circle class="start h-c4" cx="266.0" cy="686.0" r="3.2"/>
-  <circle class="start h-c6" cx="416.0" cy="604.0" r="3.2"/>
-  <circle class="start h-c5" cx="744.0" cy="202.0" r="3.2"/>
-  <path class="link c3" d="M16,30 H54" marker-end="url(#a-c3)"/>
-  <text class="lg" x="64" y="34">A uses B, in the colour of A's card</text>
-  <path class="link c1" d="M318,30 H356" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
-  <text class="lg" x="366" y="34">each uses the other</text>
-  <rect class="band-dash" x="548" y="22" width="34" height="16" rx="5"/>
-  <text class="lg" x="592" y="34">a layer this app does not have</text>
-  <rect class="pill p-kb" x="14.0" y="50.5" width="42.4" height="16" rx="8"/><text class="k kb" x="21.0" y="62" textLength="28.4">FILE</text><text class="lg" x="64.4" y="62">the app's own code</text>
-  <rect class="pill p-kp" x="186.3" y="50.5" width="63.7" height="16" rx="8"/><text class="k kp" x="193.3" y="62" textLength="49.7">LIBRARY</text><text class="lg" x="258.0" y="62">code used for one job</text>
-  <rect class="pill p-kp" x="390.3" y="50.5" width="77.9" height="16" rx="8"/><text class="k kp" x="397.3" y="62" textLength="63.9">FRAMEWORK</text><text class="lg" x="476.2" y="62">code the app is built on</text>
-  <rect class="pill p-kg" x="617.3" y="50.5" width="56.6" height="16" rx="8"/><text class="k kg" x="624.3" y="62" textLength="42.6">CONFIG</text><text class="lg" x="681.9" y="62">settings</text>
-  <rect class="pill p-ko" x="740.7" y="50.5" width="70.8" height="16" rx="8"/><text class="k ko" x="747.7" y="62" textLength="56.8">LANGUAGE</text><text class="lg" x="819.5" y="62">code language</text>
-  <rect class="band" x="12" y="912" width="890" height="142" rx="14"/>
-  <text class="layer" x="28" y="934">PLATFORM</text>
-  <text class="sub" x="124" y="934">what everything above is written in and runs on</text>
-  <rect class="card" x="20" y="946" width="286" height="98" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="36" y="968">Language</text>
-  <text class="ds" x="36" y="988">All the code is JavaScript.</text>
-  <rect class="pill p-ko" x="36" y="997.5" width="70.8" height="16" rx="8"/><text class="k ko" x="43" y="1009" textLength="56.8">LANGUAGE</text><text class="tn" x="114.8" y="1009">JavaScript</text>
-  <rect class="card" x="314" y="946" width="286" height="98" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="330" y="968">React Native</text>
-  <text class="ds" x="330" y="988">Makes the iPhone and Android app.</text>
-  <rect class="pill p-kp" x="330" y="997.5" width="77.9" height="16" rx="8"/><text class="k kp" x="337" y="1009" textLength="63.9">FRAMEWORK</text><text class="tn" x="415.9" y="1009">React Native</text>
-  <rect class="card" x="608" y="946" width="286" height="98" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="624" y="968">Expo</text>
-  <text class="ds" x="624" y="988">Tools that build and run the app.</text>
-  <rect class="pill p-kp" x="624" y="997.5" width="77.9" height="16" rx="8"/><text class="k kp" x="631" y="1009" textLength="63.9">FRAMEWORK</text><text class="tn" x="709.9" y="1009">Expo</text>
-  <rect class="pill p-kg" x="624" y="1017.5" width="56.6" height="16" rx="8"/><text class="k kg" x="631" y="1029" textLength="42.6">CONFIG</text><text class="tn" x="688.6" y="1029">app.json</text>
+  <defs><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c5" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
+  <rect class="bg" x="0" y="0" width="920" height="1064" rx="14"/>
+  <path class="link c3" d="M16,30 L64,30" marker-end="url(#a-c3)"/><text class="lg" x="74" y="34">A uses B, in the colour of A's card</text>
+  <path class="link c1" d="M318,30 L366,30" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/><text class="lg" x="376" y="34">each uses the other</text>
+  <rect class="band-dash" x="548" y="22" width="34" height="16" rx="5"/><text class="lg" x="592" y="34">a layer this app does not have</text>
+  <rect class="pill p-kb" x="16.0" y="48.5" width="43.4" height="16" rx="8"/><text class="k kb" x="23.0" y="60" textLength="29.4">FILE</text><text class="lg" x="67.4" y="60">the app's own code</text>
+  <rect class="pill p-kp" x="186.0" y="48.5" width="64.7" height="16" rx="8"/><text class="k kp" x="193.0" y="60" textLength="50.7">LIBRARY</text><text class="lg" x="258.7" y="60">code used for one job</text>
+  <rect class="pill p-kp" x="390.0" y="48.5" width="78.9" height="16" rx="8"/><text class="k kp" x="397.0" y="60" textLength="64.9">FRAMEWORK</text><text class="lg" x="476.9" y="60">code the app is built on</text>
+  <rect class="pill p-kg" x="617.0" y="48.5" width="57.6" height="16" rx="8"/><text class="k kg" x="624.0" y="60" textLength="43.6">CONFIG</text><text class="lg" x="682.6" y="60">settings</text>
+  <rect class="pill p-ko" x="741.0" y="48.5" width="71.8" height="16" rx="8"/><text class="k ko" x="748.0" y="60" textLength="57.8">LANGUAGE</text><text class="lg" x="820.8" y="60">code language</text>
+  <rect class="band" x="100" y="92" width="340" height="224" rx="14"/>
+  <text class="layer" x="116" y="114">NAVIGATION</text>
+  <text class="sub" x="230.0" y="114">picks which screen is shown</text>
+  <rect class="band" x="100" y="356" width="340" height="512" rx="14"/>
+  <text class="layer" x="116" y="378">PRESENTATION</text>
+  <text class="sub" x="250.4" y="378">what the user sees</text>
+  <rect class="band" x="560" y="92" width="340" height="224" rx="14"/>
+  <text class="layer" x="576" y="114">PERSISTENCE</text>
+  <text class="sub" x="700.2" y="114">saved on the phone</text>
+  <rect class="band" x="560" y="356" width="340" height="120" rx="14"/>
+  <text class="layer" x="576" y="378">LOGIC</text>
+  <text class="sub" x="639.0" y="378">rules behind the screens</text>
+  <rect class="band" x="560" y="516" width="340" height="140" rx="14"/>
+  <text class="layer" x="576" y="538">BUILT-IN CONTENT</text>
+  <text class="sub" x="751.2" y="538">shipped in the app</text>
+  <rect class="band-dash" x="560" y="748" width="340" height="120" rx="14"/>
+  <text class="layer-off" x="576" y="770">NETWORKING</text>
+  <text class="sub" x="690.0" y="770">talking to a server</text>
+  <rect class="card" x="108" y="126" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c1" x="108" y="129" width="4" height="70" rx="2"/>
+  <text class="nm" x="124" y="148">Router</text>
+  <rect class="go" x="368" y="134" width="54" height="18" rx="9"/><text class="go-t" x="395" y="146.8" text-anchor="middle" textLength="36">START</text>
+  <text class="ds" x="124" y="168">Opens a screen when given its address.</text>
+  <rect class="pill p-kp" x="124" y="177.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="189" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="189">Expo Router</text>
+  <rect class="card" x="108" y="230" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c2" x="108" y="233" width="4" height="70" rx="2"/>
+  <text class="nm" x="124" y="252">Layouts</text>
+  <text class="ds" x="124" y="272">Define how each group of screens is shown.</text>
+  <rect class="pill p-kb" x="124" y="281.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="293" textLength="36.5">FILES</text><text class="tn" x="182.5" y="293">_layout.jsx (one per folder)</text>
+  <rect class="card" x="108" y="390" width="324" height="128" rx="10" filter="url(#sh)"/>
+  <rect class="h-c3" x="108" y="393" width="4" height="122" rx="2"/>
+  <text class="nm" x="124" y="412">Screens</text>
+  <text class="ds" x="124" y="432">Show content and interact with the user.</text>
+  <rect class="pill p-kb" x="124" y="441.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="453" textLength="36.5">FILES</text><text class="tn" x="182.5" y="453">app/name.jsx</text>
+  <rect class="card" x="108" y="546" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c6" x="108" y="549" width="4" height="90" rx="2"/>
+  <text class="nm" x="124" y="568">Styling</text>
+  <text class="ds" x="124" y="588">Turns short codes into colours and fonts.</text>
+  <rect class="pill p-kp" x="124" y="597.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="609" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="609">NativeWind</text>
+  <rect class="pill p-kg" x="124" y="617.5" width="57.6" height="16" rx="8"/><text class="k kg" x="131" y="629" textLength="43.6">CONFIG</text><text class="tn" x="189.6" y="629">tailwind.config.js</text>
+  <rect class="card" x="108" y="670" width="324" height="84" rx="10" filter="url(#sh)"/>
+  <rect class="h-c4" x="108" y="673" width="4" height="78" rx="2"/>
+  <text class="nm" x="124" y="692">Components</text>
+  <text class="ds" x="124" y="712">Display pieces that several screens reuse.</text>
+  <rect class="pill p-kb" x="124" y="721.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="733" textLength="36.5">FILES</text><text class="tn" x="182.5" y="733">components/Name.jsx</text>
+  <rect class="card" x="108" y="782" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="124" y="804">Local state</text>
+  <text class="ds" x="124" y="824">Holds values until the app closes.</text>
+  <rect class="pill p-kp" x="124" y="833.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="845" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="845">React (useState)</text>
+  <rect class="card" x="568" y="126" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c5" x="568" y="129" width="4" height="70" rx="2"/>
+  <text class="nm" x="584" y="148">Storage service</text>
+  <text class="ds" x="584" y="168">Saves, reads and deletes the app's data.</text>
+  <rect class="pill p-kb" x="584" y="177.5" width="43.4" height="16" rx="8"/><text class="k kb" x="591" y="189" textLength="29.4">FILE</text><text class="tn" x="635.4" y="189">utils/storage.js</text>
+  <rect class="card" x="568" y="230" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="584" y="252">Device store</text>
+  <text class="ds" x="584" y="272">Keeps saved data on the phone.</text>
+  <rect class="pill p-kp" x="584" y="281.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="293" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="293">AsyncStorage</text>
+  <rect class="card" x="568" y="390" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="584" y="412">Rules</text>
+  <text class="ds" x="584" y="432">Check or decide one thing for a screen.</text>
+  <rect class="pill p-kb" x="584" y="441.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="453" textLength="36.5">FILES</text><text class="tn" x="642.5" y="453">utils/name.js</text>
+  <rect class="card" x="568" y="550" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="584" y="572">Assets</text>
+  <text class="ds" x="584" y="592">Hold pictures, fonts and data for the app.</text>
+  <rect class="pill p-kb" x="584" y="601.5" width="57.6" height="16" rx="8"/><text class="k kb" x="591" y="613" textLength="43.6">FOLDER</text><text class="tn" x="649.6" y="613">assets/</text>
+  <rect class="pill p-kb" x="584" y="621.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="633" textLength="36.5">FILES</text><text class="tn" x="642.5" y="633">constants/name.js</text>
+  <rect class="card-dash" x="568" y="782" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm-off" x="584" y="804">None</text>
+  <text class="ds" x="584" y="824">No server: data stays on the phone.</text>
+  <rect class="pill p-kn" x="584" y="833.5" width="43.4" height="16" rx="8"/><text class="k kn" x="591" y="845" textLength="29.4">NONE</text><text class="tn" x="635.4" y="845">nothing to build</text>
+  <path class="link c1" d="M270.0,202.0 L270.0,230.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
+  <path class="link c2" d="M432.0,268.0 C500.0,268.0 500.0,569.2 568.0,569.2" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="268.0" r="3.2"/>
+  <path class="link c1" d="M108.0,164.0 C39.4,164.0 39.4,413.0 108.0,413.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
+  <path class="link c3" d="M108.0,495.0 C45.7,495.0 45.7,712.0 108.0,712.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="495.0" r="3.2"/>
+  <path class="link c3" d="M108.0,468.1 C22.0,468.1 22.0,806.3 108.0,806.3" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="468.1" r="3.2"/>
+  <path class="link c3" d="M270.0,518.0 L270.0,546.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="270.0" cy="518.0" r="3.2"/>
+  <path class="link c3" d="M432.0,454.0 C500.0,454.0 500.0,428.0 568.0,428.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="454.0" r="3.2"/>
+  <path class="link c3" d="M432.0,418.2 C500.0,418.2 500.0,177.7 568.0,177.7" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="418.2" r="3.2"/>
+  <path class="link c3" d="M432.0,489.8 C500.0,489.8 500.0,588.4 568.0,588.4" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="489.8" r="3.2"/>
+  <path class="link c4" d="M432.0,712.0 C500.0,712.0 500.0,626.8 568.0,626.8" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="432.0" cy="712.0" r="3.2"/>
+  <path class="link c4" d="M270.0,670.0 L270.0,642.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="270.0" cy="670.0" r="3.2"/>
+  <path class="link c6" d="M432.0,594.0 C500.0,594.0 500.0,607.6 568.0,607.6" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="432.0" cy="594.0" r="3.2"/>
+  <path class="link c5" d="M730.0,202.0 L730.0,230.0" marker-end="url(#a-c5)"/><circle class="start h-c5" cx="730.0" cy="202.0" r="3.2"/>
+  <rect class="band" x="16" y="908" width="888" height="140" rx="14"/>
+  <text class="layer" x="32" y="930">PLATFORM</text>
+  <text class="sub" x="125.6" y="930">what everything above is written in and runs on</text>
+  <rect class="card" x="24.0" y="942" width="282.7" height="96" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="40.0" y="964">Language</text>
+  <text class="ds" x="40.0" y="984">All the code is JavaScript.</text>
+  <rect class="pill p-ko" x="40.0" y="993.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1005" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1005">JavaScript</text>
+  <rect class="card" x="318.7" y="942" width="282.7" height="96" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="334.7" y="964">React Native</text>
+  <text class="ds" x="334.7" y="984">Makes the iPhone and Android app.</text>
+  <rect class="pill p-kp" x="334.7" y="993.5" width="78.9" height="16" rx="8"/><text class="k kp" x="341.7" y="1005" textLength="64.9">FRAMEWORK</text><text class="tn" x="421.6" y="1005">React Native</text>
+  <rect class="card" x="613.3" y="942" width="282.7" height="96" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="629.3" y="964">Expo</text>
+  <text class="ds" x="629.3" y="984">Tools that build and run the app.</text>
+  <rect class="pill p-kp" x="629.3" y="993.5" width="78.9" height="16" rx="8"/><text class="k kp" x="636.3" y="1005" textLength="64.9">FRAMEWORK</text><text class="tn" x="716.2" y="1005">Expo</text>
+  <rect class="pill p-kg" x="629.3" y="1013.5" width="57.6" height="16" rx="8"/><text class="k kg" x="636.3" y="1025" textLength="43.6">CONFIG</text><text class="tn" x="694.9" y="1025">app.json</text>
 </svg>
