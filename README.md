@@ -72,9 +72,9 @@ The app follows a layered architecture: it is split into responsibilities, and e
 </details>
 
 <details>
-<summary><b>Why layered</b></summary>
+<summary><b>Architecture alternatives</b></summary>
 
-A layered architecture is the simplest one that keeps each responsibility separate and testable alone. The common alternatives in React Native each solve a problem this app does not have: Redux shares state between many screens, MVVM moves heavy screen logic into view models, Clean Architecture separates several data sources, and feature folders organise many features.
+The common alternatives in React Native each solve a problem this app does not have: Redux shares state between many screens, MVVM moves heavy screen logic into view models, Clean Architecture separates several data sources, and feature folders organise many features.
 
 </details>
 
