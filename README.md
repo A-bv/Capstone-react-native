@@ -35,7 +35,7 @@ The app follows a layered architecture: it is split into responsibilities, and e
 </p>
 
 <p align="center">
-  <sub>Open full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
+  <sub><a href="docs/architecture-light.png">Open full size</a></sub>
 </p>
 
 <details>
