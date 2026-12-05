@@ -26,10 +26,16 @@ Little Lemon is the mobile app of a fictional restaurant. It is written cross-pl
 The app follows a layered architecture: it is split into responsibilities, and each one can be tested alone.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-    <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, rules and bundled assets. There is no networking.">
-  </picture>
+  <a href="docs/architecture-light.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, rules and bundled assets. There is no networking.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <sub>Open full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
 <details>
