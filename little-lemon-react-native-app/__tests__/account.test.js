@@ -77,6 +77,15 @@ describe('sign up', () => {
     expect(await getUser()).toEqual(jane);
   });
 
+  it('saves the name and email without the spaces around them', async () => {
+    const screen = render(<SignUp />);
+    fill(screen, ` ${jane.username} `, ` ${jane.email} `);
+    fireEvent.press(screen.getByText('Create account'));
+
+    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/home'));
+    expect(await getUser()).toEqual(jane);
+  });
+
   it('shows a message and stays when saving fails', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
