@@ -34,7 +34,7 @@ const SignUp = () => {
     setIsSubmitting(true);
     try {
       await saveUser({ username: form.username.trim(), email: form.email.trim() });
-      router.push('/home');
+      router.replace('/home');
     } catch (error) {
       console.error('Failed to save data:', error);
       setErrorMessage("Something went wrong. Please try again.");

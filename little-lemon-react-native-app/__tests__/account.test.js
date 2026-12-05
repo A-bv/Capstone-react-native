@@ -73,7 +73,7 @@ describe('sign up', () => {
     fill(screen, jane.username, jane.email);
     fireEvent.press(screen.getByText('Create account'));
 
-    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/home'));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     expect(await getUser()).toEqual(jane);
   });
 
@@ -82,7 +82,7 @@ describe('sign up', () => {
     fill(screen, ` ${jane.username} `, ` ${jane.email} `);
     fireEvent.press(screen.getByText('Create account'));
 
-    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/home'));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     expect(await getUser()).toEqual(jane);
   });
 
@@ -94,7 +94,7 @@ describe('sign up', () => {
     fireEvent.press(screen.getByText('Create account'));
 
     expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
-    expect(mockRouter.push).not.toHaveBeenCalled();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 });
 
