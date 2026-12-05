@@ -12,13 +12,14 @@
   <img src="docs/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
 </p>
 
-A phone app for a fictional restaurant, built as the final project of Meta's React Native course. React Native builds one app for both iPhone and Android.
+Little Lemon is the mobile app of a fictional restaurant. It is written cross-platform with React Native to run on both iPhone and Android. It was first built as the final project of Meta's React Native course.
 
 ## What you can do
 
-- Sign up with your email, or look around as a guest. There is no password: to sign in, type the email saved on this phone.
-- Browse the menu by category, and read the restaurant's story, hours and contact details.
-- Keep your data private: the account stays on your phone, and logging out erases it.
+- Sign up or sign in with just your email, or browse as a guest.
+- Filter the menu by category.
+- Read the restaurant's story and information.
+- Your account stays on your phone. Logging out erases it.
 
 ## How it's built
 
@@ -69,9 +70,13 @@ The app follows a layered architecture: it is split into responsibilities, and e
 
 </details>
 
-## How it's checked
+## Testing
 
-30+ automated tests use the app like a person would (sign up, sign in, filter the menu, log out) and check the result. They run on every change, and the CI badge at the top shows whether they pass.
+- 30+ automated tests run on every change.
+- Screen tests use the app like a person would, e.g. sign up, filter the menu, log out.
+- Other tests check one part alone, e.g. a rule or the storage service.
+- The CI badge at the top shows whether they pass.
+- Run them with `npm test`.
 
 ## Run it yourself
 
@@ -84,15 +89,7 @@ npm install
 npx expo start -c
 ```
 
-Press `i` for the iOS simulator, `a` for an Android emulator, or scan the QR code with [Expo Go](https://expo.dev/go). Run the tests with `npm test`.
-
-## Key things to remember
-
-When changing the app:
-
-- **A new screen** is a new file in `app/`.
-- **Anything saved** goes through `utils/storage.js`, never straight from a screen.
-- **A rule behind a screen** goes in its own file in `utils/`, not in the screen, e.g. input checks in `utils/validation.js`.
+Press `i` for the iOS simulator, `a` for an Android emulator, or scan the QR code with [Expo Go](https://expo.dev/go).
 
 ## Author
 
