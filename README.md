@@ -48,23 +48,21 @@ The app follows a layered architecture: it is split into responsibilities, and e
 <details>
 <summary><b>Arrows</b></summary>
 
-| Arrow | Why |
-| --- | --- |
-| **Launch and presentation** | |
-| Router ↔ Layouts | • **The router** reads each layout to know how to present the screens of that folder.<br>• **Each layout** answers with one of the router's ways to present screens. |
-| Layouts → Assets | • **The layouts** load what all screens share, e.g. fonts. |
-| Router ↔ Screens | • **The router** opens the screen whose file matches the address, e.g. `app/sign-up.jsx` for `/sign-up`.<br>• **A screen** gives the router the next address. |
-| **Display** | |
-| Screens → Components | • **Screens** are built from shared pieces. |
-| Screens, Components → Styling | • **Both** set colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
-| Styling → Assets | • **The styling** reads the colours kept in the assets, so each colour is defined once. |
-| Screens, Components → Assets | • **Both** show the pictures, icons and data kept in the assets. |
-| **Interaction** | |
-| Screens → Local state | • **Screens** keep temporary values in local state. |
-| Screens → Rules | • **A screen** asks a rule to check or decide something before acting. |
-| **Saving** | |
-| Screens → Storage service | • **Screens** ask for data to be saved, read or deleted. No screen touches saved data itself. |
-| Storage service → Device store | • **The storage service** writes the data on the phone, so it is still there after the app closes. |
+| From | To | What for |
+| --- | --- | --- |
+| Router | Layouts | Reads each layout to know how to present the screens in the same folder. |
+| Layouts | Router | Pick one of the router's ways to present screens, e.g. tabs. |
+| Layouts | Assets | Load what all screens share, e.g. fonts. |
+| Router | Screens | Opens the screen whose file matches the address, e.g. `app/sign-up.jsx` for `/sign-up`. |
+| Screens | Router | Give the address of the next screen. |
+| Screens | Components | Reuse shared pieces. |
+| Screens, Components | Styling | Set colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
+| Styling | Assets | Reads the colours, so each colour is defined once. |
+| Screens, Components | Assets | Show the pictures, icons and data. |
+| Screens | Local state | Keep temporary values. |
+| Screens | Rules | Ask for a check or a decision before acting. |
+| Screens | Storage service | Ask to save, read or delete data. No screen touches saved data itself. |
+| Storage service | Device store | Writes the data on the phone, so it is still there after the app closes. |
 
 </details>
 
@@ -78,7 +76,7 @@ The common alternatives in React Native each solve a problem this app does not h
 ### Workflow
 
 1. **Launch.** The app starts at the *Router*, whose job is to open screens.
-2. **Presentation.** Before opening a screen, the router reads the *Layout* of the folder that screen is in. A layout says how the screens of its folder are presented, e.g. as tabs.
+2. **Presentation.** Before opening a screen, the router reads the *Layout* in the same folder. A layout is a file that says how the screens of its folder are presented, e.g. as tabs.
 3. **Display.** The router opens the first *Screen*. The screen builds what you see from *Components*, e.g. a button, *Styling*, e.g. a colour, and *Assets*, e.g. a picture.
 4. **Interaction.** While you use the screen, it keeps temporary values in *Local state*, e.g. the text being typed. Before acting on them, the screen asks a *Rule*, e.g. whether an email is valid.
 5. **Saving.** To keep data, the screen asks the *Storage service*, which writes it in the *Device store*, e.g. an account.
