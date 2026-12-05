@@ -3,7 +3,7 @@ import { Tabs } from 'expo-router';
 import { colors, icons } from '../../constants';
 
 const TabIcon = ({ icon, color, focused }) => {
-  const iconSize = focused ? 26 : 24; // Increase icon size when focused
+  const iconSize = focused ? 26 : 24;
 
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
