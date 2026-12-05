@@ -28,6 +28,8 @@ jest.mock('expo-router', () => ({
     return mockRouter;
   },
   useRouter: () => mockRouter,
+  // In tests a screen is shown once, so focus means mount.
+  useFocusEffect: (effect) => require('react').useEffect(effect, [effect]),
   Link: () => null,
 }));
 

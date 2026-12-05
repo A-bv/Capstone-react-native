@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { icons, images } from '../../constants';
 import { getUser, removeUser } from '../../utils/storage';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 
 const Profile = () => {
   const [userInfo, setUserInfo] = useState(null);
@@ -20,20 +20,16 @@ const Profile = () => {
   const [error, setError] = useState(null);
   const router = useRouter();
 
-  useEffect(() => {
-    const fetchUserInfo = async () => {
-      try {
-        const user = await getUser();
-        setUserInfo(user);
-      } catch {
-        setError('Failed to load user data');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUserInfo();
-  }, []);
+  // Read the account each time the screen is shown, not only the first time,
+  // so that it is never out of date after a sign-up or a logout.
+  useFocusEffect(
+    useCallback(() => {
+      getUser()
+        .then(setUserInfo)
+        .catch(() => setError('Failed to load user data'))
+        .finally(() => setLoading(false));
+    }, []),
+  );
 
   const confirmLogout = () => {
     Alert.alert(
