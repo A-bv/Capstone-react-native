@@ -1,5 +1,5 @@
-import { View, Text, TextInput } from "react-native";
-import { colors } from "../constants";
+import { View, Text, TextInput } from 'react-native';
+import { colors } from '../constants';
 
 const FormField = ({
   title,
@@ -14,7 +14,9 @@ const FormField = ({
     <View className={`space-y-2 ${otherStyles}`}>
       <Text className="text-base text-gray-100 font-karla-regular">{title}</Text>
 
-      <View className={`w-full h-16 px-4 bg-black-100 rounded-2xl border-2 ${error ? 'border-red-500' : 'border-black-200'} flex flex-row items-center`}>
+      <View
+        className={`w-full h-16 px-4 bg-black-100 rounded-2xl border-2 ${error ? 'border-red-500' : 'border-black-200'} flex flex-row items-center`}
+      >
         <TextInput
           className="flex-1 text-white font-karla-regular text-[16px]"
           value={value}

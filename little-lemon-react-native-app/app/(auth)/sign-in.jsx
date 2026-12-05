@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
-import { Link, useRouter } from "expo-router";
+import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { images } from "../../constants";
+import { images } from '../../constants';
 import FormField from '../../components/FormField.jsx';
 import CustomButton from '../../components/CustomButton.jsx';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,14 +10,14 @@ import { getUser } from '../../utils/storage';
 import { validateSignIn } from '../../utils/validation';
 
 const SignIn = () => {
-  const [email, setEmail] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [email, setEmail] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const router = useRouter();
 
   const submit = async () => {
-    setErrorMessage("");
+    setErrorMessage('');
     setIsSubmitting(true);
     try {
       const error = validateSignIn(email, await getUser());
@@ -28,7 +28,7 @@ const SignIn = () => {
       }
     } catch (error) {
       console.error(error);
-      setErrorMessage("Something went wrong. Please try again.");
+      setErrorMessage('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -37,20 +37,18 @@ const SignIn = () => {
   return (
     <SafeAreaView className="bg-primary-green h-full">
       <ScrollView>
-        <View
-          className="w-full flex justify-center min-h-[80vh] px-4 my-6"
-        >
-          <TouchableOpacity onPress={() => router.dismissAll()} style={{ position: 'absolute', top: 20, left: 20 }}>
+        <View className="w-full flex justify-center min-h-[80vh] px-4 my-6">
+          <TouchableOpacity
+            onPress={() => router.dismissAll()}
+            style={{ position: 'absolute', top: 20, left: 20 }}
+          >
             <Ionicons name="arrow-back" size={24} color="white" />
           </TouchableOpacity>
 
-          <Image
-            source={images.logo2}
-            resizeMode="contain"
-            style={{ width: 165, height: 44 }}
-          />
+          <Image source={images.logo2} resizeMode="contain" style={{ width: 165, height: 44 }} />
           <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
-            {" "}Log in for <Text className="text-primary-yellow"> great daily offers</Text>
+            {' '}
+            Log in for <Text className="text-primary-yellow"> great daily offers</Text>
           </Text>
 
           <FormField
@@ -73,13 +71,8 @@ const SignIn = () => {
           />
 
           <View className="flex justify-center pt-5 flex-row gap-2">
-            <Text className="text-lg text-gray-100 font-karla-regular">
-              Don't have an account?
-            </Text>
-            <Link
-              href="/sign-up"
-              className="text-lg font-karla-regular text-secondary-pink"
-            >
+            <Text className="text-lg text-gray-100 font-karla-regular">Don't have an account?</Text>
+            <Link href="/sign-up" className="text-lg font-karla-regular text-secondary-pink">
               Sign up
             </Link>
           </View>
@@ -87,6 +80,6 @@ const SignIn = () => {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 export default SignIn;

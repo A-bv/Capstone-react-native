@@ -20,11 +20,16 @@ const AboutUs = () => {
         description={description}
         imageSource={images.wallpaper}
       />
-      <ScrollView className="bg-highlight-lightGray flex-1 p-4" contentContainerStyle={{ paddingBottom: 48 }}>
+      <ScrollView
+        className="bg-highlight-lightGray flex-1 p-4"
+        contentContainerStyle={{ paddingBottom: 48 }}
+      >
         <View>
           <Text className="font-bold text-highlight-darkGray text-lg mb-4">ABOUT US</Text>
           <Text className="text-base text-highlight-darkGray font-karla-regular mb-4">
-            We are a family-owned Mediterranean restaurant, focused on traditional recipes served with a modern twist. Our mission is to provide an unforgettable dining experience by combining delicious food, excellent service, and a warm, welcoming atmosphere.
+            We are a family-owned Mediterranean restaurant, focused on traditional recipes served
+            with a modern twist. Our mission is to provide an unforgettable dining experience by
+            combining delicious food, excellent service, and a warm, welcoming atmosphere.
           </Text>
         </View>
         <View>
@@ -43,6 +48,6 @@ const AboutUs = () => {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 export default AboutUs;

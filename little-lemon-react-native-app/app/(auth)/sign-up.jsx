@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, Image } from 'react-native';
-import { Link, router } from "expo-router";
+import { Link, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { images } from "../../constants";
+import { images } from '../../constants';
 import FormField from '../../components/FormField.jsx';
 import CustomButton from '../../components/CustomButton.jsx';
 import { validateSignUp } from '../../utils/validation';
@@ -10,12 +10,12 @@ import { saveUser } from '../../utils/storage';
 
 const SignUp = () => {
   const [form, setForm] = useState({
-    username: "",
-    email: "",
+    username: '',
+    email: '',
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState('');
 
   // Typing in a field also clears that field's error.
   const update = (field, value) => {
@@ -24,7 +24,7 @@ const SignUp = () => {
   };
 
   const submit = async () => {
-    setErrorMessage("");
+    setErrorMessage('');
     const validationErrors = validateSignUp(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -37,7 +37,7 @@ const SignUp = () => {
       router.replace('/home');
     } catch (error) {
       console.error('Failed to save data:', error);
-      setErrorMessage("Something went wrong. Please try again.");
+      setErrorMessage('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -46,16 +46,11 @@ const SignUp = () => {
   return (
     <SafeAreaView className="bg-primary-green h-full">
       <ScrollView>
-        <View
-          className="w-full flex justify-center min-h-[80vh] px-4 my-6"
-        >
-          <Image
-            source={images.logo2}
-            resizeMode="contain"
-            style={{ width: 165, height: 44 }}
-          />
+        <View className="w-full flex justify-center min-h-[80vh] px-4 my-6">
+          <Image source={images.logo2} resizeMode="contain" style={{ width: 165, height: 44 }} />
           <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
-            {" "}Sign up for <Text className="text-primary-yellow"> great daily offers</Text>
+            {' '}
+            Sign up for <Text className="text-primary-yellow"> great daily offers</Text>
           </Text>
 
           <FormField
@@ -90,18 +85,14 @@ const SignUp = () => {
             <Text className="text-lg text-gray-100 font-karla-regular">
               Already have an account?
             </Text>
-            <Link
-              href="/sign-in"
-              className="text-lg font-karla-regular text-secondary-pink"
-            >
+            <Link href="/sign-in" className="text-lg font-karla-regular text-secondary-pink">
               Sign in
             </Link>
           </View>
-
         </View>
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 export default SignUp;

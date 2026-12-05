@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Image, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  Image,
+  ActivityIndicator,
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { icons, images } from '../../constants';
@@ -29,12 +37,12 @@ const Profile = () => {
 
   const confirmLogout = () => {
     Alert.alert(
-      "Log out",
-      "Are you sure you want to log out? Your account data on this device will be removed.",
+      'Log out',
+      'Are you sure you want to log out? Your account data on this device will be removed.',
       [
-        { text: "Cancel", style: "cancel" },
-        { text: "Log out", style: "destructive", onPress: logout }
-      ]
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Log out', style: 'destructive', onPress: logout },
+      ],
     );
   };
 
@@ -81,15 +89,11 @@ const Profile = () => {
   const aboutMeText = userInfo
     ? 'I am passionate about Mediterranean cuisine and love exploring new recipes. In my free time, I enjoy traveling and photography.'
     : 'Welcome, Guest User! Please log in to see your profile information and personalized content.';
-  const accountActionText = userInfo ? "Logout" : "Create account";
+  const accountActionText = userInfo ? 'Logout' : 'Create account';
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">
-      <Header
-        title="Profile"
-        subtitle="User Details"
-        imageSource={images.table}
-      />
+      <Header title="Profile" subtitle="User Details" imageSource={images.table} />
       <ScrollView className="bg-highlight-lightGray p-4">
         <View className="items-center mb-6">
           <Image source={images.profile} className="w-32 h-32 rounded-full mb-4 bg-gray-300" />

@@ -10,12 +10,7 @@ describe('FormField', () => {
 
   it('shows the error message when an error is provided', () => {
     render(
-      <FormField
-        title="Email"
-        value=""
-        handleChangeText={() => {}}
-        error="Email is required"
-      />
+      <FormField title="Email" value="" handleChangeText={() => {}} error="Email is required" />,
     );
     expect(screen.getByText('Email is required')).toBeTruthy();
   });
@@ -28,7 +23,7 @@ describe('FormField', () => {
         value=""
         placeholder="you@example.com"
         handleChangeText={handleChangeText}
-      />
+      />,
     );
 
     fireEvent.changeText(screen.getByPlaceholderText('you@example.com'), 'jane@example.com');

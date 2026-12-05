@@ -30,7 +30,9 @@ const Home = () => {
                   onPress={() => setSelected(isSelected ? null : category)}
                   className={`py-1 px-3 rounded-xl ${isSelected ? 'bg-primary-green' : 'bg-secondary-pale'}`}
                 >
-                  <Text className={`text-lg ${isSelected ? 'text-white' : 'text-highlight-darkGray'}`}>
+                  <Text
+                    className={`text-lg ${isSelected ? 'text-white' : 'text-highlight-darkGray'}`}
+                  >
                     {category}
                   </Text>
                 </TouchableOpacity>
@@ -42,7 +44,9 @@ const Home = () => {
             <View key={meal.name} className="flex-row justify-between items-center mb-4">
               <View className="flex-1 pr-4">
                 <Text className="font-bold text-highlight-darkGray text-lg">{meal.name}</Text>
-                <Text className="text-highlight-darkGray text-lg font-karla-regular">{meal.description}</Text>
+                <Text className="text-highlight-darkGray text-lg font-karla-regular">
+                  {meal.description}
+                </Text>
                 <Text className="text-primary-green font-bold mt-1 text-lg">{meal.price}</Text>
               </View>
               <Image source={meal.image} className="w-20 h-20 rounded-xl" />

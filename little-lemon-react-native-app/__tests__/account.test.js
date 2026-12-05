@@ -10,7 +10,7 @@ import Profile from '../app/(tabs)/profile';
 import { getUser, saveUser } from '../utils/storage';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
-  require('@react-native-async-storage/async-storage/jest/async-storage-mock')
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
 // Icon fonts cannot load in tests.
@@ -131,9 +131,11 @@ describe('sign in', () => {
 describe('profile', () => {
   it('removes the account after the logout is confirmed', async () => {
     // Press the confirm button of the "Are you sure?" alert.
-    jest.spyOn(Alert, 'alert').mockImplementation((title, message, buttons) =>
-      buttons.find((button) => button.text === 'Log out').onPress()
-    );
+    jest
+      .spyOn(Alert, 'alert')
+      .mockImplementation((title, message, buttons) =>
+        buttons.find((button) => button.text === 'Log out').onPress(),
+      );
     await saveUser(jane);
     const screen = render(<Profile />);
     fireEvent.press(await screen.findByText('Logout'));
