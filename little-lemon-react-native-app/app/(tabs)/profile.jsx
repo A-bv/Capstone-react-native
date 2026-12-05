@@ -22,7 +22,7 @@ const Profile = () => {
   const router = useRouter();
 
   // Read the account each time the screen is shown, not only the first time,
-  // so that it is never out of date after a sign-up or a logout.
+  // so that it is never out of date after a sign-up or a sign-out.
   useFocusEffect(
     useCallback(() => {
       getSignedInUser()
@@ -41,13 +41,13 @@ const Profile = () => {
     }
   };
 
-  // Logging out keeps the account on the phone, so the same email can sign in again.
-  const logout = async () => {
+  // Signing out keeps the account on the phone, so the same email can sign in again.
+  const signOutUser = async () => {
     try {
       await signOut();
       leave();
     } catch {
-      setError('Failed to logout');
+      setError('Failed to sign out');
     }
   };
 
@@ -71,7 +71,7 @@ const Profile = () => {
   // The same button logs a member out and invites a guest to sign up.
   const handleAccountPress = () => {
     if (userInfo) {
-      logout();
+      signOutUser();
     } else {
       router.push('/sign-up');
     }
@@ -95,9 +95,9 @@ const Profile = () => {
 
   const title = userInfo?.email || 'Guest User';
   const accountText = userInfo
-    ? 'Your email is saved on this phone only. Log out to come back later, or delete the account.'
+    ? 'Your email is saved on this phone only. Sign out to come back later, or delete the account.'
     : 'You are browsing as a guest. Create an account to see your email here.';
-  const accountActionText = userInfo ? 'Logout' : 'Create account';
+  const accountActionText = userInfo ? 'Sign out' : 'Create account';
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">

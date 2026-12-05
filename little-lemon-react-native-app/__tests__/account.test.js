@@ -107,7 +107,7 @@ describe('sign in', () => {
   const submit = (email) => {
     const screen = render(<SignIn />);
     fill(screen, email);
-    fireEvent.press(screen.getByText('Sign In'));
+    fireEvent.press(screen.getByText('Sign in'));
     return screen;
   };
 
@@ -136,11 +136,11 @@ describe('sign in', () => {
 });
 
 describe('profile', () => {
-  it('logs out and keeps the account on the phone', async () => {
+  it('signs out and keeps the account on the phone', async () => {
     await saveUser(jane);
     await signIn();
     const screen = render(<Profile />);
-    fireEvent.press(await screen.findByText('Logout'));
+    fireEvent.press(await screen.findByText('Sign out'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
     expect(await getSignedInUser()).toBeNull();
@@ -195,7 +195,7 @@ describe('profile', () => {
 });
 
 describe('the whole path', () => {
-  it('lets a user sign in again after logging out', async () => {
+  it('lets a user sign in again after signing out', async () => {
     const signUp = render(<SignUp />);
     fill(signUp, jane.email);
     fireEvent.press(signUp.getByText('Create account'));
@@ -203,14 +203,14 @@ describe('the whole path', () => {
     signUp.unmount();
 
     const profile = render(<Profile />);
-    fireEvent.press(await profile.findByText('Logout'));
+    fireEvent.press(await profile.findByText('Sign out'));
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
     profile.unmount();
     expect(await getSignedInUser()).toBeNull();
 
     const signInScreen = render(<SignIn />);
     fill(signInScreen, jane.email);
-    fireEvent.press(signInScreen.getByText('Sign In'));
+    fireEvent.press(signInScreen.getByText('Sign in'));
 
     await waitFor(async () => expect(await getSignedInUser()).toEqual(jane));
   });

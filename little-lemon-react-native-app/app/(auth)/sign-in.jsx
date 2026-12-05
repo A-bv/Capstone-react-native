@@ -48,7 +48,7 @@ const SignIn = () => {
 
           <Image source={images.logo2} resizeMode="contain" style={{ width: 165, height: 44 }} />
           <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
-            Log in for <Text className="text-primary-yellow">great daily offers</Text>
+            Sign in for <Text className="text-primary-yellow">great daily offers</Text>
           </Text>
 
           <FormField
@@ -64,7 +64,7 @@ const SignIn = () => {
           ) : null}
 
           <CustomButton
-            title="Sign In"
+            title="Sign in"
             handlePress={submit}
             containerStyles="mt-14"
             isLoading={isSubmitting}

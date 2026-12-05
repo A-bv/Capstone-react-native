@@ -16,7 +16,7 @@ Little Lemon is the mobile app of a fictional restaurant. It is written cross-pl
 
 ## Features
 
-Log in or browse dishes as a guest · Filter the menu by category · Read the restaurant's story and information
+Sign in or browse dishes as a guest · Filter the menu by category · Read the restaurant's story and information
 
 ## Architecture
 
@@ -87,7 +87,7 @@ The common alternatives in React Native each solve a problem this app does not h
 ## Testing
 
 - 30+ automated tests run on every change.
-- Screen tests use the app like a person would, e.g. sign up, filter the menu, log out.
+- Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Other tests check one part alone, e.g. a rule or the storage service.
 - The CI badge at the top shows whether they pass.
 - Run them with `npm test`.
