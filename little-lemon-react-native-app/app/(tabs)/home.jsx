@@ -2,47 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
-import { images } from '../../constants';
-
-const meals = [
-  {
-    name: "Greek Salad",
-    category: "Lunch",
-    description: "The famous greek salad of crispy lettuce, peppers, olives and our Chicago...",
-    price: "$12.99",
-    image: images.greek,
-  },
-  {
-    name: "Skewers",
-    category: "Mains",
-    description: "Our Skewers is made from grilled meat that has been smeared with garlic...",
-    price: "$7.99",
-    image: images.brochette,
-  },
-  {
-    name: "Traditional Pita",
-    category: "Lunch",
-    description: "Enjoy our delicious pita bread, a classic Middle Eastern favorite. Soft...",
-    price: "$15.99",
-    image: images.pita,
-  },
-  {
-    name: "Hummous",
-    category: "Specials",
-    description: "Creamy chickpea dip with tahini, olive oil, and a hint of garlic, serv...",
-    price: "$15.99",
-    image: images.hummus,
-  },
-  {
-    name: "Specialty Dessert",
-    category: "Desserts",
-    description: "Light lemon cake with a zesty glaze and whipped cream, served with a bit of...",
-    price: "$6.99",
-    image: images.dessert,
-  },
-];
-
-const categories = ['Lunch', 'Mains', 'Desserts', 'Specials'];
+import { images, categories, meals } from '../../constants';
 
 const Home = () => {
   // The selected category, or null to show every dish.
