@@ -16,10 +16,7 @@ Little Lemon is the mobile app of a fictional restaurant. It is written cross-pl
 
 ## Features
 
-- Sign up or sign in with just your email, or browse as a guest.
-- Filter the menu by category.
-- Read the restaurant's story and information.
-- Your account stays on your phone. Logging out erases it.
+Log in or browse dishes as a guest · Filter the menu by category · Read the restaurant's story and information
 
 ## Architecture
 
