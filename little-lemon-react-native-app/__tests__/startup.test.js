@@ -1,0 +1,52 @@
+// Screen tests for the startup gate: which screen opens first.
+import { render } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import StartupGate from '../app/index';
+import { saveUser } from '../utils/storage';
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: jest.fn() }),
+  Link: () => null,
+  // Shows the address the gate asks for, so a test can read it.
+  Redirect: ({ href }) =>
+    require('react').createElement(require('react-native').Text, null, `redirect to ${href}`),
+}));
+
+// Keeps button press animations from running after a test ends.
+jest.useFakeTimers();
+afterEach(() => {
+  jest.runOnlyPendingTimers();
+});
+
+beforeEach(async () => {
+  await AsyncStorage.clear();
+  jest.clearAllMocks();
+});
+
+describe('startup gate', () => {
+  it('opens the menu when an account is saved', async () => {
+    await saveUser({ username: 'jane', email: 'jane@example.com' });
+    const screen = render(<StartupGate />);
+
+    expect(await screen.findByText('redirect to /home')).toBeTruthy();
+  });
+
+  it('shows the welcome screen when no account is saved', async () => {
+    const screen = render(<StartupGate />);
+
+    expect(await screen.findByText('Continue with Email')).toBeTruthy();
+    expect(screen.queryByText('redirect to /home')).toBeNull();
+  });
+
+  it('shows the welcome screen when the saved account cannot be read', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    const screen = render(<StartupGate />);
+
+    expect(await screen.findByText('Continue with Email')).toBeTruthy();
+  });
+});
