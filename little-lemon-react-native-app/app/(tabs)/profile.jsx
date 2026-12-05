@@ -82,9 +82,9 @@ const Profile = () => {
 
   const username = userInfo?.username || 'Guest User';
   const email = userInfo?.email || '';
-  const aboutMeText = userInfo
-    ? 'I am passionate about Mediterranean cuisine and love exploring new recipes. In my free time, I enjoy traveling and photography.'
-    : 'Welcome, Guest User! Please log in to see your profile information and personalized content.';
+  const accountText = userInfo
+    ? 'Your name and email are saved on this phone only. Logging out erases them.'
+    : 'You are browsing as a guest. Create an account to see your name and email here.';
   const accountActionText = userInfo ? 'Logout' : 'Create account';
 
   return (
@@ -97,8 +97,8 @@ const Profile = () => {
           <Text className="text-base text-highlight-darkGray">{email}</Text>
         </View>
         <View className="mt-6">
-          <Text className="text-lg font-bold text-highlight-darkGray mb-2">ABOUT ME</Text>
-          <Text className="text-base text-highlight-darkGray">{aboutMeText}</Text>
+          <Text className="text-lg font-bold text-highlight-darkGray mb-2">ACCOUNT</Text>
+          <Text className="text-base text-highlight-darkGray">{accountText}</Text>
         </View>
         <View className="items-center mt-6">
           <TouchableOpacity onPress={handleAccountPress} className="flex-row items-center">
