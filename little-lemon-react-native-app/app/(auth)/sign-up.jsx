@@ -50,8 +50,7 @@ const SignUp = () => {
         <View className="w-full flex justify-center min-h-[80vh] px-4 my-6">
           <Image source={images.logo2} resizeMode="contain" style={{ width: 165, height: 44 }} />
           <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
-            {' '}
-            Sign up for <Text className="text-primary-yellow"> great daily offers</Text>
+            Sign up for <Text className="text-primary-yellow">great daily offers</Text>
           </Text>
 
           <FormField
