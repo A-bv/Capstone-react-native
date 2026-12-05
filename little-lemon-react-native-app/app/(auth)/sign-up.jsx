@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from "../../constants";
 import FormField from '../../components/FormField.jsx';
 import CustomButton from '../../components/CustomButton.jsx';
-import { validateForm } from '../../utils/validation';
+import { validateSignUp } from '../../utils/validation';
 import { saveUser } from '../../utils/storage';
 
 const SignUp = () => {
@@ -26,7 +26,7 @@ const SignUp = () => {
 
   const submit = async () => {
     setErrorMessage("");
-    const validationErrors = validateForm(form);
+    const validationErrors = validateSignUp(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;

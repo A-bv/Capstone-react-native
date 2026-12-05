@@ -8,9 +8,10 @@ import FormField from '../../components/FormField.jsx';
 import CustomButton from '../../components/CustomButton.jsx';
 import { Ionicons } from '@expo/vector-icons';
 import { getUser } from '../../utils/storage';
+import { validateSignIn } from '../../utils/validation';
 
 const SignIn = () => {
-  const [form, setForm] = useState({ email: "" });
+  const [email, setEmail] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -18,21 +19,11 @@ const SignIn = () => {
 
   const submit = async () => {
     setErrorMessage("");
-
-    if (!form.email) {
-      setErrorMessage("Please enter your email.");
-      return;
-    }
-
     setIsSubmitting(true);
     try {
-      // There is no server, so signing in means matching the email of
-      // the account saved on this device.
-      const user = await getUser();
-      if (!user) {
-        setErrorMessage("No account found on this device. Please sign up first.");
-      } else if (user.email?.trim().toLowerCase() !== form.email.trim().toLowerCase()) {
-        setErrorMessage("That email does not match the account on this device.");
+      const error = validateSignIn(email, await getUser());
+      if (error) {
+        setErrorMessage(error);
       } else {
         router.replace('/home');
       }
@@ -65,8 +56,8 @@ const SignIn = () => {
 
           <FormField
             title="Email"
-            value={form.email}
-            handleChangeText={(e) => setForm({ ...form, email: e })}
+            value={email}
+            handleChangeText={setEmail}
             otherStyles="mt-7"
             keyboardType="email-address"
           />
