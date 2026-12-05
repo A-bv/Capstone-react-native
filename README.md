@@ -79,7 +79,7 @@ The common alternatives in React Native each solve a problem this app does not h
 
 1. **Launch.** The app starts at the *Router*, whose job is to open screens.
 2. **Presentation.** Before opening a screen, the router reads the *Layout* in the same folder. A layout is a file that says how the screens of its folder are presented, e.g. as tabs.
-3. **Display.** The router opens the first *Screen*. The screen builds what you see from *Components*, e.g. a button, *Styling*, e.g. a colour, and *Assets*, e.g. a picture.
+3. **Display.** The router opens the first *Screen*. The screen builds what you see from *Components*, *Styling* and *Assets*, e.g. a button, a colour and a picture.
 4. **Interaction.** While you use the screen, it keeps temporary values in *Local state*, e.g. the text being typed. Before acting on them, the screen asks a *Rule*, e.g. whether an email is valid.
 5. **Saving.** To keep data, the screen asks the *Storage service*, which writes it in the *Device store*, e.g. an account.
 6. **Next screen.** To move on, the screen gives the router an address, e.g. `/home`, and the story continues at step 2.
