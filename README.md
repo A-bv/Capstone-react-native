@@ -31,10 +31,6 @@ The app follows a layered architecture: it is split into responsibilities, and e
   </a>
 </p>
 
-<p align="center">
-  <sub><a href="docs/architecture-light.png">Open full size</a></sub>
-</p>
-
 <details>
 <summary><b>Vocabulary</b></summary>
 
