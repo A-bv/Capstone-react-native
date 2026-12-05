@@ -41,10 +41,10 @@ The app follows a layered architecture: it is split into responsibilities, and e
 <details>
 <summary><b>Vocabulary</b></summary>
 
-- `FILE`: the app's own code.
-- `LIBRARY`: a tool written by others that the app uses for one job. The app calls it.
-- `FRAMEWORK`: what the app is built on, written by others. It sets how the app is written, and it calls the app's code.
-- `CONFIG`: a file of settings. A tool reads it to know how to work.
+- `FILE`: code written for this app.
+- `LIBRARY`: code from others that the app uses for one job.
+- `FRAMEWORK`: code from others that the app is built on.
+- `CONFIG`: settings that a library or a framework reads.
 
 </details>
 
