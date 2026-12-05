@@ -1,15 +1,8 @@
 import { View, Text, Image } from 'react-native';
 
-const Header = ({
-  title,
-  subtitle,
-  description,
-  imageSource,
-  headerHeight = 'h-60',
-  paddingX = 'px-4',
-}) => {
+const Header = ({ title, subtitle, description, imageSource }) => {
   return (
-    <View className={`${headerHeight} flex-row justify-between bg-primary-green ${paddingX} pt-8`}>
+    <View className="h-60 flex-row justify-between bg-primary-green px-4 pt-8">
       <View className="flex-1 justify-start" style={{ maxWidth: '60%' }}>
         <Text className="text-3xl text-primary-yellow font-markazi-medium">{title}</Text>
         <Text className="text-xl text-white font-karla-regular">{subtitle}</Text>
