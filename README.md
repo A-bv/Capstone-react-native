@@ -94,7 +94,7 @@ The common alternatives in React Native each solve a problem this app does not h
 
 ## Getting started
 
-For developers. Requires [Node.js](https://nodejs.org/) 18 or later.
+For developers. Requires [Node.js](https://nodejs.org/) 20 or later.
 
 ```sh
 git clone https://github.com/A-bv/Capstone-react-native.git
