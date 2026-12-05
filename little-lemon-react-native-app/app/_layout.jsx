@@ -5,7 +5,7 @@ import { useFonts } from 'expo-font'
 SplashScreen.preventAutoHideAsync();
 
 const RootLayout = () => {
-  const [FontsLoaded, error] = useFonts({
+  const [fontsLoaded, error] = useFonts({
     "MarkaziText-Medium": require("../assets/fonts/MarkaziText-Medium.ttf"),
     "Karla-Regular": require("../assets/fonts/Karla-Regular.ttf")
   })
@@ -14,10 +14,10 @@ const RootLayout = () => {
     // If a font fails to load, log it and continue rather than crashing the app.
     if(error) console.error('Failed to load fonts:', error);
 
-    if(FontsLoaded || error) SplashScreen.hideAsync();
-  }, [FontsLoaded, error])
+    if(fontsLoaded || error) SplashScreen.hideAsync();
+  }, [fontsLoaded, error])
 
-  if(!FontsLoaded && !error) return null;
+  if(!fontsLoaded && !error) return null;
 
   return (
     <Stack>

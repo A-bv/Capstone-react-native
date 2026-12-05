@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Image, ActivityIndicator, TouchableOpacity, Ale
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { icons, images } from '../../constants';
-import { getUser, removeUser } from '../../utils/storage'; // Import from utils/storage
+import { getUser, removeUser } from '../../utils/storage';
 import { useRouter } from 'expo-router';
 
 const Profile = () => {
@@ -15,7 +15,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchUserInfo = async () => {
       try {
-        const user = await getUser(); // Use getUser from utils/storage
+        const user = await getUser();
         setUserInfo(user);
       } catch {
         setError('Failed to load user data');
@@ -33,12 +33,12 @@ const Profile = () => {
       "Are you sure you want to log out? Your account data on this device will be removed.",
       [
         { text: "Cancel", style: "cancel" },
-        { text: "Log out", style: "destructive", onPress: () => handleLogoutConfirmed() }
+        { text: "Log out", style: "destructive", onPress: logout }
       ]
     );
   };
 
-  const handleLogoutConfirmed = async () => {
+  const logout = async () => {
     try {
       await removeUser();
       if (router.canDismiss()) {
@@ -51,7 +51,8 @@ const Profile = () => {
     }
   };
 
-  const handleLogout = () => {
+  // The same button logs a member out and invites a guest to sign up.
+  const handleAccountPress = () => {
     if (userInfo) {
       confirmLogout();
     } else {
@@ -80,14 +81,13 @@ const Profile = () => {
   const aboutMeText = userInfo
     ? 'I am passionate about Mediterranean cuisine and love exploring new recipes. In my free time, I enjoy traveling and photography.'
     : 'Welcome, Guest User! Please log in to see your profile information and personalized content.';
-  const logoutButtonText = userInfo ? "Logout" : "Create account"
+  const accountActionText = userInfo ? "Logout" : "Create account";
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">
       <Header
         title="Profile"
         subtitle="User Details"
-        description=""
         imageSource={images.table}
       />
       <ScrollView className="bg-highlight-lightGray p-4">
@@ -101,9 +101,9 @@ const Profile = () => {
           <Text className="text-base text-highlight-darkGray">{aboutMeText}</Text>
         </View>
         <View className="items-center mt-6">
-          <TouchableOpacity onPress={handleLogout} className="flex-row items-center">
+          <TouchableOpacity onPress={handleAccountPress} className="flex-row items-center">
             <Image source={icons.logout} className="w-8 h-8 mr-2" />
-            <Text className="text-base text-highlight-darkGray">{logoutButtonText}</Text>
+            <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

@@ -1,6 +1,5 @@
-import { useState } from "react";
+import React, { useState } from 'react';
 import { View, Text, ScrollView, Image } from 'react-native';
-import React from 'react';
 import { Link, router } from "expo-router";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from "../../constants";

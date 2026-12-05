@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, images } from "../constants";
 import CustomButton from '../components/CustomButton';
 
-const WelcomeScreen = () => {
+const Welcome = () => {
   return (
 <SafeAreaView className="bg-primary-green h-full">
       <ScrollView
@@ -51,4 +51,4 @@ const WelcomeScreen = () => {
   );
 }
 
-export default WelcomeScreen;
+export default Welcome;
