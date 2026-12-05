@@ -23,7 +23,7 @@ const CustomButton = ({
       {isLoading && (
         <ActivityIndicator
           animating={isLoading}
-          color="#fff"
+          color="white"
           size="small"
           className="ml-2"
         />

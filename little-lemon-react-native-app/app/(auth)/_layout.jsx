@@ -1,5 +1,6 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { colors } from "../../constants";
 
 const AuthLayout = () => {
   return (
@@ -19,7 +20,7 @@ const AuthLayout = () => {
         />
       </Stack>
 
-      <StatusBar backgroundColor="#161622" style="light" />
+      <StatusBar backgroundColor={colors.primary.green} style="light" />
     </>
   );
 };

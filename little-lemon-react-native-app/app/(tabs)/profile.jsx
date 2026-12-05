@@ -62,7 +62,7 @@ const Profile = () => {
   if (loading) {
     return (
       <SafeAreaView className="bg-primary-green flex-1 items-center justify-center">
-        <ActivityIndicator size="large" color="#fff" />
+        <ActivityIndicator size="large" color="white" />
       </SafeAreaView>
     );
   }

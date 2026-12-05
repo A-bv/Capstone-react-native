@@ -1,7 +1,7 @@
 import { Image, View } from 'react-native';
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { icons } from "../../constants";
+import { colors, icons } from "../../constants";
 
 const TabIcon = ({ icon, color, focused }) => {
     const iconSize = focused ? 26 : 24; // Increase icon size when focused
@@ -21,13 +21,13 @@ const TabsLayout = () => {
     return (
         <Tabs
             screenOptions={{
-                tabBarActiveTintColor: "#F4CE14",
-                tabBarInactiveTintColor: "#CDCDE0",
+                tabBarActiveTintColor: colors.primary.yellow,
+                tabBarInactiveTintColor: colors.gray[100],
                 tabBarShowLabel: true,
                 tabBarStyle: {
-                    backgroundColor: "#495E57",
+                    backgroundColor: colors.primary.green,
                     borderTopWidth: 20,
-                    borderTopColor: "#495E57",
+                    borderTopColor: colors.primary.green,
                     height: 84,
                 },
             }}

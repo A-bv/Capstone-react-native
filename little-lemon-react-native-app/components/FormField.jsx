@@ -1,4 +1,5 @@
 import { View, Text, TextInput } from "react-native";
+import { colors } from "../constants";
 
 const FormField = ({
   title,
@@ -18,7 +19,7 @@ const FormField = ({
           className="flex-1 text-white font-karla-regular text-[16px]"
           value={value}
           placeholder={placeholder}
-          placeholderTextColor="#7B7B8B"
+          placeholderTextColor={colors.gray[200]}
           onChangeText={handleChangeText}
           {...props}
         />

@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ScrollView, Text, Image, View } from 'react-native';
 import { router, Link } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { images } from "../constants";
+import { colors, images } from "../constants";
 import CustomButton from '../components/CustomButton';
 
 const WelcomeScreen = () => {
@@ -46,7 +46,7 @@ const WelcomeScreen = () => {
           </View>
         </View>
       </ScrollView>
-      <StatusBar backgroundColor="#161622" style="light" />
+      <StatusBar backgroundColor={colors.primary.green} style="light" />
     </SafeAreaView>
   );
 }
