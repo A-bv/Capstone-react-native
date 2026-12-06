@@ -69,6 +69,7 @@
   <rect class="pill p-kp" x="618.0" y="114.5" width="78.9" height="16" rx="8"/><text class="k kp" x="625.0" y="126" textLength="64.9">FRAMEWORK</text><text class="lg" x="704.9" y="126">imported code that calls the app</text>
   <rect class="pill p-kg" x="16.0" y="138.5" width="57.6" height="16" rx="8"/><text class="k kg" x="23.0" y="150" textLength="43.6">CONFIG</text><text class="lg" x="81.6" y="150">settings that code reads</text>
   <rect class="pill p-ko" x="318.0" y="138.5" width="71.8" height="16" rx="8"/><text class="k ko" x="325.0" y="150" textLength="57.8">LANGUAGE</text><text class="lg" x="397.8" y="150">the language of the code</text>
+  <rect class="pill p-kb" x="618.0" y="138.5" width="57.6" height="16" rx="8"/><text class="k kb" x="625.0" y="150" textLength="43.6">FOLDER</text><text class="lg" x="683.6" y="150">a folder of the app's files</text>
   <rect class="band" x="100" y="184" width="340" height="244" rx="14"/>
   <text class="layer" x="116" y="206">NAVIGATION</text>
   <text class="sub" x="230.0" y="206">picks which screen is shown</text>

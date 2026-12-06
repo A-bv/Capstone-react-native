@@ -34,6 +34,22 @@ The app follows a layered architecture: it is split into responsibilities, and e
 </p>
 
 <details>
+<summary><b>Built with</b></summary>
+
+| Role | Libraries |
+| --- | --- |
+| Router, Layouts | [expo-router](https://www.npmjs.com/package/expo-router), [react-native-screens](https://www.npmjs.com/package/react-native-screens), [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context) |
+| Styling | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss) |
+| Local state | [react](https://www.npmjs.com/package/react) |
+| Device store | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
+| Assets | [expo-font](https://www.npmjs.com/package/expo-font), [expo-asset](https://www.npmjs.com/package/expo-asset), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
+| Platform | [expo](https://www.npmjs.com/package/expo), [react-native](https://www.npmjs.com/package/react-native), [expo-constants](https://www.npmjs.com/package/expo-constants), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
+| Tests | [jest](https://www.npmjs.com/package/jest), [jest-expo](https://www.npmjs.com/package/jest-expo), [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [react-test-renderer](https://www.npmjs.com/package/react-test-renderer) |
+| Tooling | [@babel/core](https://www.npmjs.com/package/@babel/core), [prettier](https://www.npmjs.com/package/prettier) |
+
+</details>
+
+<details>
 <summary><b>Architecture alternatives</b></summary>
 
 Each common alternative in React Native solves a problem this app does not have:
