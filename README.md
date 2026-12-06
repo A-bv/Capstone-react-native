@@ -26,43 +26,12 @@ The app follows a layered architecture: it is split into responsibilities, and e
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: Navigation and Presentation drive the app and use on-device storage, rules and bundled assets. There is no networking.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router and the Layouts agree on how to present screens, and the Router goes to each screen by its address. Screens reuse Components, keep values in Local state, take their style from Styling, check Rules, show Assets, and save and read through the Storage service, which writes to the Device store. Components also show Assets and use Styling, and Styling reads its colours from Assets. There is no networking.">
     </picture>
   </a>
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
-
-<details>
-<summary><b>Vocabulary</b></summary>
-
-- `FILE`: code written for this app.
-- `LIBRARY`: code from others that the app uses for one job.
-- `FRAMEWORK`: code from others that the app is built on.
-- `CONFIG`: settings that a library or a framework reads.
-
-</details>
-
-<details>
-<summary><b>Arrows</b></summary>
-
-| From | To | What for |
-| --- | --- | --- |
-| Router | Layouts | Reads each layout to know how to present the screens in the same folder. |
-| Layouts | Router | Pick one of the router's ways to present screens, e.g. tabs. |
-| Layouts | Assets | Load what all screens share, e.g. fonts. |
-| Router | Screens | Opens the screen whose file matches the address, e.g. `app/sign-up.jsx` for `/sign-up`. |
-| Screens | Router | Give the address of the next screen. |
-| Screens | Components | Reuse shared pieces. |
-| Screens, Components | Styling | Set colours, fonts and spacing with short codes, e.g. `bg-primary-green`. |
-| Styling | Assets | Reads the colours, so each colour is defined once. |
-| Screens, Components | Assets | Show the pictures, icons and data. |
-| Screens | Local state | Keep temporary values. |
-| Screens | Rules | Ask for a check or a decision before acting. |
-| Screens | Storage service | Ask to save, read or delete data. No screen touches saved data itself. |
-| Storage service | Device store | Writes the data on the phone, so it is still there after the app closes. |
-
-</details>
 
 <details>
 <summary><b>Architecture alternatives</b></summary>
