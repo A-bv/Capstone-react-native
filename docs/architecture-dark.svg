@@ -117,7 +117,7 @@
   <rect class="pill p-kb" x="140" y="873.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="885" textLength="36.5">FILES</text><text class="tn" x="198.5" y="885">components/Name.jsx</text>
   <rect class="card" x="124" y="954" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="140" y="976">Local state</text>
-  <text class="ds" x="140" y="996">Holds values until the app closes.</text>
+  <text class="ds" x="140" y="996">Holds values while its screen is open.</text>
   <rect class="pill p-kp" x="140" y="1005.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="1017" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="1017">React (useState)</text>
   <rect class="card" x="688" y="218" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c5" x="688" y="221" width="4" height="70" rx="2"/>
