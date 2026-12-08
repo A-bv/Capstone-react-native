@@ -16,6 +16,7 @@ const Home = () => {
         subtitle="Chicago"
         description="We are a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist."
         imageSource={images.restaurantFood}
+        imageLabel="A server holding a tray of bruschetta"
       />
 
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="bg-highlight-lightGray flex-1">

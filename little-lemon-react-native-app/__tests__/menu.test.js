@@ -43,4 +43,10 @@ describe('menu', () => {
       true,
     );
   });
+
+  it('describes its header picture for screen readers', () => {
+    const screen = render(<Home />);
+
+    expect(screen.getByLabelText('A server holding a tray of bruschetta')).toBeTruthy();
+  });
 });

@@ -48,7 +48,14 @@ const SignIn = () => {
             <Ionicons name="arrow-back" size={24} color="white" />
           </TouchableOpacity>
 
-          <Image source={images.logo2} resizeMode="contain" style={{ width: 165, height: 44 }} />
+          <Image
+            source={images.logo2}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel="Little Lemon"
+            resizeMode="contain"
+            style={{ width: 165, height: 44 }}
+          />
           <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
             Sign in for <Text className="text-primary-yellow">great daily offers</Text>
           </Text>

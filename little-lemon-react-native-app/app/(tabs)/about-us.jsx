@@ -18,6 +18,7 @@ const AboutUs = () => {
         subtitle="Chicago"
         description={description}
         imageSource={images.wallpaper}
+        imageLabel="The restaurant's dining area"
       />
       <ScrollView
         className="bg-highlight-lightGray flex-1 p-4"

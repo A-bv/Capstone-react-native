@@ -1,6 +1,6 @@
 import { View, Text, Image } from 'react-native';
 
-const Header = ({ title, subtitle, description, imageSource }) => {
+const Header = ({ title, subtitle, description, imageSource, imageLabel }) => {
   return (
     <View className="h-60 flex-row justify-between bg-primary-green px-4 pt-8">
       <View className="flex-1 justify-start" style={{ maxWidth: '60%' }}>
@@ -11,7 +11,13 @@ const Header = ({ title, subtitle, description, imageSource }) => {
         )}
       </View>
       <View className="justify-start mt-2">
-        <Image source={imageSource} className="w-40 h-40 rounded-xl ml-4" />
+        <Image
+          source={imageSource}
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel={imageLabel}
+          className="w-40 h-40 rounded-xl ml-4"
+        />
       </View>
     </View>
   );

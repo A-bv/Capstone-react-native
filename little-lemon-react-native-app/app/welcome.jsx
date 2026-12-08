@@ -15,7 +15,14 @@ const Welcome = () => {
         }}
       >
         <View className="w-full flex justify-center items-center min-h-[85vh] px-4">
-          <Image source={images.cards} className="w-[300px] h-[300px]" resizeMode="contain" />
+          <Image
+            source={images.cards}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel="Two cooks preparing a dish together"
+            className="w-[300px] h-[300px]"
+            resizeMode="contain"
+          />
 
           <Text className="text-3xl text-white font-bold text-center font-markazi-medium">
             Welcome to Little Lemon!{'\n'}

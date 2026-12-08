@@ -101,7 +101,12 @@ const Profile = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">
-      <Header title="Profile" subtitle="User Details" imageSource={images.table} />
+      <Header
+        title="Profile"
+        subtitle="User Details"
+        imageSource={images.table}
+        imageLabel="Two people sharing a meal"
+      />
       <ScrollView className="bg-highlight-lightGray p-4">
         <View className="items-center mb-6">
           <Image source={images.profile} className="w-32 h-32 rounded-full mb-4 bg-gray-300" />

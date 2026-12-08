@@ -51,6 +51,12 @@ describe('startup gate', () => {
     expect(screen.queryByText('redirect to /home')).toBeNull();
   });
 
+  it('describes the welcome picture for screen readers', async () => {
+    const screen = render(<StartupGate />);
+
+    expect(await screen.findByLabelText('Two cooks preparing a dish together')).toBeTruthy();
+  });
+
   it('shows the welcome screen when the saved account cannot be read', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
