@@ -38,16 +38,16 @@ The app follows a layered architecture: it is split into responsibilities, so th
 
 | Role | Name |
 | --- | --- |
-| Router | [expo-router](https://www.npmjs.com/package/expo-router), [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants) |
-| Layouts | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
-| Screens | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
-| Styling | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss), set up in `tailwind.config.js` |
-| Local state | [react](https://www.npmjs.com/package/react) |
-| Device store | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
-| Assets | [expo-font](https://www.npmjs.com/package/expo-font), [expo-asset](https://www.npmjs.com/package/expo-asset) |
-| Platform | [expo](https://www.npmjs.com/package/expo), [react-native](https://www.npmjs.com/package/react-native) |
-| Tests | [jest](https://www.npmjs.com/package/jest), [jest-expo](https://www.npmjs.com/package/jest-expo), [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [react-test-renderer](https://www.npmjs.com/package/react-test-renderer) |
-| Tooling | [@babel/core](https://www.npmjs.com/package/@babel/core), [prettier](https://www.npmjs.com/package/prettier) |
+| Router | `FRAMEWORK` [expo-router](https://www.npmjs.com/package/expo-router), with `LIBRARY` [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants) |
+| Layouts | `LIBRARY` [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
+| Screens | `LIBRARY` [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
+| Styling | `LIBRARY` [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss), set up in `CONFIG` `tailwind.config.js` |
+| Local state | `LIBRARY` [react](https://www.npmjs.com/package/react) |
+| Device store | `LIBRARY` [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
+| Assets | `LIBRARY` [expo-font](https://www.npmjs.com/package/expo-font), [expo-asset](https://www.npmjs.com/package/expo-asset) |
+| Platform | `FRAMEWORK` [expo](https://www.npmjs.com/package/expo), [react-native](https://www.npmjs.com/package/react-native) |
+| Tests | `FRAMEWORK` [jest](https://www.npmjs.com/package/jest), with [jest-expo](https://www.npmjs.com/package/jest-expo), and `LIBRARY` [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [react-test-renderer](https://www.npmjs.com/package/react-test-renderer) |
+| Tooling | `TOOL` [@babel/core](https://www.npmjs.com/package/@babel/core), [prettier](https://www.npmjs.com/package/prettier) |
 
 </details>
 
