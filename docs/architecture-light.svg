@@ -41,7 +41,7 @@
   <path class="link c1" d="M318,98 L366,98" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/><text class="lg" x="376" y="102">each uses the other</text>
   <rect class="band-dash" x="548" y="90" width="34" height="16" rx="5"/><text class="lg" x="592" y="102">a layer this app does not have</text>
   <path class="card" d="M790,94 V103 A13,5 0 0 0 816,103 V94"/><ellipse class="store-top" cx="803" cy="94" rx="13" ry="5"/><text class="lg" x="826" y="102">keeps data</text>
-  <rect class="pill p-kb" x="16.0" y="114.5" width="43.4" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="29.4">FILE</text><text class="lg" x="67.4" y="126">the app's own code</text>
+  <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
   <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
   <rect class="pill p-kp" x="618.0" y="114.5" width="78.9" height="16" rx="8"/><text class="k kp" x="625.0" y="126" textLength="64.9">FRAMEWORK</text><text class="lg" x="704.9" y="126">imported code that calls the app</text>
   <rect class="pill p-kg" x="16.0" y="138.5" width="57.6" height="16" rx="8"/><text class="k kg" x="23.0" y="150" textLength="43.6">CONFIG</text><text class="lg" x="81.6" y="150">settings that code reads</text>
@@ -84,9 +84,9 @@
   <rect class="card" x="124" y="678" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c6" x="124" y="681" width="4" height="90" rx="2"/>
   <text class="nm" x="140" y="700">Styling</text>
-  <text class="ds" x="140" y="720">Turns short codes into colours and fonts.</text>
-  <rect class="pill p-kp" x="140" y="729.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="741" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="741">NativeWind</text>
-  <rect class="pill p-kg" x="140" y="749.5" width="57.6" height="16" rx="8"/><text class="k kg" x="147" y="761" textLength="43.6">CONFIG</text><text class="tn" x="205.6" y="761">tailwind.config.js</text>
+  <text class="ds" x="140" y="720">Defines the colours and fonts the screens use.</text>
+  <rect class="pill p-kp" x="140" y="729.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="741" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="741">styling library</text>
+  <rect class="pill p-kg" x="140" y="749.5" width="57.6" height="16" rx="8"/><text class="k kg" x="147" y="761" textLength="43.6">CONFIG</text><text class="tn" x="205.6" y="761">its settings file</text>
   <rect class="card" x="124" y="822" width="324" height="84" rx="10" filter="url(#sh)"/>
   <rect class="h-c4" x="124" y="825" width="4" height="78" rx="2"/>
   <text class="nm" x="140" y="844">Components</text>
@@ -100,7 +100,7 @@
   <rect class="h-c5" x="688" y="221" width="4" height="70" rx="2"/>
   <text class="nm" x="704" y="240">Storage service</text>
   <text class="ds" x="704" y="260">Saves, reads and deletes the app's data.</text>
-  <rect class="pill p-kb" x="704" y="269.5" width="43.4" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="29.4">FILE</text><text class="tn" x="755.4" y="281">utils/storage.js</text>
+  <rect class="pill p-kb" x="704" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="36.5">FILES</text><text class="tn" x="762.5" y="281">utils/name.js</text>
   <path class="card" d="M688,354 V420 A162.0,12 0 0 0 1012,420 V354 Z" filter="url(#sh)"/>
   <ellipse class="store-top" cx="850.0" cy="354" rx="162.0" ry="12"/>
   <text class="nm" x="704" y="378">Device store</text>

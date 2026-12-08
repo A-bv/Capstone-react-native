@@ -41,7 +41,7 @@ The app follows a layered architecture: it is split into responsibilities, so th
 | Router | [expo-router](https://www.npmjs.com/package/expo-router), [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants) |
 | Layouts | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
 | Screens | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
-| Styling | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss) |
+| Styling | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss), set up in `tailwind.config.js` |
 | Local state | [react](https://www.npmjs.com/package/react) |
 | Device store | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
 | Assets | [expo-font](https://www.npmjs.com/package/expo-font), [expo-asset](https://www.npmjs.com/package/expo-asset) |
@@ -69,7 +69,7 @@ Each common alternative in React Native solves a problem this app does not have:
 2. **Presentation.** Before opening a screen, the router reads the *Layout* in the same folder. A layout is a file that says how the screens of its folder are presented, e.g. as tabs.
 3. **Display.** The router opens the first *Screen*. The screen builds what you see from *Components*, *Styling* and *Assets*, e.g. a button, a colour and a picture.
 4. **Interaction.** While you use the screen, it keeps temporary values in *Local state*, e.g. the text being typed. Before acting on them, the screen asks a *Rule*, e.g. whether an email is valid.
-5. **Saving.** To keep data, the screen asks the *Storage service*, which writes it in the *Device store*, e.g. an account.
+5. **Saving.** To keep data, the screen asks the *Storage service* (`utils/storage.js`), which writes it in the *Device store*, e.g. an account.
 6. **Next screen.** To move on, the screen gives the router an address, e.g. `/home`, and the story continues at step 2.
 
 ## Testing
