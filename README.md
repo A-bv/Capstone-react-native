@@ -91,7 +91,7 @@ npm install
 npx expo start -c
 ```
 
-Press `i` for the iOS simulator, `a` for an Android emulator, or scan the QR code with [Expo Go](https://expo.dev/go).
+Press `i` for the iOS simulator or `a` for an Android emulator. To use a phone, note that Expo Go from the app stores only runs the latest Expo SDK, while this project uses SDK 52: on Android, install the SDK 52 build from [expo.dev/go](https://expo.dev/go) and scan the QR code; on an iPhone, use the simulator instead.
 
 ## Author
 
