@@ -36,7 +36,7 @@ The app follows a layered architecture: it is split into responsibilities, so th
 <details>
 <summary><b>Built with</b></summary>
 
-| Role | Libraries |
+| Role | Name |
 | --- | --- |
 | Router | [expo-router](https://www.npmjs.com/package/expo-router), [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants) |
 | Layouts | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
