@@ -20,7 +20,15 @@ Sign in or browse dishes as a guest · Filter the menu by category · Read the r
 
 ## Architecture
 
-The app follows a layered architecture: it is split into responsibilities, so the ones with logic can each be tested alone.
+The app follows a layered architecture, which splits the code into these responsibilities:
+
+- **Navigation** picks which screen is shown: the Router opens a screen from its address, and Layouts say how each group of screens is presented.
+- **Presentation** is what the user sees: Screens, the Components they reuse, their Styling and the Local state they keep while open.
+- **Logic** holds the Rules, which check or decide one thing for a screen.
+- **Persistence** saves data on the phone: the Storage service reads and writes the Device store.
+- **Built-in content** is what ships in the app: the Assets, i.e. pictures, fonts and data.
+
+There is no networking: the data stays on the phone. The responsibilities with logic can each be tested alone.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
