@@ -24,4 +24,20 @@ describe('CustomButton', () => {
 
     expect(handlePress).not.toHaveBeenCalled();
   });
+
+  it('is announced as a button', () => {
+    render(<CustomButton title="Sign in" handlePress={() => {}} />);
+
+    expect(screen.getByRole('button', { name: 'Sign in' }).props.accessibilityState.busy).toBe(
+      false,
+    );
+  });
+
+  it('is announced as busy while loading', () => {
+    render(<CustomButton title="Sign in" handlePress={() => {}} isLoading />);
+
+    expect(screen.getByRole('button', { name: 'Sign in' }).props.accessibilityState.busy).toBe(
+      true,
+    );
+  });
 });

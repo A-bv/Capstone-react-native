@@ -126,6 +126,13 @@ describe('sign in', () => {
     expect(await getSignedInUser()).toBeNull();
   });
 
+  it('names the back button for screen readers', () => {
+    const screen = render(<SignIn />);
+    fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
+
+    expect(mockRouter.dismissAll).toHaveBeenCalled();
+  });
+
   it('signs in and opens Home when the email matches, ignoring case', async () => {
     await saveUser(jane);
     submit('Jane@Example.com');

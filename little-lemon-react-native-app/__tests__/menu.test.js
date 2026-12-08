@@ -31,4 +31,16 @@ describe('menu', () => {
 
     expect(screen.getByText('Greek Salad')).toBeTruthy();
   });
+
+  it('tells screen readers which category is selected', () => {
+    const screen = render(<Home />);
+    const desserts = screen.getByRole('button', { name: 'Desserts' });
+    expect(desserts.props.accessibilityState.selected).toBe(false);
+
+    fireEvent.press(desserts);
+
+    expect(screen.getByRole('button', { name: 'Desserts' }).props.accessibilityState.selected).toBe(
+      true,
+    );
+  });
 });

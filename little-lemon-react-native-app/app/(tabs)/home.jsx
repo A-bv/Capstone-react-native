@@ -28,6 +28,8 @@ const Home = () => {
                 <TouchableOpacity
                   key={category}
                   onPress={() => setSelected(isSelected ? null : category)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: isSelected }}
                   className={`py-1 px-3 rounded-xl ${isSelected ? 'bg-primary-green' : 'bg-secondary-pale'}`}
                 >
                   <Text

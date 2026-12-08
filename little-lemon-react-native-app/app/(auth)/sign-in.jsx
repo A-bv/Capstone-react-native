@@ -42,6 +42,8 @@ const SignIn = () => {
           <TouchableOpacity
             onPress={() => router.dismissAll()}
             style={{ position: 'absolute', top: 20, left: 20 }}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
           >
             <Ionicons name="arrow-back" size={24} color="white" />
           </TouchableOpacity>

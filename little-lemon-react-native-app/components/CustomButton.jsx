@@ -9,6 +9,8 @@ const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoadi
         isLoading ? 'opacity-50' : ''
       }`}
       disabled={isLoading}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!isLoading, busy: !!isLoading }}
     >
       <Text className={`text-primary-green font-karla-regular text-lg ${textStyles}`}>{title}</Text>
 
