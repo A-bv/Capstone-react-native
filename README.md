@@ -12,7 +12,7 @@
   <img src="docs/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
 </p>
 
-Little Lemon is the mobile app of a fictional restaurant. It is written cross-platform with React Native to run on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow.
+Little Lemon is the mobile app of a fictional restaurant. Built with React Native, it runs on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow.
 
 ## Features
 
@@ -90,7 +90,7 @@ Why not another architecture:
 
 ## Testing
 
-- 30+ automated tests run on every change.
+- 50+ automated tests run on every change.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Other tests check one part alone, e.g. a rule or the storage service.
 - The CI badge at the top shows whether they pass.
