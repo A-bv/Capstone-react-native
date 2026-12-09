@@ -21,7 +21,7 @@ const Home = () => {
 
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="bg-highlight-lightGray flex-1">
         <View className="p-4 flex-1">
-          <Text className="font-bold text-highlight-darkGray text-lg">ORDER FOR DELIVERY!</Text>
+          <Text className="font-bold text-highlight-darkGray text-lg">OUR MENU</Text>
           <View className="flex-row flex-wrap gap-2 mb-6 mt-2">
             {categories.map((category) => {
               const isSelected = category === selected;
