@@ -3,8 +3,8 @@
 **Browse a Mediterranean restaurant's menu, read its story, and keep a profile on your phone.**
 
 [![CI](https://github.com/A-bv/Capstone-react-native/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react-native/actions/workflows/ci.yml)
-![Expo SDK 52](https://img.shields.io/badge/Expo-SDK%2052-000020?logo=expo&logoColor=white)
-![React Native 0.76](https://img.shields.io/badge/React%20Native-0.76-61DAFB?logo=react&logoColor=black)
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
+![React Native 0.88](https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black)
 ![NativeWind](https://img.shields.io/badge/styling-NativeWind-38BDF8)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
@@ -98,7 +98,7 @@ Why not another architecture:
 
 ## Getting started
 
-For developers. Requires [Node.js](https://nodejs.org/) 20 or later.
+For developers. Requires [Node.js](https://nodejs.org/) 22.13 or later.
 
 ```sh
 git clone https://github.com/A-bv/Capstone-react-native.git
@@ -107,7 +107,7 @@ npm install
 npx expo start -c
 ```
 
-Press `i` for the iOS simulator or `a` for an Android emulator. To use a phone, note that Expo Go from the app stores only runs the latest Expo SDK, while this project uses SDK 52: on Android, install the SDK 52 build from [expo.dev/go](https://expo.dev/go) and scan the QR code; on an iPhone, use the simulator instead.
+Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan the QR code with the [Expo Go](https://expo.dev/go) app.
 
 ## Author
 
