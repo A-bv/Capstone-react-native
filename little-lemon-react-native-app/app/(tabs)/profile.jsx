@@ -23,8 +23,10 @@ const Profile = () => {
 
   // Read the account each time the screen is shown, not only the first time,
   // so that it is never out of date after a sign-up or a sign-out.
+  // An old error is cleared, so a failed read can succeed on the next visit.
   useFocusEffect(
     useCallback(() => {
+      setError(null);
       getSignedInUser()
         .then(setUserInfo)
         .catch(() => setError('Failed to load user data'))

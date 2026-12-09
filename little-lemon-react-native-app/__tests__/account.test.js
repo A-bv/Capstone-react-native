@@ -1,7 +1,7 @@
 // Screen tests for the account flows. They live outside app/ so that
 // Expo Router does not treat them as screens.
 import { Alert, TextInput } from 'react-native';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SignUp from '../app/(auth)/sign-up';
 import SignIn from '../app/(auth)/sign-in';
@@ -21,10 +21,14 @@ const mockRouter = {
   dismissAll: jest.fn(),
   canDismiss: jest.fn(() => false),
 };
+// In tests a screen is shown when it mounts. mockFocus shows it again.
+let mockFocus;
 jest.mock('expo-router', () => ({
   useRouter: () => mockRouter,
-  // In tests a screen is shown once, so focus means mount.
-  useFocusEffect: (effect) => require('react').useEffect(effect, [effect]),
+  useFocusEffect: (effect) => {
+    mockFocus = effect;
+    require('react').useEffect(effect, [effect]);
+  },
   Link: () => null,
 }));
 
@@ -191,6 +195,17 @@ describe('profile', () => {
 
     expect(await getSignedInUser()).toEqual(jane);
     expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('shows the account when it is shown again after a failed load', async () => {
+    await saveUser(jane);
+    await signIn();
+    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    const screen = render(<Profile />);
+    await screen.findByText('Failed to load user data');
+    await act(async () => mockFocus());
+
+    expect(await screen.findByText(jane.email)).toBeTruthy();
   });
 
   it('shows a signed-out user as a guest', async () => {
