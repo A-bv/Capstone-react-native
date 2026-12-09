@@ -82,7 +82,7 @@ const SignIn = () => {
 
           <View className="flex justify-center pt-5 flex-row gap-2">
             <Text className="text-lg text-gray-100 font-karla-regular">Don't have an account?</Text>
-            <Link href="/sign-up" className="text-lg font-karla-regular text-secondary-pink">
+            <Link href="/sign-up" className="text-lg font-karla-regular text-secondary-pale">
               Sign up
             </Link>
           </View>

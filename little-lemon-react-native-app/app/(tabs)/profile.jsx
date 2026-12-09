@@ -126,14 +126,14 @@ const Profile = () => {
               <Image source={icons.logout} className="w-8 h-8 mr-2" />
             ) : (
               <View className="mr-2">
-                <Ionicons name="person-add-outline" size={28} color={colors.secondary.pink} />
+                <Ionicons name="person-add-outline" size={28} color={colors.primary.green} />
               </View>
             )}
             <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
           </TouchableOpacity>
           {userInfo && (
             <TouchableOpacity onPress={confirmDelete} accessibilityRole="button" className="mt-5">
-              <Text className="text-sm text-red-500">Delete account</Text>
+              <Text className="text-sm text-error-onLight">Delete account</Text>
             </TouchableOpacity>
           )}
         </View>

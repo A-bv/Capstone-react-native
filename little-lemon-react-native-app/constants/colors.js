@@ -22,4 +22,9 @@ module.exports = {
     100: '#CDCDE0',
     200: '#7B7B8B',
   },
+  // Error text, chosen to stay readable on each background.
+  error: {
+    onGreen: '#FFD0C7',
+    onLight: '#B91C1C',
+  },
 };

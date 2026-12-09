@@ -76,7 +76,7 @@ const SignUp = () => {
             <Text className="text-lg text-gray-100 font-karla-regular">
               Already have an account?
             </Text>
-            <Link href="/sign-in" className="text-lg font-karla-regular text-secondary-pink">
+            <Link href="/sign-in" className="text-lg font-karla-regular text-secondary-pale">
               Sign in
             </Link>
           </View>
