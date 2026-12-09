@@ -2,7 +2,7 @@ import { View, Text, Image } from 'react-native';
 
 const Header = ({ title, subtitle, description, imageSource, imageLabel }) => {
   return (
-    <View className="h-60 flex-row justify-between bg-primary-green px-4 pt-8">
+    <View className="min-h-[240px] flex-row justify-between bg-primary-green px-4 pt-8 pb-6">
       <View className="flex-1 justify-start" style={{ maxWidth: '60%' }}>
         <Text className="text-3xl text-primary-yellow font-markazi-medium">{title}</Text>
         <Text className="text-xl text-white font-karla-regular">{subtitle}</Text>
