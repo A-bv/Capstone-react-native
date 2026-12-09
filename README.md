@@ -20,7 +20,7 @@ Sign in or browse dishes as a guest · Filter the menu by category · Read the r
 
 ## Architecture
 
-The app follows a layered architecture, which splits the code into these responsibilities:
+The app follows a layered architecture. The code has five layers:
 
 - **Navigation** picks which screen is shown: the Router opens a screen from its address, and Layouts say how each group of screens is presented.
 - **Presentation** is what the user sees: Screens, the Components they reuse, their Styling and the Local state they keep while open.
@@ -28,7 +28,7 @@ The app follows a layered architecture, which splits the code into these respons
 - **Persistence** saves data on the phone: the Storage service reads and writes the Device store.
 - **Built-in content** is what ships in the app: the Assets, i.e. pictures, fonts and data.
 
-There is no networking: the data stays on the phone. The responsibilities with logic can each be tested alone.
+There is no networking: the data stays on the phone. The Rules, the Storage service and the Components are each tested alone.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -65,10 +65,10 @@ There is no networking: the data stays on the phone. The responsibilities with l
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-Each common alternative in React Native solves a problem this app does not have:
+Why not another architecture:
 
 - **Redux** shares state between many screens. Here no screen shares live state with another.
-- **MVVM** moves heavy screen logic into view models. Here the screens hold little logic, and the rules already have their own files.
+- **MVVM** moves screen logic into view models. Here the screens hold little logic, and the rules have their own file.
 - **Clean Architecture** adds stricter layers between screens and data. Here there is one data source, so the extra layers would stay empty.
 - **Feature folders** group the code by feature. Here there are three features, so grouping by kind of file is easier to follow.
 
@@ -79,7 +79,7 @@ Each common alternative in React Native solves a problem this app does not have:
 1. **Launch.** The app starts at the *Router*, which opens the screens.
 2. **Presentation.** Before opening a screen, the Router reads the *Layout* of its folder, which says how those screens are presented.
    - e.g. the main screens are shown as tabs.
-3. **Display.** The Router opens a *Screen*, which builds what you see with *Components*, *Styling* and *Assets*.
+3. **Display.** The Router opens a *Screen*, which uses *Components*, *Styling* and *Assets*.
    - e.g. a button, a colour and a picture.
 4. **Action.** While you use the screen, it keeps temporary values in *Local state* and checks them with a *Rule*.
    - e.g. the email being typed, checked by `utils/validation.js`.
