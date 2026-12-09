@@ -76,12 +76,17 @@ Each common alternative in React Native solves a problem this app does not have:
 
 ### Workflow
 
-1. **Launch.** The app starts at the *Router*, whose job is to open screens.
-2. **Presentation.** Before opening a screen, the router reads the *Layout* in the same folder. A layout is a file that says how the screens of its folder are presented, e.g. as tabs.
-3. **Display.** The router opens the first *Screen*. The screen builds what you see from *Components*, *Styling* and *Assets*, e.g. a button, a colour and a picture.
-4. **Interaction.** While you use the screen, it keeps temporary values in *Local state*, e.g. the text being typed. Before acting on them, the screen asks a *Rule* (`utils/validation.js`), e.g. whether an email is valid.
-5. **Saving.** To keep data, the screen asks the *Storage service* (`utils/storage.js`), which writes it in the *Device store*, e.g. an account.
-6. **Next screen.** To move on, the screen gives the router an address, e.g. `/home`, and the story continues at step 2.
+1. **Launch.** The app starts at the *Router*, which opens the screens.
+2. **Presentation.** Before opening a screen, the Router reads the *Layout* of its folder, which says how those screens are presented.
+   - e.g. the main screens are shown as tabs.
+3. **Display.** The Router opens a *Screen*, which builds what you see with *Components*, *Styling* and *Assets*.
+   - e.g. a button, a colour and a picture.
+4. **Action.** While you use the screen, it keeps temporary values in *Local state* and checks them with a *Rule*.
+   - e.g. the email being typed, checked by `utils/validation.js`.
+5. **Saving.** To keep or read data, the screen asks the *Storage service*, which writes and reads it in the *Device store*.
+   - e.g. an account (`utils/storage.js`).
+6. **Next screen.** The screen gives the Router an address, and the flow starts again at step 2.
+   - e.g. `/home`.
 
 ## Testing
 
