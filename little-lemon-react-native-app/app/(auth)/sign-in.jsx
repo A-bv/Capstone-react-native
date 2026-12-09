@@ -11,25 +11,29 @@ import { validateSignIn } from '../../utils/validation';
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const router = useRouter();
 
+  // Typing also clears the error.
+  const update = (value) => {
+    setEmail(value);
+    setError(null);
+  };
+
   const submit = async () => {
-    setErrorMessage('');
     setIsSubmitting(true);
     try {
-      const error = validateSignIn(email, await getUser());
-      if (error) {
-        setErrorMessage(error);
+      const validationError = validateSignIn(email, await getUser());
+      if (validationError) {
+        setError(validationError);
       } else {
         await signIn();
         router.replace('/home');
       }
     } catch (error) {
       console.error(error);
-      setErrorMessage('Something went wrong. Please try again.');
+      setError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -63,14 +67,11 @@ const SignIn = () => {
           <FormField
             title="Email"
             value={email}
-            handleChangeText={setEmail}
+            handleChangeText={update}
             otherStyles="mt-7"
             keyboardType="email-address"
+            error={error}
           />
-
-          {errorMessage ? (
-            <Text className="text-red-500 text-sm mt-4 text-center">{errorMessage}</Text>
-          ) : null}
 
           <CustomButton
             title="Sign in"

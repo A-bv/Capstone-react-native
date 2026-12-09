@@ -117,6 +117,14 @@ describe('sign in', () => {
     expect(await screen.findByText(/No account found/)).toBeTruthy();
   });
 
+  it('clears the error once the user types', async () => {
+    const screen = submit(jane.email);
+    await screen.findByText(/No account found/);
+    fill(screen, 'j');
+
+    expect(screen.queryByText(/No account found/)).toBeNull();
+  });
+
   it('rejects another email', async () => {
     await saveUser(jane);
     const screen = submit('john@example.com');

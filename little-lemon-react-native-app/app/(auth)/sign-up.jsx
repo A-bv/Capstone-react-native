@@ -12,7 +12,6 @@ const SignUp = () => {
   const [email, setEmail] = useState('');
   const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
 
   // Typing also clears the error.
@@ -22,7 +21,6 @@ const SignUp = () => {
   };
 
   const submit = async () => {
-    setErrorMessage('');
     const validationError = validateSignUp(email);
     if (validationError) {
       setError(validationError);
@@ -36,7 +34,7 @@ const SignUp = () => {
       router.replace('/home');
     } catch (error) {
       console.error('Failed to save data:', error);
-      setErrorMessage('Something went wrong. Please try again.');
+      setError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -66,10 +64,6 @@ const SignUp = () => {
             keyboardType="email-address"
             error={error}
           />
-
-          {errorMessage ? (
-            <Text className="text-red-500 text-sm mt-4 text-center">{errorMessage}</Text>
-          ) : null}
 
           <CustomButton
             title="Create account"
