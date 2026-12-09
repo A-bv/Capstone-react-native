@@ -15,7 +15,7 @@
       "package": "com.littlelemon.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#495E57"
       }
     },
     "web": {
