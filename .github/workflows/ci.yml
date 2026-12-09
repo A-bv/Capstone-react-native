@@ -8,6 +8,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The README promises Node 20 or later, so both ends are checked.
+    strategy:
+      matrix:
+        node-version: [20, 24]
     defaults:
       run:
         working-directory: little-lemon-react-native-app
@@ -15,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
           cache: npm
           cache-dependency-path: little-lemon-react-native-app/package-lock.json
       - run: npm ci
