@@ -20,6 +20,7 @@ const FormField = ({
         <TextInput
           className="flex-1 text-white font-karla-regular text-[16px]"
           value={value}
+          accessibilityLabel={title}
           placeholder={placeholder}
           placeholderTextColor={colors.gray[200]}
           onChangeText={handleChangeText}

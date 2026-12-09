@@ -2,21 +2,21 @@ import { render, screen, fireEvent } from '@testing-library/react-native';
 import FormField from './FormField';
 
 describe('FormField', () => {
-  it('renders its title label', () => {
-    render(<FormField title="Email" value="" handleChangeText={() => {}} />);
+  it('renders its title label', async () => {
+    await render(<FormField title="Email" value="" handleChangeText={() => {}} />);
     expect(screen.getByText('Email')).toBeTruthy();
   });
 
-  it('shows the error message when an error is provided', () => {
-    render(
+  it('shows the error message when an error is provided', async () => {
+    await render(
       <FormField title="Email" value="" handleChangeText={() => {}} error="Email is required" />,
     );
     expect(screen.getByText('Email is required')).toBeTruthy();
   });
 
-  it('calls handleChangeText when the user types', () => {
+  it('calls handleChangeText when the user types', async () => {
     const handleChangeText = jest.fn();
-    render(
+    await render(
       <FormField
         title="Email"
         value=""
@@ -25,7 +25,7 @@ describe('FormField', () => {
       />,
     );
 
-    fireEvent.changeText(screen.getByPlaceholderText('you@example.com'), 'jane@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('you@example.com'), 'jane@example.com');
 
     expect(handleChangeText).toHaveBeenCalledWith('jane@example.com');
   });

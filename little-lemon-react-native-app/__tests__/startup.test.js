@@ -31,28 +31,28 @@ describe('startup gate', () => {
   it('opens the menu when a user is signed in', async () => {
     await saveUser({ email: 'jane@example.com' });
     await signIn();
-    const screen = render(<StartupGate />);
+    const screen = await render(<StartupGate />);
 
     expect(await screen.findByText('redirect to /home')).toBeTruthy();
   });
 
   it('shows the welcome screen when the account is signed out', async () => {
     await saveUser({ email: 'jane@example.com' });
-    const screen = render(<StartupGate />);
+    const screen = await render(<StartupGate />);
 
     expect(await screen.findByText('Continue with Email')).toBeTruthy();
     expect(screen.queryByText('redirect to /home')).toBeNull();
   });
 
   it('shows the welcome screen when no account is saved', async () => {
-    const screen = render(<StartupGate />);
+    const screen = await render(<StartupGate />);
 
     expect(await screen.findByText('Continue with Email')).toBeTruthy();
     expect(screen.queryByText('redirect to /home')).toBeNull();
   });
 
   it('describes the welcome picture for screen readers', async () => {
-    const screen = render(<StartupGate />);
+    const screen = await render(<StartupGate />);
 
     expect(await screen.findByLabelText('Two cooks preparing a dish together')).toBeTruthy();
   });
@@ -60,7 +60,7 @@ describe('startup gate', () => {
   it('shows the welcome screen when the saved account cannot be read', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
-    const screen = render(<StartupGate />);
+    const screen = await render(<StartupGate />);
 
     expect(await screen.findByText('Continue with Email')).toBeTruthy();
   });

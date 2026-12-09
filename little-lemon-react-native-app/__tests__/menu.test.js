@@ -9,43 +9,43 @@ afterEach(() => {
 });
 
 describe('menu', () => {
-  it('shows every dish at first', () => {
-    const screen = render(<Home />);
+  it('shows every dish at first', async () => {
+    const screen = await render(<Home />);
 
     expect(screen.getByText('Greek Salad')).toBeTruthy();
     expect(screen.getByText('Specialty Dessert')).toBeTruthy();
   });
 
-  it('shows only the dishes of the selected category', () => {
-    const screen = render(<Home />);
-    fireEvent.press(screen.getByText('Desserts'));
+  it('shows only the dishes of the selected category', async () => {
+    const screen = await render(<Home />);
+    await fireEvent.press(screen.getByText('Desserts'));
 
     expect(screen.getByText('Specialty Dessert')).toBeTruthy();
     expect(screen.queryByText('Greek Salad')).toBeNull();
   });
 
-  it('shows every dish again when the category is pressed twice', () => {
-    const screen = render(<Home />);
-    fireEvent.press(screen.getByText('Desserts'));
-    fireEvent.press(screen.getByText('Desserts'));
+  it('shows every dish again when the category is pressed twice', async () => {
+    const screen = await render(<Home />);
+    await fireEvent.press(screen.getByText('Desserts'));
+    await fireEvent.press(screen.getByText('Desserts'));
 
     expect(screen.getByText('Greek Salad')).toBeTruthy();
   });
 
-  it('tells screen readers which category is selected', () => {
-    const screen = render(<Home />);
+  it('tells screen readers which category is selected', async () => {
+    const screen = await render(<Home />);
     const desserts = screen.getByRole('button', { name: 'Desserts' });
     expect(desserts.props.accessibilityState.selected).toBe(false);
 
-    fireEvent.press(desserts);
+    await fireEvent.press(desserts);
 
     expect(screen.getByRole('button', { name: 'Desserts' }).props.accessibilityState.selected).toBe(
       true,
     );
   });
 
-  it('describes its header picture for screen readers', () => {
-    const screen = render(<Home />);
+  it('describes its header picture for screen readers', async () => {
+    const screen = await render(<Home />);
 
     expect(screen.getByLabelText('A server holding a tray of bruschetta')).toBeTruthy();
   });

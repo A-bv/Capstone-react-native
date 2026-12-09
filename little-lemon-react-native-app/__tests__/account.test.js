@@ -1,6 +1,6 @@
 // Screen tests for the account flows. They live outside app/ so that
 // Expo Router does not treat them as screens.
-import { Alert, TextInput } from 'react-native';
+import { Alert } from 'react-native';
 import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SignUp from '../app/(auth)/sign-up';
@@ -40,9 +40,9 @@ afterEach(() => {
 
 const jane = { email: 'jane@example.com' };
 
-const fill = (screen, ...values) => {
-  const inputs = screen.UNSAFE_getAllByType(TextInput);
-  values.forEach((value, i) => fireEvent.changeText(inputs[i], value));
+// Types in the email field, found by its label like a screen reader would.
+const fill = async (screen, email) => {
+  await fireEvent.changeText(screen.getByLabelText('Email'), email);
 };
 
 beforeEach(async () => {
@@ -52,44 +52,44 @@ beforeEach(async () => {
 
 describe('sign up', () => {
   it('shows the validation error and saves nothing', async () => {
-    const screen = render(<SignUp />);
-    fireEvent.press(screen.getByText('Create account'));
+    const screen = await render(<SignUp />);
+    await fireEvent.press(screen.getByText('Create account'));
 
     expect(await screen.findByText('Email is required')).toBeTruthy();
     expect(await getUser()).toBeNull();
   });
 
   it('clears the error once the user types', async () => {
-    const screen = render(<SignUp />);
-    fireEvent.press(screen.getByText('Create account'));
+    const screen = await render(<SignUp />);
+    await fireEvent.press(screen.getByText('Create account'));
     await screen.findByText('Email is required');
-    fill(screen, 'j');
+    await fill(screen, 'j');
 
     expect(screen.queryByText('Email is required')).toBeNull();
   });
 
   it('rejects an invalid email and saves nothing', async () => {
-    const screen = render(<SignUp />);
-    fill(screen, 'not-an-email');
-    fireEvent.press(screen.getByText('Create account'));
+    const screen = await render(<SignUp />);
+    await fill(screen, 'not-an-email');
+    await fireEvent.press(screen.getByText('Create account'));
 
     expect(await screen.findByText('Email address is invalid')).toBeTruthy();
     expect(await getUser()).toBeNull();
   });
 
   it('saves the account, signs the user in, then opens Home', async () => {
-    const screen = render(<SignUp />);
-    fill(screen, jane.email);
-    fireEvent.press(screen.getByText('Create account'));
+    const screen = await render(<SignUp />);
+    await fill(screen, jane.email);
+    await fireEvent.press(screen.getByText('Create account'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     expect(await getSignedInUser()).toEqual(jane);
   });
 
   it('saves the email without the spaces around it', async () => {
-    const screen = render(<SignUp />);
-    fill(screen, ` ${jane.email} `);
-    fireEvent.press(screen.getByText('Create account'));
+    const screen = await render(<SignUp />);
+    await fill(screen, ` ${jane.email} `);
+    await fireEvent.press(screen.getByText('Create account'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     expect(await getUser()).toEqual(jane);
@@ -98,9 +98,9 @@ describe('sign up', () => {
   it('shows a message and stays when saving fails', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
-    const screen = render(<SignUp />);
-    fill(screen, jane.email);
-    fireEvent.press(screen.getByText('Create account'));
+    const screen = await render(<SignUp />);
+    await fill(screen, jane.email);
+    await fireEvent.press(screen.getByText('Create account'));
 
     expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
     expect(mockRouter.replace).not.toHaveBeenCalled();
@@ -108,46 +108,46 @@ describe('sign up', () => {
 });
 
 describe('sign in', () => {
-  const submit = (email) => {
-    const screen = render(<SignIn />);
-    fill(screen, email);
-    fireEvent.press(screen.getByText('Sign in'));
+  const submit = async (email) => {
+    const screen = await render(<SignIn />);
+    await fill(screen, email);
+    await fireEvent.press(screen.getByText('Sign in'));
     return screen;
   };
 
   it('asks to sign up when there is no account', async () => {
-    const screen = submit(jane.email);
+    const screen = await submit(jane.email);
 
     expect(await screen.findByText(/No account found/)).toBeTruthy();
   });
 
   it('clears the error once the user types', async () => {
-    const screen = submit(jane.email);
+    const screen = await submit(jane.email);
     await screen.findByText(/No account found/);
-    fill(screen, 'j');
+    await fill(screen, 'j');
 
     expect(screen.queryByText(/No account found/)).toBeNull();
   });
 
   it('rejects another email', async () => {
     await saveUser(jane);
-    const screen = submit('john@example.com');
+    const screen = await submit('john@example.com');
 
     expect(await screen.findByText(/does not match/)).toBeTruthy();
     expect(mockRouter.replace).not.toHaveBeenCalled();
     expect(await getSignedInUser()).toBeNull();
   });
 
-  it('names the back button for screen readers', () => {
-    const screen = render(<SignIn />);
-    fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
+  it('names the back button for screen readers', async () => {
+    const screen = await render(<SignIn />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
 
     expect(mockRouter.dismissAll).toHaveBeenCalled();
   });
 
   it('signs in and opens Home when the email matches, ignoring case', async () => {
     await saveUser(jane);
-    submit('Jane@Example.com');
+    await submit('Jane@Example.com');
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
     expect(await getSignedInUser()).toEqual(jane);
@@ -158,8 +158,8 @@ describe('profile', () => {
   it('signs out and keeps the account on the phone', async () => {
     await saveUser(jane);
     await signIn();
-    const screen = render(<Profile />);
-    fireEvent.press(await screen.findByText('Sign out'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Sign out'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
     expect(await getSignedInUser()).toBeNull();
@@ -175,8 +175,8 @@ describe('profile', () => {
       );
     await saveUser(jane);
     await signIn();
-    const screen = render(<Profile />);
-    fireEvent.press(await screen.findByText('Delete account'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Delete account'));
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
     expect(await getUser()).toBeNull();
@@ -190,8 +190,8 @@ describe('profile', () => {
       );
     await saveUser(jane);
     await signIn();
-    const screen = render(<Profile />);
-    fireEvent.press(await screen.findByText('Delete account'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Delete account'));
 
     expect(await getSignedInUser()).toEqual(jane);
     expect(mockRouter.replace).not.toHaveBeenCalled();
@@ -201,7 +201,7 @@ describe('profile', () => {
     await saveUser(jane);
     await signIn();
     AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
-    const screen = render(<Profile />);
+    const screen = await render(<Profile />);
     await screen.findByText('Failed to load user data');
     await act(async () => mockFocus());
 
@@ -210,14 +210,14 @@ describe('profile', () => {
 
   it('shows a signed-out user as a guest', async () => {
     await saveUser(jane);
-    const screen = render(<Profile />);
+    const screen = await render(<Profile />);
 
     expect(await screen.findByText('Guest User')).toBeTruthy();
   });
 
   it('sends a guest to sign up', async () => {
-    const screen = render(<Profile />);
-    fireEvent.press(await screen.findByText('Create account'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Create account'));
 
     expect(mockRouter.push).toHaveBeenCalledWith('/sign-up');
     expect(AsyncStorage.removeItem).not.toHaveBeenCalled();
@@ -226,21 +226,21 @@ describe('profile', () => {
 
 describe('the whole path', () => {
   it('lets a user sign in again after signing out', async () => {
-    const signUp = render(<SignUp />);
-    fill(signUp, jane.email);
-    fireEvent.press(signUp.getByText('Create account'));
+    const signUp = await render(<SignUp />);
+    await fill(signUp, jane.email);
+    await fireEvent.press(signUp.getByText('Create account'));
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
-    signUp.unmount();
+    await signUp.unmount();
 
-    const profile = render(<Profile />);
-    fireEvent.press(await profile.findByText('Sign out'));
+    const profile = await render(<Profile />);
+    await fireEvent.press(await profile.findByText('Sign out'));
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
-    profile.unmount();
+    await profile.unmount();
     expect(await getSignedInUser()).toBeNull();
 
-    const signInScreen = render(<SignIn />);
-    fill(signInScreen, jane.email);
-    fireEvent.press(signInScreen.getByText('Sign in'));
+    const signInScreen = await render(<SignIn />);
+    await fill(signInScreen, jane.email);
+    await fireEvent.press(signInScreen.getByText('Sign in'));
 
     await waitFor(async () => expect(await getSignedInUser()).toEqual(jane));
   });

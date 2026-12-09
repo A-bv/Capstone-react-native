@@ -8,10 +8,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    # The README promises Node 20 or later, so both ends are checked.
+    # The README promises Node 22.13 or later, so both ends are checked.
     strategy:
       matrix:
-        node-version: [20, 24]
+        node-version: [22, 24]
     defaults:
       run:
         working-directory: little-lemon-react-native-app

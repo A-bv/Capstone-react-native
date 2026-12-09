@@ -3,16 +3,16 @@ import { render } from '@testing-library/react-native';
 import AboutUs from '../app/(tabs)/about-us';
 
 describe('about us', () => {
-  it('shows the opening hours and how to reach the restaurant', () => {
-    const screen = render(<AboutUs />);
+  it('shows the opening hours and how to reach the restaurant', async () => {
+    const screen = await render(<AboutUs />);
 
     expect(screen.getByText(/Sunday to Friday/)).toBeTruthy();
     expect(screen.getByText(/123 Main Street/)).toBeTruthy();
     expect(screen.getByText(/\(123\) 456-7890/)).toBeTruthy();
   });
 
-  it('describes its pictures for screen readers', () => {
-    const screen = render(<AboutUs />);
+  it('describes its pictures for screen readers', async () => {
+    const screen = await render(<AboutUs />);
 
     expect(screen.getByLabelText("The restaurant's dining area")).toBeTruthy();
     expect(screen.getByLabelText('Two chefs at work in the kitchen')).toBeTruthy();

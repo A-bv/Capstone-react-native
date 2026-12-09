@@ -2,15 +2,11 @@
   "expo": {
     "name": "Little Lemon",
     "slug": "little-lemon-react-native-app",
+    "scheme": "littlelemon",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/images/logo2.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#495E57"
-    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.littlelemon.app"
@@ -28,7 +24,16 @@
     "plugins": [
       "expo-router",
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo2.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#495E57"
+        }
+      ]
     ]
   }
 }
