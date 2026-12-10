@@ -1,4 +1,4 @@
-import { Keyboard } from 'react-native';
+import { Keyboard, ScrollView } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { Text } from './ScaledText';
 import FormScreen from './FormScreen';
@@ -32,5 +32,24 @@ describe('FormScreen', () => {
 
     await screen.unmount();
     subscriptions.forEach(({ remove }) => expect(remove).toHaveBeenCalledTimes(1));
+  });
+
+  it('scrolls to the end of the form when the keyboard opens', async () => {
+    const listeners = {};
+    jest.spyOn(Keyboard, 'addListener').mockImplementation((event, callback) => {
+      listeners[event] = callback;
+      return { remove: jest.fn() };
+    });
+    const scrollToEnd = jest
+      .spyOn(ScrollView.prototype, 'scrollToEnd')
+      .mockImplementation(() => {});
+
+    await render(
+      <FormScreen>
+        <Text>Sign in</Text>
+      </FormScreen>,
+    );
+    listeners.keyboardDidShow();
+    expect(scrollToEnd).toHaveBeenCalledWith({ animated: true });
   });
 });
