@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { View, ScrollView, Image } from 'react-native';
+import { View, Image } from 'react-native';
 import { MAX_FONT_SCALE, Text } from '../../components/ScaledText';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../../constants';
 import FormField from '../../components/FormField';
 import CustomButton from '../../components/CustomButton';
+import FormScreen from '../../components/FormScreen';
 import { validateSignUp } from '../../utils/validation';
 import { saveUser, signIn } from '../../utils/storage';
 
@@ -43,8 +44,8 @@ const SignUp = () => {
 
   return (
     <SafeAreaView className="bg-primary-green h-full">
-      <ScrollView>
-        <View className="w-full flex justify-center min-h-[80vh] px-4 my-6">
+      <FormScreen>
+        <View className="w-full flex-1 justify-center px-4 my-6">
           <Image
             source={images.logo2}
             accessible
@@ -86,7 +87,7 @@ const SignUp = () => {
             </Link>
           </View>
         </View>
-      </ScrollView>
+      </FormScreen>
     </SafeAreaView>
   );
 };

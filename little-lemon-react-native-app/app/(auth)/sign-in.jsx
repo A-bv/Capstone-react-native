@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { View, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, Image, TouchableOpacity } from 'react-native';
 import { MAX_FONT_SCALE, Text } from '../../components/ScaledText';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../../constants';
 import FormField from '../../components/FormField';
 import CustomButton from '../../components/CustomButton';
+import FormScreen from '../../components/FormScreen';
 import { Ionicons } from '@expo/vector-icons';
 import { getUser, signIn } from '../../utils/storage';
 import { validateSignIn } from '../../utils/validation';
@@ -42,59 +43,61 @@ const SignIn = () => {
 
   return (
     <SafeAreaView className="bg-primary-green h-full">
-      <ScrollView>
-        <View className="w-full flex justify-center min-h-[80vh] px-4 my-6">
+      <FormScreen>
+        <View className="w-full flex-1 justify-center px-4 my-6">
           <TouchableOpacity
             onPress={() => router.dismissAll()}
-            style={{ position: 'absolute', top: 20, left: 20 }}
+            className="self-start"
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
             <Ionicons name="arrow-back" size={24} color="white" />
           </TouchableOpacity>
 
-          <Image
-            source={images.logo2}
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel="Little Lemon"
-            resizeMode="contain"
-            style={{ width: 165, height: 44 }}
-          />
-          <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
-            Sign in for <Text className="text-primary-yellow">great daily offers</Text>
-          </Text>
-
-          <FormField
-            title="Email"
-            value={email}
-            handleChangeText={update}
-            otherStyles="mt-7"
-            keyboardType="email-address"
-            error={error}
-          />
-
-          <CustomButton
-            title="Sign in"
-            handlePress={submit}
-            containerStyles="mt-14"
-            isLoading={isSubmitting}
-          />
-
-          <View className="flex-row flex-wrap justify-center pt-5 gap-2">
-            <Text className="text-lg text-center text-gray-100 font-karla-regular">
-              Don't have an account?
+          <View className="flex-1 justify-center">
+            <Image
+              source={images.logo2}
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel="Little Lemon"
+              resizeMode="contain"
+              style={{ width: 165, height: 44 }}
+            />
+            <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
+              Sign in for <Text className="text-primary-yellow">great daily offers</Text>
             </Text>
-            <Link
-              href="/sign-up"
-              className="text-lg font-karla-regular text-secondary-pale"
-              maxFontSizeMultiplier={MAX_FONT_SCALE}
-            >
-              Sign up
-            </Link>
+
+            <FormField
+              title="Email"
+              value={email}
+              handleChangeText={update}
+              otherStyles="mt-7"
+              keyboardType="email-address"
+              error={error}
+            />
+
+            <CustomButton
+              title="Sign in"
+              handlePress={submit}
+              containerStyles="mt-14"
+              isLoading={isSubmitting}
+            />
+
+            <View className="flex-row flex-wrap justify-center pt-5 gap-2">
+              <Text className="text-lg text-center text-gray-100 font-karla-regular">
+                Don't have an account?
+              </Text>
+              <Link
+                href="/sign-up"
+                className="text-lg font-karla-regular text-secondary-pale"
+                maxFontSizeMultiplier={MAX_FONT_SCALE}
+              >
+                Sign up
+              </Link>
+            </View>
           </View>
         </View>
-      </ScrollView>
+      </FormScreen>
     </SafeAreaView>
   );
 };
