@@ -19,8 +19,8 @@ module.exports = {
     200: '#232533',
   },
   gray: {
-    100: '#CDCDE0',
-    200: '#7B7B8B',
+    100: '#D2D2E3',
+    200: '#88889A',
   },
   // Error text, chosen to stay readable on each background.
   error: {
