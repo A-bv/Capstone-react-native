@@ -1,4 +1,5 @@
-import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, TouchableOpacity } from 'react-native';
+import { Text } from './ScaledText';
 
 const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoading }) => {
   return (

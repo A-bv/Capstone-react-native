@@ -1,4 +1,5 @@
-import { ScrollView, Text, Image, View } from 'react-native';
+import { ScrollView, Image, View } from 'react-native';
+import { MAX_FONT_SCALE, Text } from '../components/ScaledText';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../constants';
@@ -37,7 +38,11 @@ const Welcome = () => {
 
           <View className="flex justify-center pt-5 flex-row gap-2">
             <Text className="text-lg text-gray-100 font-karla-regular">Maybe later?</Text>
-            <Link href="/home" className="text-lg font-karla-regular text-secondary-pale">
+            <Link
+              href="/home"
+              className="text-lg font-karla-regular text-secondary-pale"
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+            >
               Continue
             </Link>
           </View>

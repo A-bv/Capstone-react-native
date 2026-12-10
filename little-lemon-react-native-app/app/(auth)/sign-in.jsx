@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { MAX_FONT_SCALE, Text } from '../../components/ScaledText';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../../constants';
@@ -82,7 +83,11 @@ const SignIn = () => {
 
           <View className="flex justify-center pt-5 flex-row gap-2">
             <Text className="text-lg text-gray-100 font-karla-regular">Don't have an account?</Text>
-            <Link href="/sign-up" className="text-lg font-karla-regular text-secondary-pale">
+            <Link
+              href="/sign-up"
+              className="text-lg font-karla-regular text-secondary-pale"
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+            >
               Sign up
             </Link>
           </View>

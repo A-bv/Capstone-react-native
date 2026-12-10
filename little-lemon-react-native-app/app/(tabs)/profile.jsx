@@ -1,13 +1,6 @@
 import { useCallback, useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Image,
-  ActivityIndicator,
-  TouchableOpacity,
-  Alert,
-} from 'react-native';
+import { View, ScrollView, Image, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import { Text } from '../../components/ScaledText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { colors, icons, images } from '../../constants';

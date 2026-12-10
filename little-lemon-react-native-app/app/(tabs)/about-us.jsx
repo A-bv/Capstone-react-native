@@ -1,4 +1,5 @@
-import { View, Text, ScrollView } from 'react-native';
+import { View, ScrollView } from 'react-native';
+import { Text } from '../../components/ScaledText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import AboutUsImages from '../../components/AboutUsImages';
