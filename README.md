@@ -93,6 +93,7 @@ Why not another architecture:
 - 50+ automated tests run on every change.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Other tests check one part alone, e.g. a rule or the storage service.
+- CI also checks the Expo setup and builds the app for iOS and Android.
 - The CI badge at the top shows whether they pass.
 - Run them with `npm test`.
 
