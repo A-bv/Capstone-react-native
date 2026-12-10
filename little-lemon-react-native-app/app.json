@@ -18,9 +18,6 @@
         "backgroundColor": "#495E57"
       }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
     "plugins": [
       "expo-router",
       "expo-asset",
