@@ -47,7 +47,7 @@ const SignIn = () => {
         <View className="w-full flex-1 justify-center px-4 my-6">
           <TouchableOpacity
             onPress={() => router.dismissAll()}
-            className="self-start"
+            className="self-start p-2.5 -ml-2.5 -mt-2.5"
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
@@ -83,13 +83,13 @@ const SignIn = () => {
               isLoading={isSubmitting}
             />
 
-            <View className="flex-row flex-wrap justify-center pt-5 gap-2">
+            <View className="flex-row flex-wrap items-center justify-center pt-3 gap-x-2">
               <Text className="text-lg text-center text-gray-100 font-karla-regular">
                 Don't have an account?
               </Text>
               <Link
                 href="/sign-up"
-                className="text-lg font-karla-regular text-secondary-pale"
+                className="py-2 text-lg font-karla-regular text-secondary-pale"
                 maxFontSizeMultiplier={MAX_FONT_SCALE}
               >
                 Sign up

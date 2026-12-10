@@ -74,13 +74,13 @@ const SignUp = () => {
             isLoading={isSubmitting}
           />
 
-          <View className="flex-row flex-wrap justify-center pt-5 gap-2">
+          <View className="flex-row flex-wrap items-center justify-center pt-3 gap-x-2">
             <Text className="text-lg text-center text-gray-100 font-karla-regular">
               Already have an account?
             </Text>
             <Link
               href="/sign-in"
-              className="text-lg font-karla-regular text-secondary-pale"
+              className="py-2 text-lg font-karla-regular text-secondary-pale"
               maxFontSizeMultiplier={MAX_FONT_SCALE}
             >
               Sign in

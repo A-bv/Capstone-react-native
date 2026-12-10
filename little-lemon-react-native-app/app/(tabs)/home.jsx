@@ -31,7 +31,7 @@ const Home = () => {
                   onPress={() => setSelected(isSelected ? null : category)}
                   accessibilityRole="button"
                   accessibilityState={{ selected: isSelected }}
-                  className={`py-1 px-3 rounded-xl ${isSelected ? 'bg-primary-green' : 'bg-secondary-pale'}`}
+                  className={`min-h-[44px] justify-center px-3 rounded-xl ${isSelected ? 'bg-primary-green' : 'bg-secondary-pale'}`}
                 >
                   <Text
                     className={`text-lg ${isSelected ? 'text-white' : 'text-highlight-darkGray'}`}

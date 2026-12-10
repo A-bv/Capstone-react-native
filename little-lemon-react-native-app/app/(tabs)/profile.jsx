@@ -116,7 +116,7 @@ const Profile = () => {
             <TouchableOpacity
               onPress={handleAccountPress}
               accessibilityRole="button"
-              className="flex-row items-center"
+              className="min-h-[44px] flex-row items-center"
             >
               {userInfo ? (
                 <Image source={icons.logout} className="w-8 h-8 mr-2" />
@@ -128,7 +128,11 @@ const Profile = () => {
               <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
             </TouchableOpacity>
             {userInfo && (
-              <TouchableOpacity onPress={confirmDelete} accessibilityRole="button" className="mt-5">
+              <TouchableOpacity
+                onPress={confirmDelete}
+                accessibilityRole="button"
+                className="mt-2 min-h-[44px] justify-center px-2"
+              >
                 <Text className="text-sm text-error-onLight">Delete account</Text>
               </TouchableOpacity>
             )}
