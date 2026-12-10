@@ -29,7 +29,7 @@ const FormField = ({
         />
       </View>
 
-      {error && <Text className="text-error-onGreen text-sm">{error}</Text>}
+      {error && <Text className="text-error-onGreen text-sm font-karla-regular">{error}</Text>}
     </View>
   );
 };

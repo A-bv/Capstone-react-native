@@ -83,7 +83,7 @@ const Profile = () => {
   if (error) {
     return (
       <SafeAreaView className="bg-primary-green flex-1 items-center justify-center">
-        <Text className="text-white">{error}</Text>
+        <Text className="text-white font-karla-regular">{error}</Text>
       </SafeAreaView>
     );
   }
@@ -110,7 +110,9 @@ const Profile = () => {
           </View>
           <View className="mt-6">
             <Text className="text-lg font-bold text-highlight-darkGray mb-2">ACCOUNT</Text>
-            <Text className="text-base text-highlight-darkGray">{accountText}</Text>
+            <Text className="text-base text-highlight-darkGray font-karla-regular">
+              {accountText}
+            </Text>
           </View>
           <View className="items-center mt-6">
             <TouchableOpacity
@@ -125,7 +127,9 @@ const Profile = () => {
                   <Ionicons name="person-add-outline" size={28} color={colors.primary.green} />
                 </View>
               )}
-              <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
+              <Text className="text-base text-highlight-darkGray font-karla-regular">
+                {accountActionText}
+              </Text>
             </TouchableOpacity>
             {userInfo && (
               <TouchableOpacity
@@ -133,7 +137,9 @@ const Profile = () => {
                 accessibilityRole="button"
                 className="mt-2 min-h-[44px] justify-center px-2"
               >
-                <Text className="text-sm text-error-onLight">Delete account</Text>
+                <Text className="text-sm text-error-onLight font-karla-regular">
+                  Delete account
+                </Text>
               </TouchableOpacity>
             )}
           </View>
