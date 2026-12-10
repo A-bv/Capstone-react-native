@@ -13,7 +13,9 @@ const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoadi
       accessibilityRole="button"
       accessibilityState={{ disabled: !!isLoading, busy: !!isLoading }}
     >
-      <Text className={`text-primary-green font-karla-regular text-lg ${textStyles}`}>{title}</Text>
+      <Text className={`text-primary-green font-karla-regular text-lg text-center ${textStyles}`}>
+        {title}
+      </Text>
 
       {isLoading && (
         <ActivityIndicator animating={isLoading} color="white" size="small" className="ml-2" />

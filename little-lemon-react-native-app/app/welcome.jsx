@@ -12,7 +12,7 @@ const Welcome = () => {
     <SafeAreaView className="bg-primary-green h-full">
       <ScrollView
         contentContainerStyle={{
-          height: '100%',
+          flexGrow: 1,
         }}
       >
         <View className="w-full flex justify-center items-center min-h-[85vh] px-4">
@@ -36,8 +36,10 @@ const Welcome = () => {
             containerStyles="w-full mt-7"
           />
 
-          <View className="flex justify-center pt-5 flex-row gap-2">
-            <Text className="text-lg text-gray-100 font-karla-regular">Maybe later?</Text>
+          <View className="flex-row flex-wrap justify-center pt-5 gap-2">
+            <Text className="text-lg text-center text-gray-100 font-karla-regular">
+              Maybe later?
+            </Text>
             <Link
               href="/home"
               className="text-lg font-karla-regular text-secondary-pale"

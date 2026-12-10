@@ -73,8 +73,8 @@ const SignUp = () => {
             isLoading={isSubmitting}
           />
 
-          <View className="flex justify-center pt-5 flex-row gap-2">
-            <Text className="text-lg text-gray-100 font-karla-regular">
+          <View className="flex-row flex-wrap justify-center pt-5 gap-2">
+            <Text className="text-lg text-center text-gray-100 font-karla-regular">
               Already have an account?
             </Text>
             <Link
