@@ -12,15 +12,14 @@ const Home = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">
-      <Header
-        title="Little Lemon"
-        subtitle="Chicago"
-        description="We are a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist."
-        imageSource={images.restaurantFood}
-        imageLabel="A server holding a tray of bruschetta"
-      />
-
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="bg-highlight-lightGray flex-1">
+        <Header
+          title="Little Lemon"
+          subtitle="Chicago"
+          description="We are a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist."
+          imageSource={images.restaurantFood}
+          imageLabel="A server holding a tray of bruschetta"
+        />
         <View className="p-4 flex-1">
           <Text className="font-bold text-highlight-darkGray text-lg">OUR MENU</Text>
           <View className="flex-row flex-wrap gap-2 mb-6 mt-2">

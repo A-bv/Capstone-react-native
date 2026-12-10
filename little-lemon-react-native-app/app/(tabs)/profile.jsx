@@ -96,41 +96,43 @@ const Profile = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">
-      <Header
-        title="Profile"
-        subtitle="User Details"
-        imageSource={images.table}
-        imageLabel="Two people sharing a meal"
-      />
-      <ScrollView className="bg-highlight-lightGray p-4">
-        <View className="items-center mb-6">
-          <Image source={images.profile} className="w-32 h-32 rounded-full mb-4 bg-gray-300" />
-          <Text className="text-2xl font-bold text-highlight-darkGray text-center">{title}</Text>
-        </View>
-        <View className="mt-6">
-          <Text className="text-lg font-bold text-highlight-darkGray mb-2">ACCOUNT</Text>
-          <Text className="text-base text-highlight-darkGray">{accountText}</Text>
-        </View>
-        <View className="items-center mt-6">
-          <TouchableOpacity
-            onPress={handleAccountPress}
-            accessibilityRole="button"
-            className="flex-row items-center"
-          >
-            {userInfo ? (
-              <Image source={icons.logout} className="w-8 h-8 mr-2" />
-            ) : (
-              <View className="mr-2">
-                <Ionicons name="person-add-outline" size={28} color={colors.primary.green} />
-              </View>
-            )}
-            <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
-          </TouchableOpacity>
-          {userInfo && (
-            <TouchableOpacity onPress={confirmDelete} accessibilityRole="button" className="mt-5">
-              <Text className="text-sm text-error-onLight">Delete account</Text>
+      <ScrollView className="bg-highlight-lightGray">
+        <Header
+          title="Profile"
+          subtitle="User Details"
+          imageSource={images.table}
+          imageLabel="Two people sharing a meal"
+        />
+        <View className="p-4">
+          <View className="items-center mb-6">
+            <Image source={images.profile} className="w-32 h-32 rounded-full mb-4 bg-gray-300" />
+            <Text className="text-2xl font-bold text-highlight-darkGray text-center">{title}</Text>
+          </View>
+          <View className="mt-6">
+            <Text className="text-lg font-bold text-highlight-darkGray mb-2">ACCOUNT</Text>
+            <Text className="text-base text-highlight-darkGray">{accountText}</Text>
+          </View>
+          <View className="items-center mt-6">
+            <TouchableOpacity
+              onPress={handleAccountPress}
+              accessibilityRole="button"
+              className="flex-row items-center"
+            >
+              {userInfo ? (
+                <Image source={icons.logout} className="w-8 h-8 mr-2" />
+              ) : (
+                <View className="mr-2">
+                  <Ionicons name="person-add-outline" size={28} color={colors.primary.green} />
+                </View>
+              )}
+              <Text className="text-base text-highlight-darkGray">{accountActionText}</Text>
             </TouchableOpacity>
-          )}
+            {userInfo && (
+              <TouchableOpacity onPress={confirmDelete} accessibilityRole="button" className="mt-5">
+                <Text className="text-sm text-error-onLight">Delete account</Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
