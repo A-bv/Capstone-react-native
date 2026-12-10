@@ -28,7 +28,7 @@ The app follows a layered architecture. The code has five layers:
 - **Persistence** saves data on the phone: the Storage service reads and writes the Device store.
 - **Built-in content** is what ships in the app: the Assets, i.e. pictures, fonts and data.
 
-There is no networking: the data stays on the phone. The Rules, the Storage service and most Components are each tested alone.
+There is no networking: the data stays on the phone. The Rules, the Storage service and the Components are each tested alone.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
