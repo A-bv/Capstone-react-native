@@ -47,18 +47,17 @@ There is no networking: the data stays on the phone. The Rules, the Storage serv
 | Role | Kind | Name |
 | --- | --- | --- |
 | Router | `FRAMEWORK` | [expo-router](https://www.npmjs.com/package/expo-router) |
-| Router | `LIBRARY` | installed for expo-router: [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants) |
+|  | `LIBRARY` | [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants), [react-dom](https://www.npmjs.com/package/react-dom) |
 | Layouts | `LIBRARY` | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
 | Screens | `LIBRARY` | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
 | Styling | `LIBRARY` | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss) |
-| Styling | `CONFIG` | `tailwind.config.js` |
+|  | `CONFIG` | `tailwind.config.js` |
 | Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
 | Device store | `LIBRARY` | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
 | Assets | `LIBRARY` | [expo-font](https://www.npmjs.com/package/expo-font), [expo-asset](https://www.npmjs.com/package/expo-asset), [expo-splash-screen](https://www.npmjs.com/package/expo-splash-screen) |
-| Platform | `FRAMEWORK` | [expo](https://www.npmjs.com/package/expo), [react-native](https://www.npmjs.com/package/react-native) |
-| Tests | `FRAMEWORK` | [jest](https://www.npmjs.com/package/jest), with [jest-expo](https://www.npmjs.com/package/jest-expo) |
-| Tests | `LIBRARY` | [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [test-renderer](https://www.npmjs.com/package/test-renderer) |
-| Tooling | `TOOL` | [@babel/core](https://www.npmjs.com/package/@babel/core), [prettier](https://www.npmjs.com/package/prettier) |
+| React Native | `FRAMEWORK` | [react-native](https://www.npmjs.com/package/react-native) |
+| Expo | `FRAMEWORK` | [expo](https://www.npmjs.com/package/expo) |
+|  | `CONFIG` | `app.json` |
 
 </details>
 
