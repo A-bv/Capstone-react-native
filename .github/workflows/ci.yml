@@ -24,6 +24,7 @@ jobs:
           cache-dependency-path: little-lemon-react-native-app/package-lock.json
       - run: npm ci
       - run: npm run format:check
+      - run: npm run lint
       - run: npm test
       # Checks the Expo setup, then bundles the app for both phones, so a broken import or config fails here.
       - run: npx expo-doctor

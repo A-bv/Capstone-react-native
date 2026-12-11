@@ -8,7 +8,8 @@
     "ios": "expo start --ios",
     "test": "jest",
     "format": "prettier --write app components constants utils __tests__ \"*.js\"",
-    "format:check": "prettier --check app components constants utils __tests__ \"*.js\""
+    "format:check": "prettier --check app components constants utils __tests__ \"*.js\"",
+    "lint": "expo lint"
   },
   "jest": {
     "preset": "jest-expo",
@@ -42,6 +43,8 @@
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@testing-library/react-native": "^14.1.1",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
     "prettier": "3.9.5",
