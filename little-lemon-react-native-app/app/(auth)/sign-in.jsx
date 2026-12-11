@@ -63,7 +63,10 @@ const SignIn = () => {
               resizeMode="contain"
               style={{ width: 165, height: 44 }}
             />
-            <Text className="text-[18px] font-semibold text-white mt-4 font-karla-regular">
+            <Text
+              accessibilityRole="header"
+              className="text-[18px] font-semibold text-white mt-4 font-karla-regular"
+            >
               Sign in for <Text className="text-primary-yellow">great daily offers</Text>
             </Text>
 

@@ -25,7 +25,10 @@ const Welcome = () => {
             resizeMode="contain"
           />
 
-          <Text className="text-3xl text-white font-bold text-center font-markazi-medium">
+          <Text
+            accessibilityRole="header"
+            className="text-3xl text-white font-bold text-center font-markazi-medium"
+          >
             Welcome to Little Lemon!{'\n'}
             Fresh & <Text className="text-primary-yellow">Delicious</Text>
           </Text>

@@ -109,7 +109,12 @@ const Profile = () => {
             <Text className="text-2xl font-bold text-highlight-darkGray text-center">{title}</Text>
           </View>
           <View className="mt-6">
-            <Text className="text-lg font-bold text-highlight-darkGray mb-2">ACCOUNT</Text>
+            <Text
+              accessibilityRole="header"
+              className="text-lg font-bold text-highlight-darkGray mb-2"
+            >
+              ACCOUNT
+            </Text>
             <Text className="text-base text-highlight-darkGray font-karla-regular">
               {accountText}
             </Text>

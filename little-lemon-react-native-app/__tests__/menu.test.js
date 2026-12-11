@@ -16,6 +16,13 @@ describe('menu', () => {
     expect(screen.getByText('Specialty Dessert')).toBeTruthy();
   });
 
+  it('marks the menu title and each dish name as headings for screen readers', async () => {
+    const screen = await render(<Home />);
+
+    expect(screen.getByRole('header', { name: 'OUR MENU' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Greek Salad' })).toBeTruthy();
+  });
+
   it('shows only the dishes of the selected category', async () => {
     const screen = await render(<Home />);
     await fireEvent.press(screen.getByText('Desserts'));

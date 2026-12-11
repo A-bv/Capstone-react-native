@@ -27,7 +27,12 @@ const AboutUs = () => {
         />
         <View className="p-4">
           <View>
-            <Text className="font-bold text-highlight-darkGray text-lg mb-4">ABOUT US</Text>
+            <Text
+              accessibilityRole="header"
+              className="font-bold text-highlight-darkGray text-lg mb-4"
+            >
+              ABOUT US
+            </Text>
             <Text className="text-base text-highlight-darkGray font-karla-regular mb-4">
               We are a family-owned Mediterranean restaurant, focused on traditional recipes served
               with a modern twist. Our mission is to provide an unforgettable dining experience by
@@ -35,7 +40,12 @@ const AboutUs = () => {
             </Text>
           </View>
           <View>
-            <Text className="font-bold text-highlight-darkGray text-lg mb-4">CONTACT</Text>
+            <Text
+              accessibilityRole="header"
+              className="font-bold text-highlight-darkGray text-lg mb-4"
+            >
+              CONTACT
+            </Text>
             <Text className="text-base text-highlight-darkGray font-karla-regular mb-2">
               Address: 123 Main Street, Chicago, IL 60601
             </Text>

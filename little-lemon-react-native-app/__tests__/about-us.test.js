@@ -18,4 +18,12 @@ describe('about us', () => {
     expect(screen.getByLabelText('Two chefs at work in the kitchen')).toBeTruthy();
     expect(screen.getByLabelText('Two chefs smiling in the kitchen')).toBeTruthy();
   });
+
+  it('marks its section titles as headings for screen readers', async () => {
+    const screen = await render(<AboutUs />);
+
+    expect(screen.getByRole('header', { name: 'Little Lemon' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'ABOUT US' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'CONTACT' })).toBeTruthy();
+  });
 });

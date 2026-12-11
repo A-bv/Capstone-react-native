@@ -15,7 +15,12 @@ const Header = ({ title, subtitle, description, imageSource, imageLabel }) => {
       style={{ flexDirection: stacked ? 'column' : 'row' }}
     >
       <View className="justify-start" style={stacked ? null : { flex: 1, maxWidth: '60%' }}>
-        <Text className="text-3xl text-primary-yellow font-markazi-medium">{title}</Text>
+        <Text
+          accessibilityRole="header"
+          className="text-3xl text-primary-yellow font-markazi-medium"
+        >
+          {title}
+        </Text>
         <Text className="text-xl text-white font-karla-regular">{subtitle}</Text>
         {description && (
           <Text className="text-base text-white font-karla-regular mt-2">{description}</Text>
