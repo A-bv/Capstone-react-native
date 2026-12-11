@@ -89,12 +89,26 @@ Why not another architecture:
 
 ## Testing
 
-- 50+ automated tests run on every change.
+- 70+ automated tests run on every change.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Other tests check one part alone, e.g. a rule or the storage service.
-- CI also checks the Expo setup and builds the app for iOS and Android.
+- CI also lints the code, checks the Expo setup and builds the app for iOS and Android.
 - The CI badge at the top shows whether they pass.
-- Run them with `npm test`.
+- Run them with `npm test`, and the code checks with `npm run lint` and `npm run format:check`.
+
+<details>
+<summary><b>Tools</b></summary>
+
+| Use | Kind | Name |
+| --- | --- | --- |
+| Tests | `FRAMEWORK` | [jest](https://www.npmjs.com/package/jest), [jest-expo](https://www.npmjs.com/package/jest-expo) |
+|  | `LIBRARY` | [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [test-renderer](https://www.npmjs.com/package/test-renderer) |
+| Code checks | `TOOL` | [eslint](https://www.npmjs.com/package/eslint), [prettier](https://www.npmjs.com/package/prettier), [expo-doctor](https://www.npmjs.com/package/expo-doctor) |
+|  | `CONFIG` | `eslint.config.js` with [eslint-config-expo](https://www.npmjs.com/package/eslint-config-expo), `.prettierrc` |
+| Compiling | `TOOL` | [@babel/core](https://www.npmjs.com/package/@babel/core) |
+|  | `CONFIG` | `babel.config.js` |
+
+</details>
 
 ## Getting started
 
