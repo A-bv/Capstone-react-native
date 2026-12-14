@@ -27,5 +27,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       # Checks the Expo setup, then bundles the app for both phones, so a broken import or config fails here.
+      # New Expo releases are left to the weekly update check, so a push never fails for a version it did not change.
       - run: npx expo-doctor
+        env:
+          EXPO_DOCTOR_SKIP_DEPENDENCY_VERSION_CHECK: 1
       - run: npx expo export --platform ios --platform android

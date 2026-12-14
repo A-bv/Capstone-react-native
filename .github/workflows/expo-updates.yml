@@ -1,0 +1,24 @@
+name: Expo updates
+
+# Once a week, checks that the Expo packages match what the installed Expo SDK expects.
+# A failure here means an update is due (run `npx expo install --fix`), not that a push broke the app.
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: little-lemon-react-native-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: little-lemon-react-native-app/package-lock.json
+      - run: npm ci
+      - run: npx expo-doctor
