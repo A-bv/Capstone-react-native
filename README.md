@@ -93,10 +93,9 @@ Why not another architecture:
 - 70+ automated tests run on every change.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Other tests check one part alone, e.g. a rule or the storage service.
-- CI also lints the code, checks the Expo setup and builds the app for iOS and Android.
+- CI also lints the code, checks the Expo setup and builds the app for iOS and Android; the badge at the top shows the last result.
 - A weekly check flags new Expo releases, so an update never breaks an unrelated push.
-- The CI badge at the top shows whether they pass.
-- Run them with `npm test`, and the code checks with `npm run lint` and `npm run format:check`.
+- Run the tests with `npm test`, and the code checks with `npm run lint` and `npm run format:check`.
 
 <details>
 <summary><b>Tools</b></summary>
