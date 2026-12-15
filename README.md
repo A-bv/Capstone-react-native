@@ -113,7 +113,7 @@ Why not another architecture:
 
 ## Getting started
 
-For developers. Requires [Node.js](https://nodejs.org/) 22.13 or later.
+For developers. Requires an LTS release of [Node.js](https://nodejs.org/), 22.13 or later.
 
 ```sh
 git clone https://github.com/A-bv/Capstone-react-native.git
