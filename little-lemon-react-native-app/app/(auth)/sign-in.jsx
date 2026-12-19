@@ -41,12 +41,22 @@ const SignIn = () => {
     }
   };
 
+  // A link can open this screen first. Then there is nothing to go back to,
+  // so the arrow opens the first screen instead.
+  const goBack = () => {
+    if (router.canDismiss()) {
+      router.dismissAll();
+    } else {
+      router.replace('/');
+    }
+  };
+
   return (
     <SafeAreaView className="bg-primary-green h-full">
       <FormScreen>
         <View className="w-full flex-1 justify-center px-4 my-6">
           <TouchableOpacity
-            onPress={() => router.dismissAll()}
+            onPress={goBack}
             className="self-start p-2.5 -ml-2.5 -mt-2.5"
             accessibilityRole="button"
             accessibilityLabel="Go back"

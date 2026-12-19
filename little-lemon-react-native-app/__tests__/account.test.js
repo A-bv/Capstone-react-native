@@ -138,11 +138,20 @@ describe('sign in', () => {
     expect(await getSignedInUser()).toBeNull();
   });
 
-  it('names the back button for screen readers', async () => {
+  it('goes back to the first screen, with a back button named for screen readers', async () => {
+    mockRouter.canDismiss.mockReturnValueOnce(true);
     const screen = await render(<SignIn />);
     await fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
 
     expect(mockRouter.dismissAll).toHaveBeenCalled();
+  });
+
+  it('opens the first screen from the back button when a link opened Sign in directly', async () => {
+    const screen = await render(<SignIn />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Go back' }));
+
+    expect(mockRouter.replace).toHaveBeenCalledWith('/');
+    expect(mockRouter.dismissAll).not.toHaveBeenCalled();
   });
 
   it('signs in and opens Home when the email matches, ignoring case', async () => {
