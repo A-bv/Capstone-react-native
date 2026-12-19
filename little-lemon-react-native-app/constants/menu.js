@@ -6,14 +6,14 @@ export const meals = [
   {
     name: 'Greek Salad',
     category: 'Lunch',
-    description: 'The famous greek salad of crispy lettuce, peppers, olives and our Chicago...',
+    description: 'The famous Greek salad of crispy lettuce, peppers, olives and our Chicago...',
     price: '$12.99',
     image: images.greek,
   },
   {
     name: 'Skewers',
     category: 'Mains',
-    description: 'Our Skewers is made from grilled meat that has been smeared with garlic...',
+    description: 'Our skewers are made from grilled meat that has been smeared with garlic...',
     price: '$7.99',
     image: images.brochette,
   },

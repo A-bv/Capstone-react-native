@@ -7,10 +7,10 @@ import { images } from '../../constants';
 
 const AboutUs = () => {
   const description = `• Sunday to Friday:
-  8:00 AM - 10:00PM
+  8:00 AM - 10:00 PM
 
 • Saturday:
-  8:00 AM - 11:00PM`;
+  8:00 AM - 11:00 PM`;
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="bg-primary-green flex-1">

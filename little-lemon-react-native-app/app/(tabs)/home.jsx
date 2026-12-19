@@ -16,7 +16,7 @@ const Home = () => {
         <Header
           title="Little Lemon"
           subtitle="Chicago"
-          description="We are a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist."
+          description="We are a family-owned Mediterranean restaurant, focused on traditional recipes served with a modern twist."
           imageSource={images.restaurantFood}
           imageLabel="A server holding a tray of bruschetta"
         />
