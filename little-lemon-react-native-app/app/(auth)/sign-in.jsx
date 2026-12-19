@@ -86,6 +86,11 @@ const SignIn = () => {
               handleChangeText={update}
               otherStyles="mt-7"
               keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              returnKeyType="go"
+              onSubmitEditing={submit}
               error={error}
             />
 

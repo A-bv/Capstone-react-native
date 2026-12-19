@@ -163,6 +163,30 @@ describe('sign in', () => {
   });
 });
 
+describe.each([
+  ['sign up', SignUp],
+  ['sign in', SignIn],
+])('the email field of %s', (name, Form) => {
+  it('is set up for typing an email', async () => {
+    const screen = await render(<Form />);
+    const { props } = screen.getByLabelText('Email');
+
+    expect(props.keyboardType).toBe('email-address');
+    expect(props.autoCapitalize).toBe('none');
+    expect(props.autoCorrect).toBe(false);
+    expect(props.autoComplete).toBe('email');
+  });
+
+  it('submits the form from the keyboard', async () => {
+    await saveUser(jane);
+    const screen = await render(<Form />);
+    await fill(screen, jane.email);
+    await fireEvent(screen.getByLabelText('Email'), 'submitEditing');
+
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
+  });
+});
+
 describe('profile', () => {
   it('signs out and keeps the account on the phone', async () => {
     await saveUser(jane);
