@@ -197,6 +197,46 @@ describe('profile', () => {
     expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 
+  it('closes the screens above the first one when there are some', async () => {
+    mockRouter.canDismiss.mockReturnValueOnce(true);
+    await saveUser(jane);
+    await signIn();
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Sign out'));
+
+    await waitFor(() => expect(mockRouter.dismissAll).toHaveBeenCalled());
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('shows a message and stays when signing out fails', async () => {
+    await saveUser(jane);
+    await signIn();
+    AsyncStorage.removeItem.mockRejectedValueOnce(new Error('disk error'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Sign out'));
+
+    expect(await screen.findByText('Failed to sign out')).toBeTruthy();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    expect(await getSignedInUser()).toEqual(jane);
+  });
+
+  it('shows a message and keeps the account when deleting fails', async () => {
+    jest
+      .spyOn(Alert, 'alert')
+      .mockImplementation((title, message, buttons) =>
+        buttons.find((button) => button.text === 'Delete').onPress(),
+      );
+    await saveUser(jane);
+    await signIn();
+    AsyncStorage.multiRemove.mockRejectedValueOnce(new Error('disk error'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Delete account'));
+
+    expect(await screen.findByText('Failed to delete the account')).toBeTruthy();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    expect(await getUser()).toEqual(jane);
+  });
+
   it('shows the account when it is shown again after a failed load', async () => {
     await saveUser(jane);
     await signIn();
