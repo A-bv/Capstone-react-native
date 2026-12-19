@@ -6,7 +6,7 @@ export const validateSignUp = (email) => {
   if (!typed) {
     return 'Email is required';
   }
-  if (!/\S+@\S+\.\S+/.test(typed)) {
+  if (!/^\S+@\S+\.\S+$/.test(typed)) {
     return 'Email address is invalid';
   }
   return null;

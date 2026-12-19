@@ -16,6 +16,11 @@ describe('validateSignUp', () => {
   it('rejects an invalid email', () => {
     expect(validateSignUp('not-an-email')).toBe('Email address is invalid');
   });
+
+  it('rejects an email with a space inside', () => {
+    expect(validateSignUp('jane doe@example.com')).toBe('Email address is invalid');
+    expect(validateSignUp('jane@example.com doe')).toBe('Email address is invalid');
+  });
 });
 
 describe('validateSignIn', () => {
