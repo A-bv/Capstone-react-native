@@ -1,4 +1,5 @@
-import { View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, View } from 'react-native';
 import { Text, TextInput } from './ScaledText';
 import { colors } from '../constants';
 
@@ -11,6 +12,11 @@ const FormField = ({
   error,
   ...props
 }) => {
+  // A screen reader stays on the button after a failed submit, so the error is read aloud.
+  useEffect(() => {
+    if (error) AccessibilityInfo.announceForAccessibility(error);
+  }, [error]);
+
   return (
     <View className={`space-y-2 ${otherStyles}`}>
       <Text className="text-base text-gray-100 font-karla-regular">{title}</Text>
