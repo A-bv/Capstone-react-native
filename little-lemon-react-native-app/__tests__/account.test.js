@@ -121,6 +121,16 @@ describe('sign in', () => {
     expect(await screen.findByText(/No account found/)).toBeTruthy();
   });
 
+  it('shows a message and stays when signing in fails', async () => {
+    jest.spyOn(console, 'error').mockImplementationOnce(() => {});
+    await saveUser(jane);
+    AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
+    const screen = await submit(jane.email);
+
+    expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
   it('clears the error once the user types', async () => {
     const screen = await submit(jane.email);
     await screen.findByText(/No account found/);

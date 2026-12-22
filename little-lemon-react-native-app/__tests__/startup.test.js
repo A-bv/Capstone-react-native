@@ -1,5 +1,5 @@
 // Screen tests for the startup gate: which screen opens first.
-import { render } from '@testing-library/react-native';
+import { render, fireEvent } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import StartupGate from '../app/index';
 import { saveUser, signIn } from '../utils/storage';
@@ -8,8 +8,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
+const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
-  useRouter: () => ({ push: jest.fn() }),
+  useRouter: () => ({ push: mockPush }),
   Link: () => null,
   // Shows the address the gate asks for, so a test can read it.
   Redirect: ({ href }) =>
@@ -49,6 +50,13 @@ describe('startup gate', () => {
 
     expect(await screen.findByText('Continue with Email')).toBeTruthy();
     expect(screen.queryByText('redirect to /home')).toBeNull();
+  });
+
+  it('opens Sign in from the welcome screen', async () => {
+    const screen = await render(<StartupGate />);
+    await fireEvent.press(await screen.findByText('Continue with Email'));
+
+    expect(mockPush).toHaveBeenCalledWith('/sign-in');
   });
 
   it('describes the welcome picture for screen readers', async () => {
