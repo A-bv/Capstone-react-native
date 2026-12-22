@@ -80,7 +80,7 @@
   <rect class="h-c3" x="124" y="505" width="4" height="122" rx="2"/>
   <text class="nm" x="140" y="524">Screens</text>
   <text class="ds" x="140" y="544">Show content and interact with the user.</text>
-  <rect class="pill p-kb" x="140" y="553.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="565" textLength="36.5">FILES</text><text class="tn" x="198.5" y="565">app/name.jsx</text>
+  <rect class="pill p-kb" x="140" y="553.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="565" textLength="36.5">FILES</text><text class="tn" x="198.5" y="565">app/**/name.jsx</text>
   <rect class="card" x="124" y="678" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c6" x="124" y="681" width="4" height="90" rx="2"/>
   <text class="nm" x="140" y="700">Styling</text>
