@@ -47,14 +47,13 @@ There is no networking: the data stays on the phone. The Rules, the Storage serv
 | Role | Kind | Name |
 | --- | --- | --- |
 | Router | `FRAMEWORK` | [expo-router](https://www.npmjs.com/package/expo-router) |
-|  | `LIBRARY` | [react-native-screens](https://www.npmjs.com/package/react-native-screens), [expo-linking](https://www.npmjs.com/package/expo-linking), [expo-constants](https://www.npmjs.com/package/expo-constants), [react-dom](https://www.npmjs.com/package/react-dom) |
 | Layouts | `LIBRARY` | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
 | Screens | `LIBRARY` | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
 | Styling | `LIBRARY` | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss) |
 |  | `CONFIG` | `tailwind.config.js` |
 | Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
 | Device store | `LIBRARY` | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
-| Assets | `LIBRARY` | [expo-font](https://www.npmjs.com/package/expo-font), [expo-asset](https://www.npmjs.com/package/expo-asset), [expo-splash-screen](https://www.npmjs.com/package/expo-splash-screen) |
+| Assets | `LIBRARY` | [expo-font](https://www.npmjs.com/package/expo-font) |
 | React Native | `FRAMEWORK` | [react-native](https://www.npmjs.com/package/react-native) |
 | Expo | `FRAMEWORK` | [expo](https://www.npmjs.com/package/expo) |
 |  | `CONFIG` | `app.json` |
