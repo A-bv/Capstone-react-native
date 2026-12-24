@@ -1,8 +1,18 @@
+import type { ImageSourcePropType } from 'react-native';
 import images from './images';
 
-export const categories = ['Lunch', 'Mains', 'Desserts', 'Specials'];
+export const categories = ['Lunch', 'Mains', 'Desserts', 'Specials'] as const;
+export type Category = (typeof categories)[number];
 
-export const meals = [
+export type Meal = {
+  name: string;
+  category: Category;
+  description: string;
+  price: string;
+  image: ImageSourcePropType;
+};
+
+export const meals: Meal[] = [
   {
     name: 'Greek Salad',
     category: 'Lunch',

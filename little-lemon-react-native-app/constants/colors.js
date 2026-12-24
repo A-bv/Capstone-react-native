@@ -1,4 +1,4 @@
-// Every colour of the app. Written as a CommonJS module so that
+// Every colour of the app. Kept in JavaScript as a CommonJS module so that
 // tailwind.config.js, which cannot use "import", reads the same list.
 module.exports = {
   primary: {
