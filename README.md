@@ -109,9 +109,9 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Navigation tests run the real router, e.g. from the welcome screen to Sign in and back.
 - Other tests check one part alone, e.g. a rule or the storage service.
-- CI also lints the code, checks the Expo setup and bundles the app's code for iOS and Android; the badge at the top shows the last result.
+- CI also lints and type-checks the code, checks the Expo setup and bundles the app's code for iOS and Android; the badge at the top shows the last result.
 - A weekly check flags new Expo releases, so an update never breaks an unrelated push.
-- Run the tests with `npm test`, and the code checks with `npm run lint` and `npm run format:check`.
+- Run the tests with `npm test`, and the code checks with `npm run lint`, `npm run typecheck` and `npm run format:check`.
 
 <details>
 <summary><b>Tools</b></summary>
@@ -120,8 +120,8 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 | --- | --- | --- |
 | Tests | `FRAMEWORK` | [jest](https://www.npmjs.com/package/jest), [jest-expo](https://www.npmjs.com/package/jest-expo) |
 |  | `LIBRARY` | [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [test-renderer](https://www.npmjs.com/package/test-renderer) |
-| Code checks | `TOOL` | [eslint](https://www.npmjs.com/package/eslint), [prettier](https://www.npmjs.com/package/prettier), [expo-doctor](https://www.npmjs.com/package/expo-doctor) |
-|  | `CONFIG` | `eslint.config.js` with [eslint-config-expo](https://www.npmjs.com/package/eslint-config-expo), `.prettierrc` |
+| Code checks | `TOOL` | [typescript](https://www.npmjs.com/package/typescript), [eslint](https://www.npmjs.com/package/eslint), [prettier](https://www.npmjs.com/package/prettier), [expo-doctor](https://www.npmjs.com/package/expo-doctor) |
+|  | `CONFIG` | `tsconfig.json`, `eslint.config.js` with [eslint-config-expo](https://www.npmjs.com/package/eslint-config-expo), `.prettierrc` |
 | Compiling | `TOOL` | [@babel/core](https://www.npmjs.com/package/@babel/core) |
 |  | `CONFIG` | `babel.config.js` |
 
