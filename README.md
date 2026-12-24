@@ -89,8 +89,9 @@ Why not another architecture:
 
 ## Testing
 
-- 80+ automated tests run on every change.
+- 100+ automated tests run on every push to main and every pull request.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
+- Navigation tests run the real router, e.g. from the welcome screen to Sign in and back.
 - Other tests check one part alone, e.g. a rule or the storage service.
 - CI also lints the code, checks the Expo setup and bundles the app's code for iOS and Android; the badge at the top shows the last result.
 - A weekly check flags new Expo releases, so an update never breaks an unrelated push.
