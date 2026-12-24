@@ -9,9 +9,14 @@ export const saveUser = async (user) => {
   await AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
 };
 
+// Saved data that cannot be read counts as no account, so signing up again replaces it.
 export const getUser = async () => {
   const user = await AsyncStorage.getItem(USER_KEY);
-  return user ? JSON.parse(user) : null;
+  try {
+    return user ? JSON.parse(user) : null;
+  } catch {
+    return null;
+  }
 };
 
 // Signing out keeps the account, so the same email can sign in again.

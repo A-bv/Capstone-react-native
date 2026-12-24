@@ -20,6 +20,11 @@ describe('storage', () => {
     expect(await getUser()).toEqual(user);
   });
 
+  it('treats saved data that cannot be read as no account', async () => {
+    await AsyncStorage.setItem('user', '{not json');
+    expect(await getUser()).toBeNull();
+  });
+
   it('passes storage errors to the caller', async () => {
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
     await expect(saveUser({ email: 'jane@example.com' })).rejects.toThrow('disk full');

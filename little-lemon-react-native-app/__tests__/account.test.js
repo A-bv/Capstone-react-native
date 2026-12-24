@@ -171,6 +171,15 @@ describe('sign in', () => {
     expect(await screen.findByText(/No account found/)).toBeTruthy();
   });
 
+  it('asks to sign up when the saved account cannot be read', async () => {
+    await AsyncStorage.setItem('user', '{not json');
+    const screen = await submit(jane.email);
+
+    expect(
+      await screen.findByText('No account found on this device. Please sign up first.'),
+    ).toBeTruthy();
+  });
+
   it('shows a message and stays when signing in fails', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     await saveUser(jane);
