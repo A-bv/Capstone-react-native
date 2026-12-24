@@ -17,11 +17,16 @@ const Profile = () => {
 
   // Clears any old error, so a failed read or action can be tried again.
   const load = useCallback(() => {
+    let active = true;
     setError(null);
     getSignedInUser()
-      .then((user) => setUserInfo(user))
-      .catch(() => setError('Failed to load user data'))
-      .finally(() => setLoading(false));
+      .then((user) => active && setUserInfo(user))
+      .catch(() => active && setError('Failed to load user data'))
+      .finally(() => active && setLoading(false));
+    // Leaving the screen drops a read still running, so it never shows an old account.
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Read the account each time the screen is shown, not only the first time,

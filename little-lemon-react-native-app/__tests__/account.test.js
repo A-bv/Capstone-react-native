@@ -373,6 +373,31 @@ describe('profile', () => {
     expect(await screen.findByText(jane.email)).toBeTruthy();
   });
 
+  it('ignores a read that ends after the screen was left', async () => {
+    await saveUser(jane);
+    await signIn();
+    const screen = await render(<Profile />);
+    await screen.findByText(jane.email);
+
+    // A slow read starts, the user leaves, and the account is signed out meanwhile.
+    let finishRead;
+    AsyncStorage.getItem.mockImplementationOnce(
+      () => new Promise((resolve) => (finishRead = () => resolve('true'))),
+    );
+    let leave;
+    await act(async () => {
+      leave = mockFocus();
+    });
+    leave();
+    await AsyncStorage.removeItem('signedIn');
+    await act(async () => mockFocus());
+    await screen.findByText('Guest User');
+
+    await act(async () => finishRead());
+    expect(screen.getByText('Guest User')).toBeTruthy();
+    expect(screen.queryByText(jane.email)).toBeNull();
+  });
+
   it('shows a signed-out user as a guest', async () => {
     await saveUser(jane);
     const screen = await render(<Profile />);
