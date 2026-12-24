@@ -14,12 +14,19 @@
   "jest": {
     "preset": "jest-expo",
     "testTimeout": 15000,
+    "collectCoverageFrom": [
+      "app/**/*.jsx",
+      "components/*.jsx",
+      "constants/*.js",
+      "utils/*.js",
+      "!**/*.test.*"
+    ],
     "reporters": [
       "default",
       "github-actions"
     ],
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|nativewind|@testing-library/.*))"
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|nativewind|@testing-library/.*|standard-navigation))"
     ]
   },
   "dependencies": {
