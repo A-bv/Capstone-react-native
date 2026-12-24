@@ -1,11 +1,19 @@
-import { View, Image, useWindowDimensions } from 'react-native';
+import { View, Image, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 import { Text } from './ScaledText';
 
 // Above this text size the side-by-side layout leaves too little room for words,
 // so the photo moves under the text.
 const STACK_FONT_SCALE = 1.3;
 
-const Header = ({ title, subtitle, description, imageSource, imageLabel }) => {
+type Props = {
+  title: string;
+  subtitle: string;
+  description?: string;
+  imageSource: ImageSourcePropType;
+  imageLabel: string;
+};
+
+const Header = ({ title, subtitle, description, imageSource, imageLabel }: Props) => {
   const { fontScale } = useWindowDimensions();
   const stacked = fontScale > STACK_FONT_SCALE;
 

@@ -2,7 +2,14 @@ import { ActivityIndicator, TouchableOpacity } from 'react-native';
 import { Text } from './ScaledText';
 import { colors } from '../constants';
 
-const CustomButton = ({ title, handlePress, containerStyles = '', isLoading = false }) => {
+type Props = {
+  title: string;
+  handlePress: () => void;
+  containerStyles?: string;
+  isLoading?: boolean;
+};
+
+const CustomButton = ({ title, handlePress, containerStyles = '', isLoading = false }: Props) => {
   return (
     <TouchableOpacity
       onPress={handlePress}

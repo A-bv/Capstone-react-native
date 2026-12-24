@@ -37,9 +37,18 @@ describe('CustomButton', () => {
   it('shows a spinner in the text colour while loading, readable on yellow', async () => {
     await render(<CustomButton title="Sign in" handlePress={() => {}} isLoading />);
 
-    const find = (node) =>
-      node.type === 'ActivityIndicator' ? node : (node.children ?? []).map(find).find(Boolean);
-    expect(find(screen.toJSON()).props.color).toBe(colors.primary.green);
+    type Node = {
+      type: string;
+      props: Record<string, unknown>;
+      children: (Node | string)[] | null;
+    };
+    const find = (node: Node | string): Node | undefined =>
+      typeof node === 'string'
+        ? undefined
+        : node.type === 'ActivityIndicator'
+          ? node
+          : (node.children ?? []).map(find).find(Boolean);
+    expect(find(screen.toJSON() as Node)?.props.color).toBe(colors.primary.green);
   });
 
   it('is announced as busy while loading', async () => {

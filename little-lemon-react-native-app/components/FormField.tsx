@@ -1,7 +1,15 @@
 import { useEffect } from 'react';
-import { AccessibilityInfo, View } from 'react-native';
+import { AccessibilityInfo, View, type TextInputProps } from 'react-native';
 import { Text, TextInput } from './ScaledText';
 import { colors } from '../constants';
+
+type Props = TextInputProps & {
+  title: string;
+  value: string;
+  handleChangeText: (text: string) => void;
+  otherStyles?: string;
+  error?: string | null;
+};
 
 const FormField = ({
   title,
@@ -11,7 +19,7 @@ const FormField = ({
   otherStyles = '',
   error,
   ...props
-}) => {
+}: Props) => {
   // A screen reader stays on the button after a failed submit, so the error is read aloud.
   useEffect(() => {
     if (error) AccessibilityInfo.announceForAccessibility(error);

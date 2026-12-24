@@ -1,4 +1,4 @@
-import { Keyboard, ScrollView } from 'react-native';
+import { Keyboard, ScrollView, type EmitterSubscription, type KeyboardEvent } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { Text } from './ScaledText';
 import FormScreen from './FormScreen';
@@ -16,11 +16,11 @@ describe('FormScreen', () => {
   });
 
   it('listens for the keyboard while shown and stops when removed', async () => {
-    const subscriptions = [];
+    const subscriptions: { remove: jest.Mock }[] = [];
     const addListener = jest.spyOn(Keyboard, 'addListener').mockImplementation(() => {
       const subscription = { remove: jest.fn() };
       subscriptions.push(subscription);
-      return subscription;
+      return subscription as unknown as EmitterSubscription;
     });
 
     await render(
@@ -35,10 +35,10 @@ describe('FormScreen', () => {
   });
 
   it('scrolls to the end of the form when the keyboard opens', async () => {
-    const listeners = {};
+    const listeners: Record<string, (event: KeyboardEvent) => void> = {};
     jest.spyOn(Keyboard, 'addListener').mockImplementation((event, callback) => {
       listeners[event] = callback;
-      return { remove: jest.fn() };
+      return { remove: jest.fn() } as unknown as EmitterSubscription;
     });
     const scrollToEnd = jest
       .spyOn(ScrollView.prototype, 'scrollToEnd')
@@ -49,7 +49,7 @@ describe('FormScreen', () => {
         <Text>Sign in</Text>
       </FormScreen>,
     );
-    listeners.keyboardDidShow();
+    listeners.keyboardDidShow({} as KeyboardEvent);
     expect(scrollToEnd).toHaveBeenCalledWith({ animated: true });
   });
 });

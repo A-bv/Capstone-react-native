@@ -1,10 +1,16 @@
-import { useEffect, useRef } from 'react';
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { useEffect, useRef, type ReactNode } from 'react';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  type ScrollViewInstance,
+} from 'react-native';
 
 // Holds a form. The screen shrinks above the keyboard and scrolls to its end when the
 // keyboard opens, so the submit button stays visible while typing, even at large text sizes.
-const FormScreen = ({ children }) => {
-  const scrollRef = useRef(null);
+const FormScreen = ({ children }: { children: ReactNode }) => {
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     const subscription = Keyboard.addListener('keyboardDidShow', () =>
