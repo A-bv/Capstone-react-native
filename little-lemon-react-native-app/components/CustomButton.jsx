@@ -2,7 +2,7 @@ import { ActivityIndicator, TouchableOpacity } from 'react-native';
 import { Text } from './ScaledText';
 import { colors } from '../constants';
 
-const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoading }) => {
+const CustomButton = ({ title, handlePress, containerStyles = '', isLoading = false }) => {
   return (
     <TouchableOpacity
       onPress={handlePress}
@@ -14,9 +14,7 @@ const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoadi
       accessibilityRole="button"
       accessibilityState={{ disabled: !!isLoading, busy: !!isLoading }}
     >
-      <Text className={`text-primary-green font-karla-regular text-lg text-center ${textStyles}`}>
-        {title}
-      </Text>
+      <Text className="text-primary-green font-karla-regular text-lg text-center">{title}</Text>
 
       {isLoading && (
         <ActivityIndicator

@@ -8,7 +8,7 @@ const FormField = ({
   value,
   placeholder,
   handleChangeText,
-  otherStyles,
+  otherStyles = '',
   error,
   ...props
 }) => {
