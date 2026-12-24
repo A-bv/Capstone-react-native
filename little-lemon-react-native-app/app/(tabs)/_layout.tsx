@@ -1,8 +1,10 @@
-import { Image, View } from 'react-native';
+import { Image, View, type ColorValue, type ImageSourcePropType } from 'react-native';
 import { Tabs } from 'expo-router';
 import { colors, icons } from '../../constants';
 
-const TabIcon = ({ icon, color, focused }) => {
+type TabIconProps = { icon: ImageSourcePropType; color: ColorValue; focused: boolean };
+
+const TabIcon = ({ icon, color, focused }: TabIconProps) => {
   const iconSize = focused ? 26 : 24;
 
   return (

@@ -5,14 +5,14 @@ import CustomButton from '../../components/CustomButton';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { colors, icons, images } from '../../constants';
-import { getSignedInUser, removeUser, signOut } from '../../utils/storage';
+import { getSignedInUser, removeUser, signOut, type User } from '../../utils/storage';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 const Profile = () => {
-  const [userInfo, setUserInfo] = useState(null);
+  const [userInfo, setUserInfo] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
   // Clears any old error, so a failed read or action can be tried again.

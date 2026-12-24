@@ -4,10 +4,11 @@ import { Text } from '../../components/ScaledText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { images, categories, meals } from '../../constants';
+import type { Category } from '../../constants/menu';
 
 const Home = () => {
   // The selected category, or null to show every dish.
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState<Category | null>(null);
   const shownMeals = selected ? meals.filter((meal) => meal.category === selected) : meals;
 
   return (

@@ -13,12 +13,12 @@ import { validateSignIn } from '../../utils/validation';
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
   // Typing also clears the error.
-  const update = (value) => {
+  const update = (value: string) => {
     setEmail(value);
     setError(null);
   };
