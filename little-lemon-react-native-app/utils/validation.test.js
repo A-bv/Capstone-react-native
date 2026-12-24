@@ -1,4 +1,4 @@
-import { validateSignUp, validateSignIn } from './validation';
+import { isSameEmail, validateSignUp, validateSignIn } from './validation';
 
 describe('validateSignUp', () => {
   it('returns null for a valid email', () => {
@@ -20,6 +20,16 @@ describe('validateSignUp', () => {
   it('rejects an email with a space inside', () => {
     expect(validateSignUp('jane doe@example.com')).toBe('Email address is invalid');
     expect(validateSignUp('jane@example.com doe')).toBe('Email address is invalid');
+  });
+});
+
+describe('isSameEmail', () => {
+  it('ignores case and the spaces around', () => {
+    expect(isSameEmail(' Jane@Example.com ', 'jane@example.com')).toBe(true);
+  });
+
+  it('tells two emails apart', () => {
+    expect(isSameEmail('jane@example.com', 'john@example.com')).toBe(false);
   });
 });
 

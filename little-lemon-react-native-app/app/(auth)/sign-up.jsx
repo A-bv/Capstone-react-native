@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Image } from 'react-native';
+import { Alert, View, Image } from 'react-native';
 import { MAX_FONT_SCALE, Text } from '../../components/ScaledText';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,8 +7,8 @@ import { images } from '../../constants';
 import FormField from '../../components/FormField';
 import CustomButton from '../../components/CustomButton';
 import FormScreen from '../../components/FormScreen';
-import { validateSignUp } from '../../utils/validation';
-import { saveUser, signIn } from '../../utils/storage';
+import { isSameEmail, validateSignUp } from '../../utils/validation';
+import { getUser, saveUser, signIn } from '../../utils/storage';
 
 const SignUp = () => {
   const [email, setEmail] = useState('');
@@ -22,13 +22,7 @@ const SignUp = () => {
     setError(null);
   };
 
-  const submit = async () => {
-    const validationError = validateSignUp(email);
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
-
+  const createAccount = async () => {
     setIsSubmitting(true);
     try {
       await saveUser({ email: email.trim() });
@@ -39,6 +33,37 @@ const SignUp = () => {
       setError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const submit = async () => {
+    const validationError = validateSignUp(email);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    let saved;
+    try {
+      saved = await getUser();
+    } catch (error) {
+      console.error('Failed to read data:', error);
+      setError('Something went wrong. Please try again.');
+      return;
+    }
+
+    // The phone keeps one account, so a new email would erase the saved one: ask first.
+    if (saved && !isSameEmail(saved.email, email)) {
+      Alert.alert(
+        'Replace the account?',
+        'This phone already has an account. A new one erases it.',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Replace', style: 'destructive', onPress: createAccount },
+        ],
+      );
+    } else {
+      await createAccount();
     }
   };
 

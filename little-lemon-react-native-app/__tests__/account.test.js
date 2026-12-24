@@ -95,6 +95,56 @@ describe('sign up', () => {
     expect(await getUser()).toEqual(jane);
   });
 
+  it('signs in to the saved account when its email is typed again', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    await saveUser(jane);
+    const screen = await render(<SignUp />);
+    await fill(screen, 'Jane@Example.com');
+    await fireEvent.press(screen.getByText('Create account'));
+
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/home'));
+    expect(alert).not.toHaveBeenCalled();
+  });
+
+  it('asks before replacing the saved account, and keeps it on cancel', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    await saveUser(jane);
+    const screen = await render(<SignUp />);
+    await fill(screen, 'john@example.com');
+    await fireEvent.press(screen.getByText('Create account'));
+
+    await waitFor(() => expect(alert).toHaveBeenCalled());
+    const cancel = alert.mock.calls[0][2].find((button) => button.style === 'cancel');
+    expect(cancel.onPress).toBeUndefined();
+    expect(await getUser()).toEqual(jane);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('replaces the saved account once the user agrees', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    await saveUser(jane);
+    const screen = await render(<SignUp />);
+    await fill(screen, 'john@example.com');
+    await fireEvent.press(screen.getByText('Create account'));
+    await waitFor(() => expect(alert).toHaveBeenCalled());
+    const replace = alert.mock.calls[0][2].find((button) => button.text === 'Replace');
+    await act(() => replace.onPress());
+
+    expect(await getUser()).toEqual({ email: 'john@example.com' });
+    expect(mockRouter.replace).toHaveBeenCalledWith('/home');
+  });
+
+  it('shows a message and stays when the saved account cannot be read', async () => {
+    jest.spyOn(console, 'error').mockImplementationOnce(() => {});
+    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    const screen = await render(<SignUp />);
+    await fill(screen, jane.email);
+    await fireEvent.press(screen.getByText('Create account'));
+
+    expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
   it('shows a message and stays when saving fails', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));

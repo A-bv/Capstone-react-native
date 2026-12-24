@@ -12,18 +12,19 @@ export const validateSignUp = (email) => {
   return null;
 };
 
+// Emails match whatever their case and the spaces around them.
+export const isSameEmail = (a, b) => a?.trim().toLowerCase() === b?.trim().toLowerCase();
+
 // There is no server, so signing in means typing the email of the account
 // saved on this device. Returns an error message, or null when it matches.
 export const validateSignIn = (email, user) => {
-  const typed = email?.trim().toLowerCase();
-
-  if (!typed) {
+  if (!email?.trim()) {
     return 'Please enter your email.';
   }
   if (!user) {
     return 'No account found on this device. Please sign up first.';
   }
-  if (user.email?.trim().toLowerCase() !== typed) {
+  if (!isSameEmail(user.email, email)) {
     return 'That email does not match the account on this device.';
   }
   return null;
