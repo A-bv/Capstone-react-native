@@ -22,6 +22,10 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*'],
   },
+  // A name reused inside a block hides the outer one, e.g. a caught error hiding the error shown.
+  {
+    rules: { 'no-shadow': 'error' },
+  },
   {
     files: ['**/*.test.js', '**/*.test.jsx', '__tests__/**'],
     languageOptions: { globals: jestGlobals },

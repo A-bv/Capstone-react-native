@@ -28,8 +28,8 @@ const SignUp = () => {
       await saveUser({ email: email.trim() });
       await signIn();
       router.replace('/home');
-    } catch (error) {
-      console.error('Failed to save data:', error);
+    } catch (err) {
+      console.error('Failed to save data:', err);
       setError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -49,8 +49,8 @@ const SignUp = () => {
     let saved;
     try {
       saved = await getUser();
-    } catch (error) {
-      console.error('Failed to read data:', error);
+    } catch (err) {
+      console.error('Failed to read data:', err);
       setError('Something went wrong. Please try again.');
       setIsSubmitting(false);
       return;

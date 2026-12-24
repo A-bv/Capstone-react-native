@@ -35,8 +35,8 @@ const SignIn = () => {
         await signIn();
         router.replace('/home');
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
       setError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
