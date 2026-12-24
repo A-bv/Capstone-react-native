@@ -350,6 +350,29 @@ describe('profile', () => {
     expect(await screen.findByText(jane.email)).toBeTruthy();
   });
 
+  it('tries the sign out again from the error message', async () => {
+    await saveUser(jane);
+    await signIn();
+    AsyncStorage.removeItem.mockRejectedValueOnce(new Error('disk error'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Sign out'));
+    await fireEvent.press(await screen.findByText('Try again'));
+    await fireEvent.press(await screen.findByText('Sign out'));
+
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
+    expect(await getSignedInUser()).toBeNull();
+  });
+
+  it('reads the account again from the error message after a failed load', async () => {
+    await saveUser(jane);
+    await signIn();
+    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Try again'));
+
+    expect(await screen.findByText(jane.email)).toBeTruthy();
+  });
+
   it('shows a signed-out user as a guest', async () => {
     await saveUser(jane);
     const screen = await render(<Profile />);

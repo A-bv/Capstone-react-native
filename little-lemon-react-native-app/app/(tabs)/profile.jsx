@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { View, ScrollView, Image, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
 import { Text } from '../../components/ScaledText';
+import CustomButton from '../../components/CustomButton';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { colors, icons, images } from '../../constants';
@@ -14,18 +15,18 @@ const Profile = () => {
   const [error, setError] = useState(null);
   const router = useRouter();
 
+  // Clears any old error, so a failed read or action can be tried again.
+  const load = useCallback(() => {
+    setError(null);
+    getSignedInUser()
+      .then((user) => setUserInfo(user))
+      .catch(() => setError('Failed to load user data'))
+      .finally(() => setLoading(false));
+  }, []);
+
   // Read the account each time the screen is shown, not only the first time,
   // so that it is never out of date after a sign-up or a sign-out.
-  // An old error is cleared, so a failed read can succeed on the next visit.
-  useFocusEffect(
-    useCallback(() => {
-      setError(null);
-      getSignedInUser()
-        .then(setUserInfo)
-        .catch(() => setError('Failed to load user data'))
-        .finally(() => setLoading(false));
-    }, []),
-  );
+  useFocusEffect(load);
 
   // Back to the first screen, which shows the welcome screen when nobody is signed in.
   const leave = () => {
@@ -82,8 +83,9 @@ const Profile = () => {
 
   if (error) {
     return (
-      <SafeAreaView className="bg-primary-green flex-1 items-center justify-center">
+      <SafeAreaView className="bg-primary-green flex-1 items-center justify-center px-4">
         <Text className="text-white font-karla-regular">{error}</Text>
+        <CustomButton title="Try again" handlePress={load} containerStyles="w-full mt-7" />
       </SafeAreaView>
     );
   }
