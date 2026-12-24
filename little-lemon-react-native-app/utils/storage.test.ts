@@ -26,7 +26,7 @@ describe('storage', () => {
   });
 
   it('passes storage errors to the caller', async () => {
-    AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
+    jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
     await expect(saveUser({ email: 'jane@example.com' })).rejects.toThrow('disk full');
   });
 

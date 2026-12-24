@@ -1,5 +1,7 @@
+import type { User } from './storage';
+
 // Returns an error message, or null when the email can be used for a new account.
-export const validateSignUp = (email) => {
+export const validateSignUp = (email?: string | null): string | null => {
   // Trimmed, so that spaces alone count as empty.
   const typed = email?.trim();
 
@@ -13,11 +15,15 @@ export const validateSignUp = (email) => {
 };
 
 // Emails match whatever their case and the spaces around them.
-export const isSameEmail = (a, b) => a?.trim().toLowerCase() === b?.trim().toLowerCase();
+export const isSameEmail = (a?: string | null, b?: string | null): boolean =>
+  a?.trim().toLowerCase() === b?.trim().toLowerCase();
 
 // There is no server, so signing in means typing the email of the account
 // saved on this device. Returns an error message, or null when it matches.
-export const validateSignIn = (email, user) => {
+export const validateSignIn = (
+  email: string | null | undefined,
+  user: User | null,
+): string | null => {
   if (!email?.trim()) {
     return 'Please enter your email.';
   }
