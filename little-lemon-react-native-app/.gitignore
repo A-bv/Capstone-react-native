@@ -33,3 +33,5 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+# Written by Expo on start; env.d.ts holds the same types
+expo-env.d.ts

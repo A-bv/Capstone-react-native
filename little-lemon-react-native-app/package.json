@@ -9,16 +9,17 @@
     "test": "jest",
     "format": "prettier --write app components constants utils __tests__ \"*.js\"",
     "format:check": "prettier --check app components constants utils __tests__ \"*.js\"",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit"
   },
   "jest": {
     "preset": "jest-expo",
     "testTimeout": 15000,
     "collectCoverageFrom": [
-      "app/**/*.jsx",
-      "components/*.jsx",
-      "constants/*.js",
-      "utils/*.js",
+      "app/**/*.{js,jsx,ts,tsx}",
+      "components/*.{js,jsx,ts,tsx}",
+      "constants/*.{js,ts}",
+      "utils/*.{js,ts}",
       "!**/*.test.*"
     ],
     "reporters": [
@@ -50,13 +51,16 @@
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.3",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.18",
     "prettier": "3.9.5",
     "tailwindcss": "3.3.2",
-    "test-renderer": "~1.3.3"
+    "test-renderer": "~1.3.3",
+    "typescript": "~6.0.3"
   },
   "private": true
 }

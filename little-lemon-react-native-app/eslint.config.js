@@ -27,7 +27,7 @@ module.exports = defineConfig([
     rules: { 'no-shadow': 'error' },
   },
   {
-    files: ['**/*.test.js', '**/*.test.jsx', '__tests__/**'],
+    files: ['**/*.test.{js,jsx,ts,tsx}', '__tests__/**'],
     languageOptions: { globals: jestGlobals },
   },
 ]);
