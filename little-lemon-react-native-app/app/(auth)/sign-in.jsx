@@ -23,7 +23,9 @@ const SignIn = () => {
     setError(null);
   };
 
+  // The keyboard's Go key is never disabled, so a second press is ignored here.
   const submit = async () => {
+    if (isSubmitting) return;
     setIsSubmitting(true);
     try {
       const validationError = validateSignIn(email, await getUser());

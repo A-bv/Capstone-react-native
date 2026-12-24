@@ -246,6 +246,24 @@ describe.each([
     expect(props.autoComplete).toBe('email');
   });
 
+  it('ignores a second press of the Go key while the first is running', async () => {
+    // Holds the read of the saved account, so the first submit is still running.
+    let finishRead;
+    AsyncStorage.getItem.mockImplementationOnce(
+      () => new Promise((resolve) => (finishRead = () => resolve(null))),
+    );
+    const screen = await render(<Form />);
+    await fill(screen, jane.email);
+    const field = screen.getByLabelText('Email');
+    const first = fireEvent(field, 'submitEditing');
+    await waitFor(() => expect(finishRead).toBeDefined());
+    const second = fireEvent(field, 'submitEditing');
+    finishRead();
+    await Promise.all([first, second]);
+
+    expect(AsyncStorage.getItem).toHaveBeenCalledTimes(1);
+  });
+
   it('submits the form from the keyboard', async () => {
     await saveUser(jane);
     const screen = await render(<Form />);

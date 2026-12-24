@@ -36,24 +36,29 @@ const SignUp = () => {
     }
   };
 
+  // The keyboard's Go key is never disabled, so a second press is ignored here.
   const submit = async () => {
+    if (isSubmitting) return;
     const validationError = validateSignUp(email);
     if (validationError) {
       setError(validationError);
       return;
     }
 
+    setIsSubmitting(true);
     let saved;
     try {
       saved = await getUser();
     } catch (error) {
       console.error('Failed to read data:', error);
       setError('Something went wrong. Please try again.');
+      setIsSubmitting(false);
       return;
     }
 
     // The phone keeps one account, so a new email would erase the saved one: ask first.
     if (saved && !isSameEmail(saved.email, email)) {
+      setIsSubmitting(false);
       Alert.alert(
         'Replace the account?',
         'This phone already has an account. A new one erases it.',
