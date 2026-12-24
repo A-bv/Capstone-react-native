@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react-native';
+import { colors } from '../constants';
 import CustomButton from './CustomButton';
 
 describe('CustomButton', () => {
@@ -31,6 +32,14 @@ describe('CustomButton', () => {
     expect(screen.getByRole('button', { name: 'Sign in' }).props.accessibilityState.busy).toBe(
       false,
     );
+  });
+
+  it('shows a spinner in the text colour while loading, readable on yellow', async () => {
+    await render(<CustomButton title="Sign in" handlePress={() => {}} isLoading />);
+
+    const find = (node) =>
+      node.type === 'ActivityIndicator' ? node : (node.children ?? []).map(find).find(Boolean);
+    expect(find(screen.toJSON()).props.color).toBe(colors.primary.green);
   });
 
   it('is announced as busy while loading', async () => {

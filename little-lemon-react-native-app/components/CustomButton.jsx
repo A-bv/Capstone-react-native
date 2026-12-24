@@ -1,5 +1,6 @@
 import { ActivityIndicator, TouchableOpacity } from 'react-native';
 import { Text } from './ScaledText';
+import { colors } from '../constants';
 
 const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoading }) => {
   return (
@@ -18,7 +19,12 @@ const CustomButton = ({ title, handlePress, containerStyles, textStyles, isLoadi
       </Text>
 
       {isLoading && (
-        <ActivityIndicator animating={isLoading} color="white" size="small" className="ml-2" />
+        <ActivityIndicator
+          animating={isLoading}
+          color={colors.primary.green}
+          size="small"
+          className="ml-2"
+        />
       )}
     </TouchableOpacity>
   );
