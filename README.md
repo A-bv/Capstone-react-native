@@ -105,7 +105,7 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 
 ## Tests
 
-- 100+ automated tests run on every push to main and every pull request.
+- Automated tests run on every push to main and every pull request.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - Navigation tests run the real router, e.g. from the welcome screen to Sign in and back.
 - Other tests check one part alone, e.g. a rule or the storage service.
