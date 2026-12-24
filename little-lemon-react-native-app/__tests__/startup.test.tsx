@@ -13,7 +13,7 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush }),
   Link: () => null,
   // Shows the address the gate asks for, so a test can read it.
-  Redirect: ({ href }) =>
+  Redirect: ({ href }: { href: string }) =>
     require('react').createElement(require('react-native').Text, null, `redirect to ${href}`),
 }));
 
@@ -67,7 +67,7 @@ describe('startup gate', () => {
 
   it('shows the welcome screen when the saved account cannot be read', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
-    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<StartupGate />);
 
     expect(await screen.findByText('Continue with Email')).toBeTruthy();

@@ -22,10 +22,10 @@ const mockRouter = {
   canDismiss: jest.fn(() => false),
 };
 // In tests a screen is shown when it mounts. mockFocus shows it again.
-let mockFocus;
+let mockFocus: () => () => void;
 jest.mock('expo-router', () => ({
   useRouter: () => mockRouter,
-  useFocusEffect: (effect) => {
+  useFocusEffect: (effect: () => () => void) => {
     mockFocus = effect;
     require('react').useEffect(effect, [effect]);
   },
@@ -41,7 +41,7 @@ afterEach(() => {
 const jane = { email: 'jane@example.com' };
 
 // Types in the email field, found by its label like a screen reader would.
-const fill = async (screen, email) => {
+const fill = async (screen: Awaited<ReturnType<typeof render>>, email: string) => {
   await fireEvent.changeText(screen.getByLabelText('Email'), email);
 };
 
@@ -114,8 +114,9 @@ describe('sign up', () => {
     await fireEvent.press(screen.getByText('Create account'));
 
     await waitFor(() => expect(alert).toHaveBeenCalled());
-    const cancel = alert.mock.calls[0][2].find((button) => button.style === 'cancel');
-    expect(cancel.onPress).toBeUndefined();
+    const cancel = alert.mock.calls[0][2]?.find((button) => button.style === 'cancel');
+    expect(cancel).toBeDefined();
+    expect(cancel?.onPress).toBeUndefined();
     expect(await getUser()).toEqual(jane);
     expect(mockRouter.replace).not.toHaveBeenCalled();
   });
@@ -127,8 +128,8 @@ describe('sign up', () => {
     await fill(screen, 'john@example.com');
     await fireEvent.press(screen.getByText('Create account'));
     await waitFor(() => expect(alert).toHaveBeenCalled());
-    const replace = alert.mock.calls[0][2].find((button) => button.text === 'Replace');
-    await act(() => replace.onPress());
+    const replace = alert.mock.calls[0][2]?.find((button) => button.text === 'Replace');
+    await act(async () => replace?.onPress?.());
 
     expect(await getUser()).toEqual({ email: 'john@example.com' });
     expect(mockRouter.replace).toHaveBeenCalledWith('/home');
@@ -136,7 +137,7 @@ describe('sign up', () => {
 
   it('shows a message and stays when the saved account cannot be read', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
-    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<SignUp />);
     await fill(screen, jane.email);
     await fireEvent.press(screen.getByText('Create account'));
@@ -147,7 +148,7 @@ describe('sign up', () => {
 
   it('shows a message and stays when saving fails', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
-    AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
+    jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
     const screen = await render(<SignUp />);
     await fill(screen, jane.email);
     await fireEvent.press(screen.getByText('Create account'));
@@ -158,7 +159,7 @@ describe('sign up', () => {
 });
 
 describe('sign in', () => {
-  const submit = async (email) => {
+  const submit = async (email: string) => {
     const screen = await render(<SignIn />);
     await fill(screen, email);
     await fireEvent.press(screen.getByText('Sign in'));
@@ -183,7 +184,7 @@ describe('sign in', () => {
   it('shows a message and stays when signing in fails', async () => {
     jest.spyOn(console, 'error').mockImplementationOnce(() => {});
     await saveUser(jane);
-    AsyncStorage.setItem.mockRejectedValueOnce(new Error('disk full'));
+    jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
     const screen = await submit(jane.email);
 
     expect(await screen.findByText('Something went wrong. Please try again.')).toBeTruthy();
@@ -248,17 +249,19 @@ describe.each([
 
   it('ignores a second press of the Go key while the first is running', async () => {
     // Holds the read of the saved account, so the first submit is still running.
-    let finishRead;
-    AsyncStorage.getItem.mockImplementationOnce(
-      () => new Promise((resolve) => (finishRead = () => resolve(null))),
-    );
+    let finishRead: (() => void) | undefined;
+    jest
+      .mocked(AsyncStorage.getItem)
+      .mockImplementationOnce(
+        () => new Promise<string | null>((resolve) => (finishRead = () => resolve(null))),
+      );
     const screen = await render(<Form />);
     await fill(screen, jane.email);
     const field = screen.getByLabelText('Email');
     const first = fireEvent(field, 'submitEditing');
     await waitFor(() => expect(finishRead).toBeDefined());
     const second = fireEvent(field, 'submitEditing');
-    finishRead();
+    finishRead?.();
     await Promise.all([first, second]);
 
     expect(AsyncStorage.getItem).toHaveBeenCalledTimes(1);
@@ -291,7 +294,7 @@ describe('profile', () => {
     jest
       .spyOn(Alert, 'alert')
       .mockImplementation((title, message, buttons) =>
-        buttons.find((button) => button.text === 'Delete').onPress(),
+        buttons?.find((button) => button.text === 'Delete')?.onPress?.(),
       );
     await saveUser(jane);
     await signIn();
@@ -306,7 +309,7 @@ describe('profile', () => {
     jest
       .spyOn(Alert, 'alert')
       .mockImplementation((title, message, buttons) =>
-        buttons.find((button) => button.text === 'Cancel').onPress?.(),
+        buttons?.find((button) => button.text === 'Cancel')?.onPress?.(),
       );
     await saveUser(jane);
     await signIn();
@@ -331,7 +334,7 @@ describe('profile', () => {
   it('shows a message and stays when signing out fails', async () => {
     await saveUser(jane);
     await signIn();
-    AsyncStorage.removeItem.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.removeItem).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<Profile />);
     await fireEvent.press(await screen.findByText('Sign out'));
 
@@ -344,11 +347,11 @@ describe('profile', () => {
     jest
       .spyOn(Alert, 'alert')
       .mockImplementation((title, message, buttons) =>
-        buttons.find((button) => button.text === 'Delete').onPress(),
+        buttons?.find((button) => button.text === 'Delete')?.onPress?.(),
       );
     await saveUser(jane);
     await signIn();
-    AsyncStorage.multiRemove.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.multiRemove).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<Profile />);
     await fireEvent.press(await screen.findByText('Delete account'));
 
@@ -360,7 +363,7 @@ describe('profile', () => {
   it('shows the account when it is shown again after a failed load', async () => {
     await saveUser(jane);
     await signIn();
-    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<Profile />);
     await screen.findByText('Failed to load user data');
     await act(async () => mockFocus());
@@ -371,7 +374,7 @@ describe('profile', () => {
   it('tries the sign out again from the error message', async () => {
     await saveUser(jane);
     await signIn();
-    AsyncStorage.removeItem.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.removeItem).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<Profile />);
     await fireEvent.press(await screen.findByText('Sign out'));
     await fireEvent.press(await screen.findByText('Try again'));
@@ -384,7 +387,7 @@ describe('profile', () => {
   it('reads the account again from the error message after a failed load', async () => {
     await saveUser(jane);
     await signIn();
-    AsyncStorage.getItem.mockRejectedValueOnce(new Error('disk error'));
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('disk error'));
     const screen = await render(<Profile />);
     await fireEvent.press(await screen.findByText('Try again'));
 
@@ -398,11 +401,13 @@ describe('profile', () => {
     await screen.findByText(jane.email);
 
     // A slow read starts, the user leaves, and the account is signed out meanwhile.
-    let finishRead;
-    AsyncStorage.getItem.mockImplementationOnce(
-      () => new Promise((resolve) => (finishRead = () => resolve('true'))),
-    );
-    let leave;
+    let finishRead: (() => void) | undefined;
+    jest
+      .mocked(AsyncStorage.getItem)
+      .mockImplementationOnce(
+        () => new Promise<string | null>((resolve) => (finishRead = () => resolve('true'))),
+      );
+    let leave: () => void = () => {};
     await act(async () => {
       leave = mockFocus();
     });
@@ -411,7 +416,7 @@ describe('profile', () => {
     await act(async () => mockFocus());
     await screen.findByText('Guest User');
 
-    await act(async () => finishRead());
+    await act(async () => finishRead?.());
     expect(screen.getByText('Guest User')).toBeTruthy();
     expect(screen.queryByText(jane.email)).toBeNull();
   });
