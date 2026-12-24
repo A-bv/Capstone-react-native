@@ -87,7 +87,20 @@ Why not another architecture:
 6. **Next screen.** The screen gives the Router an address, and the flow starts again at step 2.
    - e.g. `/home`.
 
-## Testing
+## Build & run
+
+For developers. Requires an LTS release of [Node.js](https://nodejs.org/), 22.13 or later.
+
+```sh
+git clone https://github.com/A-bv/Capstone-react-native.git
+cd Capstone-react-native/little-lemon-react-native-app
+npm install
+npx expo start -c
+```
+
+Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan the QR code with the [Expo Go](https://expo.dev/go) app.
+
+## Tests
 
 - 100+ automated tests run on every push to main and every pull request.
 - Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
@@ -111,19 +124,10 @@ Why not another architecture:
 
 </details>
 
-## Getting started
-
-For developers. Requires an LTS release of [Node.js](https://nodejs.org/), 22.13 or later.
-
-```sh
-git clone https://github.com/A-bv/Capstone-react-native.git
-cd Capstone-react-native/little-lemon-react-native-app
-npm install
-npx expo start -c
-```
-
-Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan the QR code with the [Expo Go](https://expo.dev/go) app.
-
 ## Author
 
-[A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4) · [MIT license](LICENSE)
+Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4).
+
+## License
+
+[MIT](LICENSE)
