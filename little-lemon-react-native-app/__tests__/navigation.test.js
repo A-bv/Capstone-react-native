@@ -49,6 +49,13 @@ describe('navigation', () => {
     expect(await getSignedInUser()).toBeNull();
   });
 
+  it('has no address of its own for the welcome screen', async () => {
+    await renderRouter('./app', { initialUrl: '/welcome' });
+
+    expect(await screen.findByText('Page could not be found.')).toBeTruthy();
+    expect(screen.queryByText('Continue with Email')).toBeNull();
+  });
+
   it('opens Home at start when a user is signed in', async () => {
     await saveUser({ email: 'jane@example.com' });
     await signIn();

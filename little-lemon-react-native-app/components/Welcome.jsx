@@ -1,9 +1,9 @@
 import { ScrollView, Image, View } from 'react-native';
-import { MAX_FONT_SCALE, Text } from '../components/ScaledText';
+import { MAX_FONT_SCALE, Text } from './ScaledText';
 import { Link, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../constants';
-import CustomButton from '../components/CustomButton';
+import CustomButton from './CustomButton';
 
 const Welcome = () => {
   const router = useRouter();

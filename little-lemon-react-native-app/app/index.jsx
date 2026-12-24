@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
-import Welcome from './welcome';
+import Welcome from '../components/Welcome';
 import { getSignedInUser } from '../utils/storage';
 
 // The startup gate: opens the menu when a user is signed in on this device,
