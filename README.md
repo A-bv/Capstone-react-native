@@ -16,7 +16,10 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 
 ## Features
 
-Sign in or browse dishes as a guest · Filter the menu by category · Read the restaurant's story and information
+- Browse the menu and filter it by category.
+- Read the restaurant's story, opening hours and contact details.
+- Sign up with just an email, kept on the phone: there is no password and no server. Or look around as a guest.
+- Also available as a [website](https://a-bv.github.io/Capstone-react/) and an [iPhone app](https://github.com/A-bv/Capstone-iOS).
 
 ## Architecture
 
