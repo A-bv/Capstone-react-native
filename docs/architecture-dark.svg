@@ -98,12 +98,12 @@
   <rect class="h-c2" x="124" y="345" width="4" height="70" rx="2"/>
   <text class="nm" x="140" y="364">Layouts</text>
   <text class="ds" x="140" y="384">Define how each group of screens is shown.</text>
-  <rect class="pill p-kb" x="140" y="393.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="405" textLength="36.5">FILES</text><text class="tn" x="198.5" y="405">_layout.jsx (one per folder)</text>
+  <rect class="pill p-kb" x="140" y="393.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="405" textLength="36.5">FILES</text><text class="tn" x="198.5" y="405">_layout.tsx (one per folder)</text>
   <rect class="card" x="124" y="502" width="324" height="128" rx="10" filter="url(#sh)"/>
   <rect class="h-c3" x="124" y="505" width="4" height="122" rx="2"/>
   <text class="nm" x="140" y="524">Screens</text>
   <text class="ds" x="140" y="544">Show content and interact with the user.</text>
-  <rect class="pill p-kb" x="140" y="553.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="565" textLength="36.5">FILES</text><text class="tn" x="198.5" y="565">app/**/name.jsx</text>
+  <rect class="pill p-kb" x="140" y="553.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="565" textLength="36.5">FILES</text><text class="tn" x="198.5" y="565">app/**/name.tsx</text>
   <rect class="card" x="124" y="678" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c6" x="124" y="681" width="4" height="90" rx="2"/>
   <text class="nm" x="140" y="700">Styling</text>
@@ -114,7 +114,7 @@
   <rect class="h-c4" x="124" y="825" width="4" height="78" rx="2"/>
   <text class="nm" x="140" y="844">Components</text>
   <text class="ds" x="140" y="864">Draw the pieces that several screens reuse.</text>
-  <rect class="pill p-kb" x="140" y="873.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="885" textLength="36.5">FILES</text><text class="tn" x="198.5" y="885">components/Name.jsx</text>
+  <rect class="pill p-kb" x="140" y="873.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="885" textLength="36.5">FILES</text><text class="tn" x="198.5" y="885">components/Name.tsx</text>
   <rect class="card" x="124" y="954" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="140" y="976">Local state</text>
   <text class="ds" x="140" y="996">Holds values while its screen is open.</text>
@@ -123,7 +123,7 @@
   <rect class="h-c5" x="688" y="221" width="4" height="70" rx="2"/>
   <text class="nm" x="704" y="240">Storage service</text>
   <text class="ds" x="704" y="260">Saves, reads and deletes the app's data.</text>
-  <rect class="pill p-kb" x="704" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="36.5">FILES</text><text class="tn" x="762.5" y="281">utils/name.js</text>
+  <rect class="pill p-kb" x="704" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="36.5">FILES</text><text class="tn" x="762.5" y="281">utils/name.ts</text>
   <path class="card" d="M688,354 V420 A162.0,12 0 0 0 1012,420 V354 Z" filter="url(#sh)"/>
   <ellipse class="store-top" cx="850.0" cy="354" rx="162.0" ry="12"/>
   <text class="nm" x="704" y="378">Device store</text>
@@ -132,12 +132,12 @@
   <rect class="card" x="688" y="516" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="704" y="538">Rules</text>
   <text class="ds" x="704" y="558">Check or decide one thing for a screen.</text>
-  <rect class="pill p-kb" x="704" y="567.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="579" textLength="36.5">FILES</text><text class="tn" x="762.5" y="579">utils/name.js</text>
+  <rect class="pill p-kb" x="704" y="567.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="579" textLength="36.5">FILES</text><text class="tn" x="762.5" y="579">utils/name.ts</text>
   <rect class="card" x="688" y="676" width="324" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="704" y="698">Assets</text>
   <text class="ds" x="704" y="718">Hold pictures, fonts and data for the app.</text>
   <rect class="pill p-kb" x="704" y="727.5" width="57.6" height="16" rx="8"/><text class="k kb" x="711" y="739" textLength="43.6">FOLDER</text><text class="tn" x="769.6" y="739">assets/</text>
-  <rect class="pill p-kb" x="704" y="747.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="759" textLength="36.5">FILES</text><text class="tn" x="762.5" y="759">constants/name.js</text>
+  <rect class="pill p-kb" x="704" y="747.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="759" textLength="36.5">FILES</text><text class="tn" x="762.5" y="759">constants/name.ts</text>
   <rect class="card-dash" x="688" y="954" width="324" height="56" rx="10" filter="url(#sh)"/>
   <text class="nm-off" x="704" y="976">None</text>
   <text class="ds" x="704" y="996">No server: data stays on the phone.</text>
@@ -172,8 +172,8 @@
   <text class="sub" x="125.6" y="1102">what everything above is written in and runs on</text>
   <rect class="card" x="24.0" y="1114" width="322.7" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="40.0" y="1136">Language</text>
-  <text class="ds" x="40.0" y="1156">All the code is JavaScript.</text>
-  <rect class="pill p-ko" x="40.0" y="1165.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1177" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1177">JavaScript</text>
+  <text class="ds" x="40.0" y="1156">The app's code is TypeScript.</text>
+  <rect class="pill p-ko" x="40.0" y="1165.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1177" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1177">TypeScript</text>
   <rect class="card" x="358.7" y="1114" width="322.7" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="374.7" y="1136">React Native</text>
   <text class="ds" x="374.7" y="1156">Makes the iPhone and Android app.</text>

@@ -78,15 +78,15 @@ Why not another architecture:
 ### Workflow
 
 1. **Launch.** The app starts at the *Router*, which opens the screens.
-   - e.g. `app/index.jsx` opens `/home` when an account is signed in.
+   - e.g. `app/index.tsx` opens `/home` when an account is signed in.
 2. **Presentation.** Before opening a screen, the Router reads the *Layout* of its folder, which says how those screens are presented.
-   - e.g. `app/(tabs)/_layout.jsx` shows the main screens as tabs.
+   - e.g. `app/(tabs)/_layout.tsx` shows the main screens as tabs.
 3. **Display.** The Router opens a *Screen*, which uses *Components*, *Styling* and *Assets*.
    - e.g. `CustomButton`, a colour from `constants/colors.js` and a picture from `assets/images/`.
 4. **Action.** While you use the screen, it keeps temporary values in *Local state* and checks them with a *Rule*.
-   - e.g. the email being typed, checked by `utils/validation.js`.
+   - e.g. the email being typed, checked by `utils/validation.ts`.
 5. **Saving.** To keep or read data, the screen asks the *Storage service*, which writes and reads it in the *Device store*.
-   - e.g. an account (`utils/storage.js`).
+   - e.g. an account (`utils/storage.ts`).
 6. **Next screen.** The screen gives the Router an address, and the flow starts again at step 2.
    - e.g. `/home`.
 
