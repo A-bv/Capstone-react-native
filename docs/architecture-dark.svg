@@ -60,7 +60,7 @@
   <rect class="bg" x="0" y="0" width="1040" height="1236"/>
   <text class="hl" x="16" y="38">Little Lemon · layered architecture</text>
   <text class="story" x="16" y="62">The Router opens each screen, which builds what you see from Components, Styling and Assets, checks Rules and saves through the Storage service.</text>
-  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
+  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <path class="link c1" d="M318,98 L366,98" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/><text class="lg" x="376" y="102">each uses the other</text>
   <rect class="band-dash" x="548" y="90" width="34" height="16" rx="5"/><text class="lg" x="592" y="102">a layer this app does not have</text>
   <path class="card" d="M790,94 V103 A13,5 0 0 0 816,103 V94"/><ellipse class="store-top" cx="803" cy="94" rx="13" ry="5"/><text class="lg" x="826" y="102">keeps data</text>
@@ -107,7 +107,7 @@
   <rect class="card" x="124" y="678" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c6" x="124" y="681" width="4" height="90" rx="2"/>
   <text class="nm" x="140" y="700">Styling</text>
-  <text class="ds" x="140" y="720">Applies the colours and fonts of the app.</text>
+  <text class="ds" x="140" y="720">Applies the colors and fonts of the app.</text>
   <rect class="pill p-kp" x="140" y="729.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="741" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="741">styling library</text>
   <rect class="pill p-kg" x="140" y="749.5" width="57.6" height="16" rx="8"/><text class="k kg" x="147" y="761" textLength="43.6">CONFIG</text><text class="tn" x="205.6" y="761">its settings file</text>
   <rect class="card" x="124" y="822" width="324" height="84" rx="10" filter="url(#sh)"/>
