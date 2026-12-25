@@ -1,7 +1,12 @@
+import '../global.css';
 import { useEffect } from 'react';
-import { SplashScreen, Stack } from 'expo-router';
+import { Link, SplashScreen, Stack } from 'expo-router';
+import { cssInterop } from 'nativewind';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
+
+// NativeWind styles React Native's own components only; this lets links take classes too.
+cssInterop(Link, { className: 'style' });
 
 SplashScreen.preventAutoHideAsync();
 

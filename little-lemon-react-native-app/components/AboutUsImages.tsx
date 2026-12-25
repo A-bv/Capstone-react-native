@@ -8,7 +8,7 @@ const AboutUsImages = () => {
   ];
 
   return (
-    <View className="flex-row gap-3 mt-8">
+    <View className="flex-row gap-3 mt-11">
       {aboutUsImages.map((image) => (
         <Image
           key={image.label}

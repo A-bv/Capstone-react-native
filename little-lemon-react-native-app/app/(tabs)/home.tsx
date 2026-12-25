@@ -25,7 +25,7 @@ const Home = () => {
           <Text accessibilityRole="header" className="font-bold text-highlight-darkGray text-lg">
             OUR MENU
           </Text>
-          <View className="flex-row flex-wrap gap-2 mb-6 mt-2">
+          <View className="flex-row flex-wrap gap-2 mb-6 mt-4">
             {categories.map((category) => {
               const isSelected = category === selected;
               return (
