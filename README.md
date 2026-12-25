@@ -23,15 +23,14 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 
 ## Architecture
 
-The app follows a layered architecture. The code has five layers:
+The app follows a layered architecture (Presentation, Logic, Data):
 
-- **Navigation** picks which screen is shown: the Router opens a screen from its address, and Layouts say how each group of screens is presented.
-- **Presentation** is what the user sees: Screens, the Components they reuse, their Styling and the Local state they keep while open.
-- **Logic** holds the Rules, which check or decide one thing for a screen.
-- **Persistence** saves data on the phone: the Storage service reads and writes the Device store.
-- **Built-in content** is what ships in the app: the Assets, i.e. pictures, fonts and data.
+- **Presentation:** UI elements that show the data and handle the user's actions.
+- **Logic:** the rules that work out the result of an action.
+  - e.g. `validateSignIn` returns an error message when the typed email does not match the saved account.
+- **Data:** provides the data and receives what the user submits.
 
-There is no networking: the data stays on the phone. The Rules, the Storage service and the Components are each tested alone.
+On the diagram, the Data layer is called Persistence. Navigation and Built-in content are two more layers.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -66,29 +65,52 @@ There is no networking: the data stays on the phone. The Rules, the Storage serv
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-Why not another architecture:
-
-- **Redux** shares state between many screens. Here no screen shares live state with another.
-- **MVVM** moves screen logic into view models. Here the screens hold little logic, and the rules have their own file.
-- **Clean Architecture** adds stricter layers between screens and data. Here there is one data source, so the extra layers would stay empty.
+- **Redux** sends every change through one shared store. Here each screen keeps its own state, so that store is not needed.
+- **MVVM** moves screen logic into ViewModels. Here the screens hold little logic and the rules have their own file, so a ViewModel would have little to hold.
+- **Clean Architecture** adds extra layers between the screens and the data. Here the data is one saved account and a menu that ships in the app, so these layers would have no work to do.
 - **Feature folders** group the code by feature. Here there are three features, so grouping by kind of file is easier to follow.
 
 </details>
 
 ### Workflow
 
-1. **Launch.** The app starts at the *Router*, which opens the screens.
-   - e.g. `app/index.tsx` opens `/home` when an account is signed in.
-2. **Presentation.** Before opening a screen, the Router reads the *Layout* of its folder, which says how those screens are presented.
-   - e.g. `app/(tabs)/_layout.tsx` shows the main screens as tabs.
-3. **Display.** The Router opens a *Screen*, which uses *Components*, *Styling* and *Assets*.
-   - e.g. `CustomButton`, a colour from `constants/colors.js` and a picture from `assets/images/`.
-4. **Action.** While you use the screen, it keeps temporary values in *Local state* and checks them with a *Rule*.
-   - e.g. the email being typed, checked by `utils/validation.ts`.
-5. **Saving.** To keep or read data, the screen asks the *Storage service*, which writes and reads it in the *Device store*.
-   - e.g. an account (`utils/storage.ts`).
-6. **Next screen.** The screen gives the Router an address, and the flow starts again at step 2.
-   - e.g. `/home`.
+- **Launch:** the Router opens the first screen, which asks the Storage service if an account is signed in.
+  - e.g. `app/index.tsx` opens `/home` when an account is signed in.
+- **Sign up:** the screen checks the typed email with a Rule, then saves the account through the Storage service.
+- **Navigate:** a screen gives the Router an address.
+  - e.g. `router.replace('/home')` after a sign-up.
+
+### Navigation
+
+- **Expo Router:** a screen's address comes from its file name.
+  - e.g. `app/(tabs)/home.tsx` opens at `/home`.
+- **Layouts:** each folder of screens has one.
+  - e.g. `app/(tabs)/_layout.tsx` shows the main screens as tabs.
+
+### Presentation
+
+- **Components:** a piece that several screens show is written once.
+  - e.g. `CustomButton`.
+- **Styling:** NativeWind styles a UI element from the class names written on it.
+  - e.g. `bg-primary-green` takes its color from `constants/colors.js`.
+- **Local state:** `useState` holds a screen's values while it is open.
+  - e.g. the email being typed in `app/(auth)/sign-up.tsx`.
+
+### Logic
+
+- **Rules:** functions that take values and return an answer. They call no screen and no storage.
+  - e.g. `utils/validation.ts`.
+
+### Persistence
+
+- **AsyncStorage:** holds the account and a mark that says the user is signed in.
+- **Storage service:** the one file that calls AsyncStorage.
+  - e.g. `utils/storage.ts`.
+
+### Built-in content
+
+- **Assets:** the pictures, the fonts, the colors and the menu ship in the app.
+  - e.g. `constants/menu.ts` lists the dishes.
 
 ## Build & run
 
