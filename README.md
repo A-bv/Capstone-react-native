@@ -112,20 +112,6 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 - **Checks:** CI also lints and type-checks the code, checks the Expo setup and packages the app's code for iOS and Android.
 - **Updates:** a separate weekly check reports when Expo has new versions to install, so a push never fails because of a new Expo release.
 - **Run:** `npm test` for the tests; `npm run lint`, `npm run typecheck` and `npm run format:check` for the checks.
-<details>
-<summary><b>Tools</b></summary>
-
-| Use | Kind | Name |
-| --- | --- | --- |
-| Tests | `FRAMEWORK` | [jest](https://www.npmjs.com/package/jest), [jest-expo](https://www.npmjs.com/package/jest-expo) |
-|  | `LIBRARY` | [@testing-library/react-native](https://www.npmjs.com/package/@testing-library/react-native), [test-renderer](https://www.npmjs.com/package/test-renderer) |
-| Code checks | `TOOL` | [typescript](https://www.npmjs.com/package/typescript), [eslint](https://www.npmjs.com/package/eslint), [prettier](https://www.npmjs.com/package/prettier), [expo-doctor](https://www.npmjs.com/package/expo-doctor) |
-|  | `CONFIG` | `tsconfig.json`, `eslint.config.js` with [eslint-config-expo](https://www.npmjs.com/package/eslint-config-expo), `.prettierrc` |
-| Compiling | `TOOL` | [@babel/core](https://www.npmjs.com/package/@babel/core) |
-|  | `CONFIG` | `babel.config.js` |
-
-</details>
-
 
 ## Author
 
