@@ -130,7 +130,7 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 - **When:** the tests and code checks run on every push to main and every pull request.
 - **Screens:** tests use the app like a person would, e.g. sign up, filter the menu, sign out.
 - **Navigation:** tests run the real router, e.g. from the welcome screen to Sign in and back.
-- **Parts:** other tests check one part alone, e.g. a rule or the storage service.
+- **Parts:** other tests check one part alone, e.g. a rule, a component or the storage service.
 - **Checks:** CI also lints and type-checks the code, checks the Expo setup and packages the app's code for iOS and Android.
 - **Updates:** a separate weekly check reports when Expo has new versions to install, so a push never fails because of a new Expo release.
 - **Run:** `npm test` for the tests; `npm run lint`, `npm run typecheck` and `npm run format:check` for the checks.
