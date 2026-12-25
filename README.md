@@ -8,11 +8,11 @@
 ![NativeWind](https://img.shields.io/badge/styling-NativeWind-38BDF8)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
+Little Lemon is the mobile app of a fictional restaurant. Built with React Native, it runs on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow.
+
 <p align="center">
   <img src="docs/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
 </p>
-
-Little Lemon is the mobile app of a fictional restaurant. Built with React Native, it runs on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow.
 
 ## Features
 
