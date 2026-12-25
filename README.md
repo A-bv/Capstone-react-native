@@ -18,7 +18,7 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 
 - Browse the menu and filter it by category.
 - Read the restaurant's story, opening hours and contact details.
-- Sign up with just an email, kept on the phone: there is no password and no server. Or look around as a guest.
+- Sign up with just an email, or look around as a guest. The account stays on the phone: there is no password and no server.
 - Also available as a [website](https://github.com/A-bv/Capstone-react) ([live site](https://a-bv.github.io/Capstone-react/)) and an [iPhone app](https://github.com/A-bv/Capstone-iOS).
 
 ## Architecture
@@ -92,7 +92,7 @@ Why not another architecture:
 
 ## Build & run
 
-For developers. Requires an LTS release of [Node.js](https://nodejs.org/), 22.13 or later.
+Requires an LTS release of [Node.js](https://nodejs.org/), 22.13 or later.
 
 ```sh
 git clone https://github.com/A-bv/Capstone-react-native.git
@@ -105,14 +105,13 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 
 ## Tests
 
-- Automated tests run on every push to main and every pull request.
-- Screen tests use the app like a person would, e.g. sign up, filter the menu, sign out.
-- Navigation tests run the real router, e.g. from the welcome screen to Sign in and back.
-- Other tests check one part alone, e.g. a rule or the storage service.
-- CI also lints and type-checks the code, checks the Expo setup and bundles the app's code for iOS and Android; the badge at the top shows the last result.
-- A weekly check flags new Expo releases, so an update never breaks an unrelated push.
-- Run the tests with `npm test`, and the code checks with `npm run lint`, `npm run typecheck` and `npm run format:check`.
-
+- **When:** the tests and code checks run on every push to main and every pull request.
+- **Screens:** tests use the app like a person would, e.g. sign up, filter the menu, sign out.
+- **Navigation:** tests run the real router, e.g. from the welcome screen to Sign in and back.
+- **Parts:** other tests check one part alone, e.g. a rule or the storage service.
+- **Checks:** CI also lints and type-checks the code, checks the Expo setup and packages the app's code for iOS and Android.
+- **Updates:** a separate weekly check reports when Expo has new versions to install, so a push never fails because of a new Expo release.
+- **Run:** `npm test` for the tests; `npm run lint`, `npm run typecheck` and `npm run format:check` for the checks.
 <details>
 <summary><b>Tools</b></summary>
 
@@ -127,10 +126,11 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 
 </details>
 
+
 ## Author
 
 Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4).
 
 ## License
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).
