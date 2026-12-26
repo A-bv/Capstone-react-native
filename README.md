@@ -51,8 +51,8 @@ On the diagram, the Data layer is called Persistence. Navigation and Built-in co
 | Router | `FRAMEWORK` | [expo-router](https://www.npmjs.com/package/expo-router) |
 | Layouts | `LIBRARY` | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
 | Screens | `LIBRARY` | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
-| Styling | `LIBRARY` | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss) |
-|  | `CONFIG` | `tailwind.config.js` |
+| Styling | `LIBRARY` | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss), with [react-native-reanimated](https://www.npmjs.com/package/react-native-reanimated), which nativewind requires, and [react-native-worklets](https://www.npmjs.com/package/react-native-worklets), which react-native-reanimated requires |
+|  | `CONFIG` | `tailwind.config.js`, `metro.config.js` |
 | Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
 | Device store | `LIBRARY` | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
 | Assets | `LIBRARY` | [expo-font](https://www.npmjs.com/package/expo-font) |
@@ -92,7 +92,7 @@ On the diagram, the Data layer is called Persistence. Navigation and Built-in co
 - **Components:** a piece that several screens show is written once.
   - e.g. `CustomButton`.
 - **Styling:** NativeWind styles a UI element from the class names written on it.
-  - e.g. `bg-primary-green` takes its color from `constants/colors.js`.
+  - e.g. `bg-primary-green` takes its color from `constants/colors.js`. The root layout loads the stylesheet, `global.css`, when the app starts.
 - **Local state:** `useState` holds a screen's values while it is open.
   - e.g. the email being typed in `app/(auth)/sign-up.tsx`.
 
