@@ -17,6 +17,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # The README promises Node 22.13 or later, so both ends are checked.
     strategy:
       matrix:
