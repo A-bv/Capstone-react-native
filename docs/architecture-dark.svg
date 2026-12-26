@@ -109,7 +109,7 @@
   <text class="nm" x="140" y="700">Styling</text>
   <text class="ds" x="140" y="720">Applies the colors and fonts of the app.</text>
   <rect class="pill p-kp" x="140" y="729.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="741" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="741">styling library</text>
-  <rect class="pill p-kg" x="140" y="749.5" width="57.6" height="16" rx="8"/><text class="k kg" x="147" y="761" textLength="43.6">CONFIG</text><text class="tn" x="205.6" y="761">its settings file</text>
+  <rect class="pill p-kg" x="140" y="749.5" width="57.6" height="16" rx="8"/><text class="k kg" x="147" y="761" textLength="43.6">CONFIG</text><text class="tn" x="205.6" y="761">its settings files</text>
   <rect class="card" x="124" y="822" width="324" height="84" rx="10" filter="url(#sh)"/>
   <rect class="h-c4" x="124" y="825" width="4" height="78" rx="2"/>
   <text class="nm" x="140" y="844">Components</text>
@@ -159,12 +159,12 @@
   <rect class="lbl-bg" x="27.5" y="439.2" width="94.0" height="20.0"/><text class="lbl t-c1" x="74.5" y="452.8" text-anchor="middle">goes by address</text>
   <rect class="lbl-bg" x="70.5" y="669.4" width="40.0" height="20.0"/><text class="lbl t-c3" x="90.5" y="683.0" text-anchor="middle">reuse</text>
   <rect class="lbl-bg" x="20.8" y="856.1" width="73.0" height="20.0"/><text class="lbl t-c3" x="57.3" y="869.7" text-anchor="middle">keep values</text>
-  <text class="lbl t-c3" x="286.0" y="657.6" text-anchor="middle">style</text>
+  <text class="lbl t-c3" x="286.0" y="657.6" text-anchor="middle">take their look</text>
   <rect class="lbl-bg" x="545.0" y="551.0" width="46.0" height="18"/><text class="lbl t-c3" x="568.0" y="563.6" text-anchor="middle">check</text>
   <rect class="lbl-bg" x="575.0" y="309.5" width="82.0" height="20.0"/><text class="lbl t-c3" x="616.0" y="323.1" text-anchor="middle">save and read</text>
   <rect class="lbl-bg" x="548.0" y="649.1" width="40.0" height="18"/><text class="lbl t-c3" x="568.0" y="661.7" text-anchor="middle">show</text>
   <rect class="lbl-bg" x="548.0" y="799.4" width="40.0" height="18"/><text class="lbl t-c4" x="568.0" y="812.0" text-anchor="middle">show</text>
-  <text class="lbl t-c4" x="286.0" y="801.6" text-anchor="middle">style</text>
+  <text class="lbl t-c4" x="286.0" y="801.6" text-anchor="middle">take their look</text>
   <rect class="lbl-bg" x="545.0" y="717.0" width="46.0" height="18"/><text class="lbl t-c6" x="568.0" y="729.6" text-anchor="middle">reads</text>
   <text class="lbl t-c5" x="850.0" y="321.6" text-anchor="middle">reads and writes</text>
   <rect class="band" x="16" y="1080" width="1008" height="140" rx="14"/>

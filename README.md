@@ -36,7 +36,7 @@ On the diagram, the Data layer is called Persistence. Navigation and Built-in co
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router and the Layouts agree on how to present screens, the Layouts load the shared Assets, and the Router goes to each screen by its address. Screens reuse Components, keep values in Local state, take their style from Styling, check Rules, show Assets, and save and read through the Storage service, which reads and writes the Device store. Components also show Assets and use Styling, and Styling reads Assets. There is no networking.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router and the Layouts agree on how to present screens, the Layouts load the shared Assets, and the Router goes to each screen by its address. Screens reuse Components, keep values in Local state, take their look from Styling, check Rules, show Assets, and save and read through the Storage service, which reads and writes the Device store. Components also show Assets and take their look from Styling, and Styling reads Assets. There is no networking.">
     </picture>
   </a>
   <br>
