@@ -20,6 +20,10 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 - Read the restaurant's story, opening hours and contact details.
 - Sign up with just an email, or look around as a guest. The account stays on the phone: there is no password and no server.
 
+## Interface
+
+- **Accessibility:** checked with automated tests, but not reviewed against WCAG 2.1 AA or tried with a screen reader on a phone. Buttons, headings and photos have spoken names, form errors are read aloud, text grows up to twice its size, and the text colors meet the AA contrast ratio. Known limits: the app stays in portrait, and errors on the profile screen are not read aloud.
+
 ## Architecture
 
 The app follows a layered architecture (Presentation, Logic, Data):
