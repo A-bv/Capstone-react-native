@@ -1,4 +1,4 @@
-# Little Lemon · Restaurant App
+# Little Lemon (React Native)
 
 **Browse a Mediterranean restaurant's menu, read its story, and keep a profile on your phone.**
 
@@ -8,7 +8,7 @@
 ![NativeWind](https://img.shields.io/badge/styling-NativeWind-38BDF8)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-Little Lemon is the mobile app of a fictional restaurant. Built with React Native, it runs on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow.
+Little Lemon is the mobile app of a fictional restaurant. Built with React Native, it runs on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow. Also built for [web](https://github.com/A-bv/Capstone-react) ([live site](https://a-bv.github.io/Capstone-react/)) and [iOS](https://github.com/A-bv/Capstone-iOS).
 
 <p align="center">
   <img src="docs/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
@@ -19,7 +19,6 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 - Browse the menu and filter it by category.
 - Read the restaurant's story, opening hours and contact details.
 - Sign up with just an email, or look around as a guest. The account stays on the phone: there is no password and no server.
-- Also available as a [website](https://github.com/A-bv/Capstone-react) ([live site](https://a-bv.github.io/Capstone-react/)) and an [iPhone app](https://github.com/A-bv/Capstone-iOS).
 
 ## Architecture
 
