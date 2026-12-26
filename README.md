@@ -20,10 +20,6 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 - Read the restaurant's story, opening hours and contact details.
 - Sign up with just an email, or look around as a guest. The account stays on the phone: there is no password and no server.
 
-## Interface
-
-- **Accessibility:** checked with automated tests, but not reviewed against WCAG 2.1 AA or tried with a screen reader on a phone. Buttons, headings and photos have spoken names, form errors are read aloud, text grows up to twice its size, and the text colors meet the AA contrast ratio. Known limits: the app stays in portrait, and errors on the profile screen are not read aloud.
-
 ## Architecture
 
 The app follows a layered architecture (Presentation, Logic, Data):
@@ -137,6 +133,14 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 - **Checks:** CI also lints and type-checks the code, checks the Expo setup and packages the app's code for iOS and Android.
 - **Updates:** a separate weekly check reports when Expo has new versions to install, so a push never fails because of a new Expo release.
 - **Run:** `npm test` for the tests; `npm run lint`, `npm run typecheck` and `npm run format:check` for the checks.
+
+## Accessibility
+
+**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+
+- **Works:** buttons, headings and photos have spoken names, form errors are read aloud, text grows up to twice its size, and the text colors have enough contrast.
+- **To fix:** the app stays in portrait, and errors on the profile screen are not read aloud.
+- **Not checked:** a screen reader on a phone, Reduce Motion and keyboard use.
 
 ## Author
 
