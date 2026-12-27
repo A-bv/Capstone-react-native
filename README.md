@@ -1,6 +1,6 @@
 # Little Lemon (React Native)
 
-**Browse a Mediterranean restaurant's menu, read its story, and keep a profile on your phone.**
+**An iPhone and Android app that helps you discover a restaurant, from its menu to its story.**
 
 [![CI](https://github.com/A-bv/Capstone-react-native/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react-native/actions/workflows/ci.yml)
 ![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
@@ -8,7 +8,7 @@
 ![NativeWind](https://img.shields.io/badge/styling-NativeWind-38BDF8)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-Little Lemon is the mobile app of a fictional restaurant. Built with React Native, it runs on both iPhone and Android. It was first built as the final project of Meta's React Native course. The app is kept simple on purpose, so that the foundations of a React Native app are easy to follow. Also built for [web](https://github.com/A-bv/Capstone-react) ([live site](https://a-bv.github.io/Capstone-react/)) and [iOS](https://github.com/A-bv/Capstone-iOS).
+First built as the final project of Meta's React Native course, and kept simple so the code is easy to follow. Also built for [web](https://github.com/A-bv/Capstone-react) ([live site](https://a-bv.github.io/Capstone-react/)) and [iOS](https://github.com/A-bv/Capstone-iOS).
 
 <p align="center">
   <img src="docs/demo.gif" width="760" alt="Tour of the app on a phone, one screen at a time with a short caption: welcome, sign up, the menu, filtering by category, About Us and the profile">
@@ -16,9 +16,9 @@ Little Lemon is the mobile app of a fictional restaurant. Built with React Nativ
 
 ## Features
 
-- Browse the menu and filter it by category.
-- Read the restaurant's story, opening hours and contact details.
-- Sign up with just an email, or look around as a guest. The account stays on the phone: there is no password and no server.
+- **Menu:** browse the dishes and filter them by category.
+- **Restaurant:** read its story, opening hours and contact details.
+- **Profile:** sign up with just an email, or look around as a guest.
 
 ## Architecture
 
@@ -111,6 +111,24 @@ On the diagram, the Data layer is called Persistence. Navigation and Built-in co
 - **Assets:** the pictures, the fonts, the colors and the menu ship in the app.
   - e.g. `constants/menu.ts` lists the dishes.
 
+## Tests
+
+- **Screen tests (Jest, React Native Testing Library):** use the app like a person would, e.g. sign up, filter the menu, sign out.
+- **Navigation tests:** go from one screen to another with the real router.
+- **Unit tests:** check one part alone, e.g. a rule or a component.
+- **CI:** GitHub Actions runs the tests and the code checks, and packages the app's code for both phones, on every push to main.
+
+## What's real and what isn't
+
+- **Restaurant:** fictional, with its dishes, address and opening hours.
+- **Account:** an email saved on the phone. There is no password and no server, so you can sign up with any valid-looking email.
+
+## Accessibility
+
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
+
+**To reach 3/3:** let a keyboard scroll the pages, let the app rotate, then try it on Android and with a screen reader.
+
 ## Build & run
 
 Requires an LTS release of [Node.js](https://nodejs.org/), 22.13 or later.
@@ -124,21 +142,7 @@ npx expo start -c
 
 Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan the QR code with the [Expo Go](https://expo.dev/go) app.
 
-## Tests
-
-- **When:** the tests and code checks run on every push to main and every pull request.
-- **Screens:** tests use the app like a person would, e.g. sign up, filter the menu, sign out.
-- **Navigation:** tests run the real router, e.g. from the welcome screen to Sign in and back.
-- **Parts:** other tests check one part alone, e.g. a rule, a component or the storage service.
-- **Checks:** CI also lints and type-checks the code, checks the Expo setup and packages the app's code for iOS and Android.
-- **Updates:** a separate weekly check reports when Expo has new versions to install, so a push never fails because of a new Expo release.
-- **Run:** `npm test` for the tests; `npm run lint`, `npm run typecheck` and `npm run format:check` for the checks.
-
-## Accessibility
-
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
-
-**To reach 3/3:** let a keyboard scroll the pages, let the app rotate, then try it on Android and with a screen reader.
+Run `npm test` for the tests, and `npm run lint`, `npm run typecheck` and `npm run format:check` for the code checks.
 
 ## Author
 
