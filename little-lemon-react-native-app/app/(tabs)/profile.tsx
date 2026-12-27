@@ -13,7 +13,8 @@ import CustomButton from '../../components/CustomButton';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/Header';
 import { colors, icons, images } from '../../constants';
-import { getSignedInUser, removeUser, signOut, type User } from '../../utils/storage';
+import { getSignedInUser, removeUser, signOut } from '../../utils/storage';
+import type { User } from '../../types/user';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 

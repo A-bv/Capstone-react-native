@@ -1,4 +1,4 @@
-import type { User } from './storage';
+import type { User } from '../types/user';
 
 // Returns an error message, or null when the email can be used for a new account.
 export const validateSignUp = (email?: string | null): string | null => {

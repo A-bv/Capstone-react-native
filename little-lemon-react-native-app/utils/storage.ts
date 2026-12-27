@@ -1,7 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-// The account kept on the phone: an email, with no password.
-export type User = { email: string };
+import type { User } from '../types/user';
 
 // The names under which the account and the signed-in mark are kept on the device.
 const USER_KEY = 'user';
