@@ -73,7 +73,7 @@ describe('sign up', () => {
     await fill(screen, 'not-an-email');
     await fireEvent.press(screen.getByText('Create account'));
 
-    expect(await screen.findByText('Email address is invalid')).toBeTruthy();
+    expect(await screen.findByText('Enter an email like name@example.com')).toBeTruthy();
     expect(await getUser()).toBeNull();
   });
 
