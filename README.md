@@ -138,9 +138,7 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 
 **Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
 
-- **Works:** spoken names for buttons and photos, errors read aloud, text contrast, and text up to twice its size.
-- **To fix:** a keyboard cannot scroll the pages, and the app stays in portrait.
-- **Not checked:** listening with a screen reader, and using the app on Android.
+**To reach 3/3:** let a keyboard scroll the pages, let the app rotate, then try it on Android and with a screen reader.
 
 ## Author
 
