@@ -1,6 +1,6 @@
 // Screen tests for the account flows. They live outside app/ so that
 // Expo Router does not treat them as screens.
-import { Alert } from 'react-native';
+import { AccessibilityInfo, Alert } from 'react-native';
 import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SignUp from '../app/(auth)/sign-up';
@@ -341,6 +341,25 @@ describe('profile', () => {
     expect(await screen.findByText('Failed to sign out')).toBeTruthy();
     expect(mockRouter.replace).not.toHaveBeenCalled();
     expect(await getSignedInUser()).toEqual(jane);
+  });
+
+  it('reads a failure aloud for screen readers', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    await saveUser(jane);
+    await signIn();
+    jest.mocked(AsyncStorage.removeItem).mockRejectedValueOnce(new Error('disk error'));
+    const screen = await render(<Profile />);
+    await fireEvent.press(await screen.findByText('Sign out'));
+
+    await waitFor(() => expect(announce).toHaveBeenCalledWith('Failed to sign out'));
+  });
+
+  it('names the loading wheel for screen readers', async () => {
+    // Holds the read of the account, so the wheel stays on screen.
+    jest.mocked(AsyncStorage.getItem).mockImplementationOnce(() => new Promise(() => {}));
+    const screen = await render(<Profile />);
+
+    expect(screen.getByLabelText('Loading your profile')).toBeTruthy();
   });
 
   it('shows a message and keeps the account when deleting fails', async () => {

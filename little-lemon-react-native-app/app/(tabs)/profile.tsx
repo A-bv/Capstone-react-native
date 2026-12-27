@@ -1,5 +1,13 @@
-import { useCallback, useState } from 'react';
-import { View, ScrollView, Image, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  AccessibilityInfo,
+  View,
+  ScrollView,
+  Image,
+  ActivityIndicator,
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
 import { Text } from '../../components/ScaledText';
 import CustomButton from '../../components/CustomButton';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -32,6 +40,11 @@ const Profile = () => {
   // Read the account each time the screen is shown, not only the first time,
   // so that it is never out of date after a sign-up or a sign-out.
   useFocusEffect(load);
+
+  // The error replaces the whole screen, so a screen reader is told about it.
+  useEffect(() => {
+    if (error) AccessibilityInfo.announceForAccessibility(error);
+  }, [error]);
 
   // Back to the first screen, which shows the welcome screen when nobody is signed in.
   const leave = () => {
@@ -81,7 +94,7 @@ const Profile = () => {
   if (loading) {
     return (
       <SafeAreaView className="bg-primary-green flex-1 items-center justify-center">
-        <ActivityIndicator size="large" color="white" />
+        <ActivityIndicator size="large" color="white" accessibilityLabel="Loading your profile" />
       </SafeAreaView>
     );
   }
