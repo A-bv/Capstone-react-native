@@ -29,6 +29,11 @@ describe('FormField', () => {
     expect(announce).toHaveBeenCalledWith('Email is required');
   });
 
+  it('draws the field with a light edge that stands out on the green', async () => {
+    await render(<FormField title="Email" value="" handleChangeText={() => {}} />);
+    expect(screen.getByLabelText('Email').parent?.props.className).toContain('border-gray-100');
+  });
+
   it('calls handleChangeText when the user types', async () => {
     const handleChangeText = jest.fn();
     await render(

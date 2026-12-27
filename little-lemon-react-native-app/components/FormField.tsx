@@ -30,7 +30,7 @@ const FormField = ({
       <Text className="text-base text-gray-100 font-karla-regular">{title}</Text>
 
       <View
-        className={`w-full min-h-[64px] px-4 bg-black-100 rounded-2xl border-2 ${error ? 'border-error-onGreen' : 'border-black-200'} flex flex-row items-center`}
+        className={`w-full min-h-[64px] px-4 bg-black-100 rounded-2xl border-2 ${error ? 'border-error-onGreen' : 'border-gray-100'} flex flex-row items-center`}
       >
         <TextInput
           className="flex-1 text-white font-karla-regular text-[16px]"

@@ -27,8 +27,18 @@ const pairs: [string, string, string][] = [
   ['error text on light gray', colors.error.onLight, colors.highlight.lightGray],
 ];
 
+// The edge of each control on the background it is drawn on: 3:1 is enough to see it.
+const edges: [string, string, string][] = [
+  ['email field edge on green', colors.gray[100], colors.primary.green],
+  ['email field edge with an error on green', colors.error.onGreen, colors.primary.green],
+];
+
 describe('colour contrast', () => {
   it.each(pairs)('%s reaches 4.5:1', (_, text, background) => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(edges)('%s reaches 3:1', (_, edge, background) => {
+    expect(contrast(edge, background)).toBeGreaterThanOrEqual(3);
   });
 });
