@@ -31,6 +31,7 @@ const pairs: [string, string, string][] = [
 const edges: [string, string, string][] = [
   ['email field edge on green', colors.gray[100], colors.primary.green],
   ['email field edge with an error on green', colors.error.onGreen, colors.primary.green],
+  ['bar under the selected tab on green', colors.primary.yellow, colors.primary.green],
 ];
 
 describe('colour contrast', () => {

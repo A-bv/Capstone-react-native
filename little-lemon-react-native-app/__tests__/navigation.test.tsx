@@ -1,6 +1,6 @@
 // Screen tests with the real router: they run the three layouts and move
 // between the real screens, which the other screen tests replace with mocks.
-import { renderRouter, screen, fireEvent, waitFor } from 'expo-router/testing-library';
+import { renderRouter, screen, fireEvent, waitFor, within } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSignedInUser, saveUser, signIn } from '../utils/storage';
 
@@ -54,6 +54,18 @@ describe('navigation', () => {
 
     expect(await screen.findByText('Page could not be found.')).toBeTruthy();
     expect(screen.queryByText('Continue with Email')).toBeNull();
+  });
+
+  it('marks the selected tab with a bar, not only a color', async () => {
+    await renderRouter('./app', { initialUrl: '/home' });
+    const tab = (name: RegExp) => screen.getByRole('button', { name });
+    expect(
+      within(await waitFor(() => tab(/Home/))).getByTestId('selected-tab-marker'),
+    ).toBeTruthy();
+
+    await fireEvent.press(tab(/About Us/));
+    await waitFor(() => expect(screen).toHavePathname('/about-us'));
+    expect(within(tab(/About Us/)).getByTestId('selected-tab-marker')).toBeTruthy();
   });
 
   it('opens Home at start when a user is signed in', async () => {

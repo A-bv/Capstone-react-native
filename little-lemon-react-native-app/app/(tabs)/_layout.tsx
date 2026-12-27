@@ -14,6 +14,16 @@ const TabIcon = ({ icon, color, focused }: TabIconProps) => {
         resizeMode="contain"
         style={{ width: iconSize, height: iconSize, tintColor: color }}
       />
+      {/* A bar under the selected tab, so it does not stand out by its color alone. */}
+      <View
+        testID={focused ? 'selected-tab-marker' : undefined}
+        style={{
+          width: 20,
+          height: 3,
+          borderRadius: 2,
+          backgroundColor: focused ? color : 'transparent',
+        }}
+      />
     </View>
   );
 };
