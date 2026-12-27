@@ -34,6 +34,8 @@ const SignIn = () => {
         setError(validationError);
       } else {
         await signIn();
+        // The welcome screen stays under the menu otherwise, and going back would show it.
+        router.dismissTo('/');
         router.replace('/home');
       }
     } catch (err) {

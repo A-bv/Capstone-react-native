@@ -1,6 +1,7 @@
 // Screen tests with the real router: they run the three layouts and move
 // between the real screens, which the other screen tests replace with mocks.
 import { renderRouter, screen, fireEvent, waitFor, within } from 'expo-router/testing-library';
+import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSignedInUser, saveUser, signIn } from '../utils/storage';
 
@@ -47,6 +48,23 @@ describe('navigation', () => {
     await fireEvent.press(screen.getByText('Sign out'));
     await waitFor(() => expect(screen).toHavePathname('/'));
     expect(await getSignedInUser()).toBeNull();
+  });
+
+  it.each([
+    ['signing in', 'Sign in'],
+    ['signing up', 'Create account'],
+  ])('leaves no welcome screen to go back to after %s', async (_, button) => {
+    if (button === 'Sign in') await saveUser({ email: 'jane@example.com' });
+    await renderRouter('./app');
+    await fireEvent.press(await screen.findByText('Continue with Email'));
+    if (button === 'Create account') {
+      await fireEvent.press(await screen.findByRole('link', { name: 'Sign up' }));
+    }
+    await fireEvent.changeText(await screen.findByLabelText('Email'), 'jane@example.com');
+    await fireEvent.press(screen.getByRole('button', { name: button }));
+    await waitFor(() => expect(screen).toHavePathname('/home'));
+
+    expect(router.canGoBack()).toBe(false);
   });
 
   it('has no address of its own for the welcome screen', async () => {

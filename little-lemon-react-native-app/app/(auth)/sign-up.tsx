@@ -28,6 +28,8 @@ const SignUp = () => {
     try {
       await saveUser({ email: email.trim() });
       await signIn();
+      // The welcome screen stays under the menu otherwise, and going back would show it.
+      router.dismissTo('/');
       router.replace('/home');
     } catch (err) {
       console.error('Failed to save data:', err);

@@ -19,6 +19,7 @@ const mockRouter = {
   push: jest.fn(),
   replace: jest.fn(),
   dismissAll: jest.fn(),
+  dismissTo: jest.fn(),
   canDismiss: jest.fn(() => false),
 };
 // In tests a screen is shown when it mounts. mockFocus shows it again.
