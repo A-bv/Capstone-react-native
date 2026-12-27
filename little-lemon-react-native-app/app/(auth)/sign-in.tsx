@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { MAX_FONT_SCALE, Text } from '../../components/ScaledText';
-import { Link, useRouter } from 'expo-router';
+import { Text } from '../../components/ScaledText';
+import { useRouter } from 'expo-router';
+import TextLink from '../../components/TextLink';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../../constants';
 import FormField from '../../components/FormField';
@@ -107,13 +108,7 @@ const SignIn = () => {
               <Text className="text-lg text-center text-gray-100 font-karla-regular">
                 {"Don't have an account?"}
               </Text>
-              <Link
-                href="/sign-up"
-                className="py-2 text-lg font-karla-regular text-secondary-pale"
-                maxFontSizeMultiplier={MAX_FONT_SCALE}
-              >
-                Sign up
-              </Link>
+              <TextLink href="/sign-up" title="Sign up" />
             </View>
           </View>
         </View>

@@ -1,6 +1,7 @@
 import { ScrollView, Image, View } from 'react-native';
-import { MAX_FONT_SCALE, Text } from './ScaledText';
-import { Link, useRouter } from 'expo-router';
+import { Text } from './ScaledText';
+import { useRouter } from 'expo-router';
+import TextLink from './TextLink';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images } from '../constants';
 import CustomButton from './CustomButton';
@@ -43,13 +44,7 @@ const Welcome = () => {
             <Text className="text-lg text-center text-gray-100 font-karla-regular">
               Maybe later?
             </Text>
-            <Link
-              href="/home"
-              className="py-2 text-lg font-karla-regular text-secondary-pale"
-              maxFontSizeMultiplier={MAX_FONT_SCALE}
-            >
-              Continue
-            </Link>
+            <TextLink href="/home" title="Continue" />
           </View>
         </View>
       </ScrollView>
