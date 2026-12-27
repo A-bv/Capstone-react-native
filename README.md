@@ -22,94 +22,92 @@ First built as the final project of Meta's React Native course, and kept simple 
 
 ## Architecture
 
-The app follows a layered architecture (Presentation, Logic, Data):
-
-- **Presentation:** UI elements that show the data and handle the user's actions.
-- **Logic:** the rules that work out the result of an action.
-  - e.g. `validateSignIn` returns an error message when the typed email does not match the saved account.
-- **Data:** provides the data and receives what the user submits.
-
-On the diagram, the Data layer is called Persistence. Navigation and Built-in content are two more layers.
+The app follows a layered architecture.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router and the Layouts agree on how to present screens, the Layouts load the shared Assets, and the Router goes to each screen by its address. Screens reuse Components, keep values in Local state, take their look from Styling, check Rules, show Assets, and save and read through the Storage service, which reads and writes the Device store. Components also show Assets and take their look from Styling, and Styling reads Assets. There is no networking.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router and the Layouts agree on how to present screens, the Layouts load the shared Assets, and the Router opens each screen by its address. Screens give the Router the next address, reuse Components, keep values in Local state, take their look from Styling, check Rules, show Assets, and save and read through the Storage service, which reads and writes the Device store. Components also show Assets, take their look from Styling and give the Router an address, and Styling reads Assets. There is no networking.">
     </picture>
   </a>
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
+The three main layers are **Presentation** (what the user sees), **Logic** (the rules behind the screens) and **Persistence** (what is saved on the device).
+
 <details>
 <summary><b>Built with</b></summary>
 
-| Role | Kind | Name |
-| --- | --- | --- |
-| Router | `FRAMEWORK` | [expo-router](https://www.npmjs.com/package/expo-router) |
-| Layouts | `LIBRARY` | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) |
-| Screens | `LIBRARY` | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context), [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) |
-| Styling | `LIBRARY` | [nativewind](https://www.npmjs.com/package/nativewind), [tailwindcss](https://www.npmjs.com/package/tailwindcss), with [react-native-reanimated](https://www.npmjs.com/package/react-native-reanimated), which nativewind requires, and [react-native-worklets](https://www.npmjs.com/package/react-native-worklets), which react-native-reanimated requires |
-|  | `CONFIG` | `tailwind.config.js`, `metro.config.js` |
-| Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
-| Device store | `LIBRARY` | [@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage) |
-| Assets | `LIBRARY` | [expo-font](https://www.npmjs.com/package/expo-font) |
-| React Native | `FRAMEWORK` | [react-native](https://www.npmjs.com/package/react-native) |
-| Expo | `FRAMEWORK` | [expo](https://www.npmjs.com/package/expo) |
-|  | `CONFIG` | `app.json` |
+| Part | Name | Used for | From |
+| --- | --- | --- | --- |
+| Layouts | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) | the color of the clock and the battery | Expo |
+| Screens | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context) | keeping the content clear of the notch | App & Flow |
+| Screens | [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) | icons, e.g. the back arrow | Expo |
+| Styling | [NativeWind](https://www.npmjs.com/package/nativewind) | styling the screens with class names | Community |
+| Styling | [Tailwind CSS](https://www.npmjs.com/package/tailwindcss) | the class names NativeWind uses | Tailwind Labs |
+| Styling | [react-native-reanimated](https://www.npmjs.com/package/react-native-reanimated) and [react-native-worklets](https://www.npmjs.com/package/react-native-worklets) | required by NativeWind | Software Mansion |
+| Assets | [expo-font](https://www.npmjs.com/package/expo-font) | loading the app's fonts | Expo |
 
 </details>
 
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-- **Redux** sends every change through one shared store. Here each screen keeps its own state, so that store is not needed.
-- **MVVM** moves screen logic into ViewModels. Here the screens hold little logic and the rules have their own file, so a ViewModel would have little to hold.
-- **Clean Architecture** adds extra layers between the screens and the data. Here the data is one saved account and a menu that ships in the app, so these layers would have no work to do.
-- **Feature folders** group the code by feature. Here there are three features, so grouping by kind of file is easier to follow.
+- **MVVM:** moves the logic behind each screen into a ViewModel, but these screens are simple enough to keep their own.
+- **Redux:** one store for the whole app, but the screens have almost nothing to share.
+- **Clean Architecture:** an extra layer between the screens and the data, which would mostly pass calls along.
+- **Feature folders:** the code grouped by feature, which helps once an app has many of them.
 
 </details>
 
-### Workflow
+<details>
+<summary><b>Example workflow: creating an account</b></summary>
 
-- **Launch:** the Router opens the first screen, which asks the Storage service if an account is signed in.
-  - e.g. `app/index.tsx` opens `/home` when an account is signed in.
-- **Sign up:** the screen checks the typed email with a Rule, then saves the account through the Storage service.
-- **Navigate:** a screen gives the Router an address.
-  - e.g. `router.replace('/home')` after a sign-up.
+1. The user taps "Sign up". The **Router** opens the **Screen**.
+2. The user types an email. The **Screen** keeps it in **Local state**.
+3. The user taps "Create account". A **Rule** checks the email.
+4. The **Screen** gives the account to the **Storage service**.
+5. The **Storage service** saves it in the **Device store**.
+6. The **Screen** gives the **Router** the address of the menu, which opens.
 
-### Navigation
+</details>
 
-- **Expo Router:** a screen's address comes from its file name.
-  - e.g. `app/(tabs)/home.tsx` opens at `/home`.
-- **Layouts:** each folder of screens has one.
-  - e.g. `app/(tabs)/_layout.tsx` shows the main screens as tabs.
+## Technical choices
 
-### Presentation
+### Cross-platform
 
-- **Components:** a piece that several screens show is written once.
-  - e.g. `CustomButton`.
-- **Styling:** NativeWind styles a UI element from the class names written on it.
-  - e.g. `bg-primary-green` takes its color from `constants/colors.js`. The root layout loads the stylesheet, `global.css`, when the app starts.
-- **Local state:** `useState` holds a screen's values while it is open.
-  - e.g. the email being typed in `app/(auth)/sign-up.tsx`.
+The same code makes the iPhone app and the Android app.
 
-### Logic
+- **How:** React Native draws the screens with each phone's own building blocks, e.g. its text fields.
+- **Why:** a change made once reaches both phones.
 
-- **Rules:** functions that take values and return an answer. They call no screen and no storage.
-  - e.g. `utils/validation.ts`.
+### File-based navigation
 
-### Persistence
+A screen's address comes from the name of its file.
 
-- **AsyncStorage:** holds the account and a mark that says the user is signed in.
-- **Storage service:** the one file that calls AsyncStorage.
-  - e.g. `utils/storage.ts`.
+- **How:** Expo Router reads the `app` folder, e.g. `app/(tabs)/home.tsx` opens at `/home`.
+- **Why:** a new screen only needs a new file, and a link can open it directly.
 
-### Built-in content
+### Screens
 
-- **Assets:** the pictures, the fonts, the colors and the menu ship in the app.
-  - e.g. `constants/menu.ts` lists the dishes.
+- **`useState`:** a screen redraws when one of its values changes, e.g. the category picked on the menu.
+- **NativeWind:** short class names set the look of an element, e.g. `text-white` makes its text white.
+
+### Separate rules
+
+A rule is a function that takes values and returns an answer.
+
+- **How:** the screen asks the rule, e.g. whether the typed email matches the saved account.
+- **Why:** tests can check a rule without opening a screen.
+
+### TypeScript
+
+The code says what kind of value it expects.
+
+- **How:** the compiler checks the code, e.g. a dish can't have an unknown category.
+- **Why:** a mistake shows up while coding, not on the phone.
 
 ## Tests
 
