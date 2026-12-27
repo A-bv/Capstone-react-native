@@ -136,11 +136,11 @@ Press `i` for the iOS simulator or `a` for an Android emulator. On a phone, scan
 
 ## Accessibility
 
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
 
-- **Works:** buttons, headings and photos have spoken names, form errors are read aloud, text grows up to twice its size, and the text colors have enough contrast.
-- **To fix:** the app stays in portrait, and errors on the profile screen are not read aloud.
-- **Not checked:** a screen reader on a phone, Reduce Motion and keyboard use.
+- **Works:** spoken names for buttons and photos, errors read aloud, text contrast, and text up to twice its size.
+- **To fix:** a keyboard cannot scroll the pages, and the app stays in portrait.
+- **Not checked:** listening with a screen reader, and using the app on Android.
 
 ## Author
 
