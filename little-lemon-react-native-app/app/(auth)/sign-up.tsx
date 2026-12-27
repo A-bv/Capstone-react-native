@@ -1,27 +1,12 @@
-import { useState } from 'react';
-import { Alert, View, Image } from 'react-native';
-import { Text } from '../../components/ScaledText';
+import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import TextLink from '../../components/TextLink';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { images } from '../../constants';
-import FormField from '../../components/FormField';
-import CustomButton from '../../components/CustomButton';
-import FormScreen from '../../components/FormScreen';
+import AuthForm, { useAuthForm } from '../../components/AuthForm';
 import { isSameEmail, validateSignUp } from '../../utils/validation';
 import { getUser, saveUser, signIn } from '../../utils/storage';
 
 const SignUp = () => {
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { email, update, error, setError, isSubmitting, setIsSubmitting } = useAuthForm();
   const router = useRouter();
-
-  // Typing also clears the error.
-  const update = (value: string) => {
-    setEmail(value);
-    setError(null);
-  };
 
   const createAccount = async () => {
     setIsSubmitting(true);
@@ -76,54 +61,17 @@ const SignUp = () => {
   };
 
   return (
-    <SafeAreaView className="bg-primary-green h-full">
-      <FormScreen>
-        <View className="w-full flex-1 justify-center px-4 my-6">
-          <Image
-            source={images.logo2}
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel="Little Lemon"
-            resizeMode="contain"
-            style={{ width: 165, height: 44 }}
-          />
-          <Text
-            accessibilityRole="header"
-            className="text-[18px] font-semibold text-white mt-4 font-karla-regular"
-          >
-            Sign up for <Text className="text-primary-yellow">great daily offers</Text>
-          </Text>
-
-          <FormField
-            title="Email"
-            value={email}
-            handleChangeText={update}
-            otherStyles="mt-10"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="email"
-            returnKeyType="go"
-            onSubmitEditing={submit}
-            error={error}
-          />
-
-          <CustomButton
-            title="Create account"
-            handlePress={submit}
-            containerStyles="mt-14"
-            isLoading={isSubmitting}
-          />
-
-          <View className="flex-row flex-wrap items-center justify-center pt-3 gap-x-2">
-            <Text className="text-lg text-center text-gray-100 font-karla-regular">
-              Already have an account?
-            </Text>
-            <TextLink href="/sign-in" title="Sign in" />
-          </View>
-        </View>
-      </FormScreen>
-    </SafeAreaView>
+    <AuthForm
+      action="Sign up"
+      buttonTitle="Create account"
+      email={email}
+      onChangeEmail={update}
+      error={error}
+      isSubmitting={isSubmitting}
+      onSubmit={submit}
+      footerText="Already have an account?"
+      footerLink={{ href: '/sign-in', title: 'Sign in' }}
+    />
   );
 };
 
