@@ -81,6 +81,13 @@ The same code makes the iPhone app and the Android app.
 - **How:** React Native draws the screens with each phone's own building blocks, e.g. its text fields.
 - **Why:** a change made once reaches both phones.
 
+### Signing out keeps the account
+
+The account and the fact of being signed in are saved separately.
+
+- **How:** the **Storage service** saves the account, and a mark that says the user is signed in. Signing out removes only the mark.
+- **Why:** the same email can sign in again later.
+
 ## Tests
 
 - **Screen tests (Jest, React Native Testing Library):** use the app like a person would, e.g. sign up, filter the menu, sign out.
