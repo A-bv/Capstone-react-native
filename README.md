@@ -42,7 +42,7 @@ The main layers are **Navigation** (which screen is shown), **Presentation** (wh
 | --- | --- | --- | --- |
 | Layouts | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) | the color of the clock and the battery | Expo |
 | Screens | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context) | keeping the content clear of the notch | App & Flow |
-| Screens | [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) | icons, e.g. the back arrow | Expo |
+| Screens, Components | [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) | icons, e.g. the back arrow | Expo |
 | Styling | [NativeWind](https://www.npmjs.com/package/nativewind) | styling the screens with class names | Community |
 | Styling | [Tailwind CSS](https://www.npmjs.com/package/tailwindcss) | the class names NativeWind uses | Tailwind Labs |
 | Styling | [react-native-reanimated](https://www.npmjs.com/package/react-native-reanimated) and [react-native-worklets](https://www.npmjs.com/package/react-native-worklets) | required by NativeWind | Software Mansion |
