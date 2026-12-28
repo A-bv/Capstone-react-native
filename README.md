@@ -22,20 +22,18 @@ First built as the final project of Meta's React Native course, and kept simple 
 
 ## Architecture
 
-The app follows a layered architecture.
-
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router and the Layouts agree on how to present screens, the Layouts load the shared Assets, and the Router opens each screen by its address. Screens give the Router the next address, reuse Components, keep values in Local state, take their look from Styling, check Rules, show Assets, and save and read through the Storage service, which reads and writes the Device store. Components also show Assets, take their look from Styling and give the Router an address, and Styling reads Assets. There is no networking.">
+      <img src="docs/architecture-light.png" width="100%" alt="Layered architecture diagram: the Router and the Layouts agree on how to present screens, the Layouts load the shared Assets, and the Router opens each screen by its address. Screens give the Router the next address, reuse Components, keep values in Local state, take their look from Styling, check Rules, show Assets, and save and read through the Storage service, which reads and writes the Device store. Components also show Assets, take their look from Styling and give the Router an address, and Styling reads Assets. There is no networking.">
     </picture>
   </a>
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-The three main layers are **Presentation** (what the user sees), **Logic** (the rules behind the screens) and **Persistence** (what is saved on the device).
+The main layers are **Navigation** (which screen is shown), **Presentation** (what the user sees), **Logic** (the rules behind the screens) and **Persistence** (what is saved on the device). In **Navigation**, the **Router** opens a screen from its address, which comes from the name of its file, e.g. `home.tsx` opens at `/home`. A link can open a screen directly.
 
 <details>
 <summary><b>Built with</b></summary>
@@ -82,32 +80,6 @@ The same code makes the iPhone app and the Android app.
 
 - **How:** React Native draws the screens with each phone's own building blocks, e.g. its text fields.
 - **Why:** a change made once reaches both phones.
-
-### File-based navigation
-
-A screen's address comes from the name of its file.
-
-- **How:** Expo Router reads the `app` folder, e.g. `app/(tabs)/home.tsx` opens at `/home`.
-- **Why:** a new screen only needs a new file, and a link can open it directly.
-
-### Screens
-
-- **`useState`:** a screen redraws when one of its values changes, e.g. the category picked on the menu.
-- **NativeWind:** short class names set the look of an element, e.g. `text-white` makes its text white.
-
-### Separate rules
-
-A rule is a function that takes values and returns an answer.
-
-- **How:** the screen asks the rule, e.g. whether the typed email matches the saved account.
-- **Why:** tests can check a rule without opening a screen.
-
-### TypeScript
-
-The code says what kind of value it expects.
-
-- **How:** the compiler checks the code, e.g. a dish can't have an unknown category.
-- **Why:** a mistake shows up while coding, not on the phone.
 
 ## Tests
 
