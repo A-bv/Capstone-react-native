@@ -74,13 +74,6 @@ The main layers are **Navigation** (which screen is shown), **Presentation** (wh
 
 ## Technical choices
 
-### Cross-platform
-
-The same code makes the iPhone app and the Android app.
-
-- **How:** React Native draws the screens with each phone's own building blocks, e.g. its text fields.
-- **Why:** a change made once reaches both phones.
-
 ### Signing out keeps the account
 
 The account and the fact of being signed in are saved separately.
