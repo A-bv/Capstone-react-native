@@ -25,6 +25,17 @@ describe('storage', () => {
     expect(await getUser()).toBeNull();
   });
 
+  it.each([
+    ['an object with no email', '{"name":"Jane"}'],
+    ['an empty email', '{"email":""}'],
+    ['an email that is not text', '{"email":42}'],
+    ['plain text', '"jane@example.com"'],
+    ['null', 'null'],
+  ])('treats saved data with %s as no account', async (_, saved) => {
+    await AsyncStorage.setItem('user', saved);
+    expect(await getUser()).toBeNull();
+  });
+
   it('passes storage errors to the caller', async () => {
     jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
     await expect(saveUser({ email: 'jane@example.com' })).rejects.toThrow('disk full');

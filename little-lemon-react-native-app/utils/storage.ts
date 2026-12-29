@@ -10,11 +10,14 @@ export const saveUser = async (user: User): Promise<void> => {
   await AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
 };
 
-// Saved data that cannot be read counts as no account, so signing up again replaces it.
+// Saved data that cannot be read, or has no email, counts as no account,
+// so signing up again replaces it.
 export const getUser = async (): Promise<User | null> => {
   const user = await AsyncStorage.getItem(USER_KEY);
+  if (!user) return null;
   try {
-    return user ? (JSON.parse(user) as User) : null;
+    const email: unknown = JSON.parse(user)?.email;
+    return typeof email === 'string' && email !== '' ? { email } : null;
   } catch {
     return null;
   }
