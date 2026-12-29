@@ -4,7 +4,8 @@ import { getUser, signIn } from '../../utils/storage';
 import { validateSignIn } from '../../utils/validation';
 
 const SignIn = () => {
-  const { email, update, error, setError, isSubmitting, setIsSubmitting } = useAuthForm();
+  const { email, update, error, setError, isSubmitting, setIsSubmitting, showFailure, openMenu } =
+    useAuthForm();
   const router = useRouter();
 
   // The keyboard's Go key is never disabled, so a second press is ignored here.
@@ -17,13 +18,10 @@ const SignIn = () => {
         setError(validationError);
       } else {
         await signIn();
-        // The welcome screen stays under the menu otherwise, and going back would show it.
-        router.dismissTo('/');
-        router.replace('/home');
+        openMenu();
       }
     } catch (err) {
-      console.error(err);
-      setError('Something went wrong. Please try again.');
+      showFailure(err);
     } finally {
       setIsSubmitting(false);
     }

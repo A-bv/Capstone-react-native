@@ -1,24 +1,20 @@
 import { Alert } from 'react-native';
-import { useRouter } from 'expo-router';
 import AuthForm, { useAuthForm } from '../../components/AuthForm';
 import { isSameEmail, validateSignUp } from '../../utils/validation';
 import { getUser, saveUser, signIn } from '../../utils/storage';
 
 const SignUp = () => {
-  const { email, update, error, setError, isSubmitting, setIsSubmitting } = useAuthForm();
-  const router = useRouter();
+  const { email, update, error, setError, isSubmitting, setIsSubmitting, showFailure, openMenu } =
+    useAuthForm();
 
   const createAccount = async () => {
     setIsSubmitting(true);
     try {
       await saveUser({ email: email.trim() });
       await signIn();
-      // The welcome screen stays under the menu otherwise, and going back would show it.
-      router.dismissTo('/');
-      router.replace('/home');
+      openMenu();
     } catch (err) {
-      console.error('Failed to save data:', err);
-      setError('Something went wrong. Please try again.');
+      showFailure(err);
     } finally {
       setIsSubmitting(false);
     }
@@ -38,8 +34,7 @@ const SignUp = () => {
     try {
       saved = await getUser();
     } catch (err) {
-      console.error('Failed to read data:', err);
-      setError('Something went wrong. Please try again.');
+      showFailure(err);
       setIsSubmitting(false);
       return;
     }

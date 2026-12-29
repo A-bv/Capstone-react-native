@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { Href } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from './ScaledText';
 import FormField from './FormField';
@@ -15,6 +15,7 @@ export const useAuthForm = () => {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter();
 
   // Typing also clears the error.
   const update = (value: string) => {
@@ -22,7 +23,19 @@ export const useAuthForm = () => {
     setError(null);
   };
 
-  return { email, update, error, setError, isSubmitting, setIsSubmitting };
+  // Saving or reading failed: the details go to the log, the user gets a short message.
+  const showFailure = (err: unknown) => {
+    console.error(err);
+    setError('Something went wrong. Please try again.');
+  };
+
+  // The welcome screen stays under the menu otherwise, and going back would show it.
+  const openMenu = () => {
+    router.dismissTo('/');
+    router.replace('/home');
+  };
+
+  return { email, update, error, setError, isSubmitting, setIsSubmitting, showFailure, openMenu };
 };
 
 type Props = {
