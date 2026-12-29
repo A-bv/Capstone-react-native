@@ -123,7 +123,7 @@
   <rect class="h-c5" x="738" y="221" width="4" height="70" rx="2"/>
   <text class="nm" x="754" y="240">Storage service</text>
   <text class="ds" x="754" y="260">Saves, reads and deletes the app's data.</text>
-  <rect class="pill p-kb" x="754" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="761" y="281" textLength="36.5">FILES</text><text class="tn" x="812.5" y="281">utils/name.ts</text>
+  <rect class="pill p-kb" x="754" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="761" y="281" textLength="36.5">FILES</text><text class="tn" x="812.5" y="281">utils/storage.ts</text>
   <path class="card" d="M738,354 V420 A162.0,12 0 0 0 1062,420 V354 Z" filter="url(#sh)"/>
   <ellipse class="store-top" cx="900.0" cy="354" rx="162.0" ry="12"/>
   <text class="nm" x="754" y="378">Device store</text>
@@ -132,7 +132,7 @@
   <rect class="card" x="738" y="516" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="754" y="538">Rules</text>
   <text class="ds" x="754" y="558">Check or decide one thing for a screen.</text>
-  <rect class="pill p-kb" x="754" y="567.5" width="50.5" height="16" rx="8"/><text class="k kb" x="761" y="579" textLength="36.5">FILES</text><text class="tn" x="812.5" y="579">utils/name.ts</text>
+  <rect class="pill p-kb" x="754" y="567.5" width="50.5" height="16" rx="8"/><text class="k kb" x="761" y="579" textLength="36.5">FILES</text><text class="tn" x="812.5" y="579">utils/validation.ts</text>
   <rect class="card" x="738" y="676" width="324" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="754" y="698">Assets</text>
   <text class="ds" x="754" y="718">Hold pictures, fonts, colors and data.</text>
