@@ -20,6 +20,8 @@ First built as the final project of Meta's React Native course, and kept simple 
 - **Restaurant:** read its story, opening hours and contact details.
 - **Profile:** sign up with just an email, or look around as a guest.
 
+This is a demo: the restaurant is fictional, and an account is only an email saved on the phone.
+
 ## Architecture
 
 <p align="center">
@@ -85,11 +87,6 @@ The account and the fact of being signed in are saved separately.
 - **Navigation tests:** go from one screen to another with the real router.
 - **Unit tests:** check one part alone, e.g. a rule or a component.
 - **CI:** GitHub Actions runs the tests and the code checks, and packages the app's code for both phones, on every push to main.
-
-## What's real and what isn't
-
-- **Restaurant:** fictional, with its dishes, address and opening hours.
-- **Account:** an email saved on the phone. There is no password and no server, so you can sign up with any valid-looking email.
 
 ## Accessibility
 
