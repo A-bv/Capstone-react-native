@@ -33,8 +33,6 @@ First built as the final project of Meta's React Native course, and kept simple 
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-The main layers are **Navigation** (which screen is shown), **Presentation** (what the user sees), **Logic** (the rules behind the screens) and **Persistence** (what is saved on the device). In **Navigation**, the **Router** opens a screen from its address, which comes from the name of its file, e.g. `home.tsx` opens at `/home`. A link can open a screen directly.
-
 <details>
 <summary><b>Built with</b></summary>
 
