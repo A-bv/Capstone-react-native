@@ -38,15 +38,60 @@ This is a demo: the restaurant is fictional, and an account is only an email sav
 <details>
 <summary><b>Built with</b></summary>
 
-| Part | Name | Used for | From |
-| --- | --- | --- | --- |
-| Layouts | [expo-status-bar](https://www.npmjs.com/package/expo-status-bar) | the color of the clock and the battery | Expo |
-| Screens | [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context) | keeping the content clear of the notch | App & Flow |
-| Screens, Components | [@expo/vector-icons](https://www.npmjs.com/package/@expo/vector-icons) | icons, e.g. the back arrow | Expo |
-| Styling | [NativeWind](https://www.npmjs.com/package/nativewind) | styling the screens with class names | Community |
-| Styling | [Tailwind CSS](https://www.npmjs.com/package/tailwindcss) | the class names NativeWind uses | Tailwind Labs |
-| Styling | [react-native-reanimated](https://www.npmjs.com/package/react-native-reanimated) and [react-native-worklets](https://www.npmjs.com/package/react-native-worklets) | required by NativeWind | Software Mansion |
-| Assets | [expo-font](https://www.npmjs.com/package/expo-font) | loading the app's fonts | Expo |
+**Library:** ready-made code the app uses.
+
+<table>
+  <tr><th>From</th><th>Kind</th><th>Part</th><th>Name</th><th>Used for</th></tr>
+  <tr>
+    <th rowspan="3">Expo</th>
+    <td rowspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>Layouts</td>
+    <td><a href="https://www.npmjs.com/package/expo-status-bar">expo-status-bar</a></td>
+    <td>Sets the color of the clock and the battery.</td>
+  </tr>
+  <tr>
+    <td>Screens, Components</td>
+    <td><a href="https://www.npmjs.com/package/@expo/vector-icons">@expo/vector-icons</a></td>
+    <td>Provides the icons, e.g. the back arrow.</td>
+  </tr>
+  <tr>
+    <td>Assets</td>
+    <td><a href="https://www.npmjs.com/package/expo-font">expo-font</a></td>
+    <td>Loads the app's fonts.</td>
+  </tr>
+  <tr>
+    <th>App &amp; Flow</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>Screens</td>
+    <td><a href="https://www.npmjs.com/package/react-native-safe-area-context">react-native-safe-area-context</a></td>
+    <td>Keeps the content clear of the notch.</td>
+  </tr>
+  <tr>
+    <th>Community</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>Styling</td>
+    <td><a href="https://www.npmjs.com/package/nativewind">NativeWind</a></td>
+    <td>Styles the screens with class names.</td>
+  </tr>
+  <tr>
+    <th>Tailwind Labs</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>Styling</td>
+    <td><a href="https://www.npmjs.com/package/tailwindcss">Tailwind CSS</a></td>
+    <td>Defines the class names NativeWind uses.</td>
+  </tr>
+  <tr>
+    <th rowspan="2">Software Mansion</th>
+    <td rowspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td rowspan="2">Styling</td>
+    <td><a href="https://www.npmjs.com/package/react-native-reanimated">react-native-reanimated</a></td>
+    <td>Needed by NativeWind.</td>
+  </tr>
+  <tr>
+    <td><a href="https://www.npmjs.com/package/react-native-worklets">react-native-worklets</a></td>
+    <td>Needed by react-native-reanimated.</td>
+  </tr>
+</table>
 
 </details>
 
