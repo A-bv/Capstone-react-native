@@ -135,9 +135,9 @@ The account and the fact of being signed in are saved separately.
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
+Reviewed against every [WCAG 2.1 AA](https://www.w3.org/WAI/WCAG21/quickref/) criterion on December 27, 2026, two still open.
 
-**To reach 3/3:** let a keyboard scroll the pages, let the app rotate, then try it on Android and with a screen reader.
+To be completed: scrolling with a keyboard, rotation, Android and VoiceOver.
 
 ## Build & run
 
